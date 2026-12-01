@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a Clash Royale clan · Clan Info</title>
+<meta name="description" content="Clash Royale clans looking for players: war trophies, open spots, trophy requirements and their Discord servers.">
+<meta property="og:title" content="Find a Clash Royale clan · Clan Info">
+<meta property="og:description" content="Clash Royale clans looking for players, with their war trophies, open spots and Discord servers.">
+<meta property="og:image" content="https://claninfo.app/assets/icon.png">
+<meta property="og:url" content="https://claninfo.app/clans/">
+<meta name="theme-color" content="#1E133E">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="canonical" href="https://claninfo.app/clans/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../Clan-Info/guide.css">
+<link rel="stylesheet" href="../assets/clans.css">
+</head>
+<body>
+<nav class="bar" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo-192.png" alt="" width="34" height="34">Clan Info</a>
+    <ul>
+      <li><a href="../Clan-Info/">Commands</a></li>
+      <li><a href="./" aria-current="page">Find a clan</a></li>
+      <li><a href="../#pricing">Pricing</a></li>
+      <li><a href="https://discord.gg/2QXyQxgRCU">Support</a></li>
+    </ul>
+    <a class="btn btn-sm" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
+  </div>
+</nav>
+<header class="page-head">
+  <div class="wrap">
+    <h1>Find a clan</h1>
+    <p>Clash Royale clans looking for players, with their war trophies, open spots and Discord servers. Every clan here is listed by its own leaders.</p>
+  </div>
+</header>
+<div class="scroll">
+<div class="roll roll-top" aria-hidden="true"><div class="tube"></div></div>
+<div class="paper">
+<main class="dir">
+
+  <form class="tools" role="search" onsubmit="return false">
+    <label class="tool grow">
+      <span>Search</span>
+      <input class="filter" id="q" type="search" placeholder="Name, tag or country" autocomplete="off">
+    </label>
+    <label class="tool">
+      <span>Country or region</span>
+      <select class="filter" id="where"><option value="">Anywhere</option></select>
+    </label>
+    <label class="tool">
+      <span>My trophies</span>
+      <input class="filter" id="trophies" type="number" inputmode="numeric" min="0" max="20000" step="100" placeholder="Any">
+    </label>
+    <label class="tool">
+      <span>Sort by</span>
+      <select class="filter" id="sort">
+        <option value="war">War trophies</option>
+        <option value="open">Most open spots</option>
+        <option value="score">Clan score</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <div class="checks">
+      <label><input type="checkbox" id="open"> Has open spots</label>
+      <label><input type="checkbox" id="discord"> Has a Discord</label>
+    </div>
+  </form>
+
+  <p class="count" id="count" aria-live="polite">Loading clans…</p>
+  <div class="clans" id="clans"></div>
+
+  <section class="list-yours" aria-labelledby="list-yours">
+    <h2 id="list-yours">List your clan</h2>
+    <p>Listing is free for any server with Clan Info.</p>
+    <ol class="steps">
+      <li><strong>Add Clan Info to your clan's Discord server</strong><p>Or use the server it's already in.</p></li>
+      <li><strong>Run <code>/directory</code> and press List a clan</strong><p>Add a line for recruits if you like.</p></li>
+      <li><strong>Put the code it gives you in your clan's in-game description</strong><p>A Leader or Co-Leader does this once, so nobody can list a clan they don't run. Take it out again once the clan is listed.</p></li>
+      <li><strong>Pick a channel for the Join our Discord button</strong><p>The listing shows up here within a few minutes. Its stats stay up to date on their own.</p></li>
+    </ol>
+    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
+  </section>
+
+</main>
+</div>
+<div class="roll roll-bottom" aria-hidden="true"><div class="tube"></div></div>
+</div>
+<footer class="foot">
+  <div class="wrap"><div class="inner">
+    <div class="links">
+      <a href="../">Home</a>
+      <a href="../Clan-Info/">Command guide</a>
+      <a href="./">Find a clan</a>
+      <a href="../Clan-Info/terms.html">Terms of Service</a>
+      <a href="../Clan-Info/privacy.html">Privacy Policy</a>
+      <a href="https://discord.gg/2QXyQxgRCU">Support server</a>
+    </div>
+    <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
+  </div></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/clans.js" defer></script>
+</body>
+</html>

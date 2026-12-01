@@ -1,0 +1,76 @@
+/* The clan directory. Builds on site.css and ../Clan-Info/guide.css (page heading, inputs, steps). */
+
+.dir { padding: 40px 0 56px; }
+
+/* ---------- search and filters ---------- */
+.tools { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 14px 16px; align-items: end; }
+.tool { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; color: var(--ink-soft); }
+.tool select.filter { appearance: none; padding-right: 34px; cursor: pointer;
+  background: var(--paper-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E133E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
+.checks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.checks input { width: 18px; height: 18px; accent-color: var(--indigo); }
+
+.count { margin: 26px 0 16px; color: var(--ink-soft); font-weight: 700; }
+
+/* ---------- clan cards ---------- */
+.clans { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+.clan {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--paper-hi); border: 2px solid var(--outline); border-radius: 14px;
+  padding: 18px 20px 20px; box-shadow: 0 4px 0 var(--rule);
+  animation: pop .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+
+.clan-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.clan h3 { font-size: 1.5rem; line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
+.clan .where { margin-top: 4px; font-size: .92rem; color: var(--ink-soft); font-weight: 600; }
+.tagbtn {
+  flex: none; font: 600 .86rem/1 var(--mono); color: var(--olive-ink); cursor: pointer;
+  background: none; border: 2px dashed var(--outline); border-radius: 8px; padding: 6px 8px;
+  transition: background-color .15s, color .15s;
+}
+.tagbtn:hover { background: var(--paper-shade); color: var(--ink); }
+.tagbtn.done { border-style: solid; color: var(--ink); }
+
+.flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.flag { font: 800 .78rem/1.6 var(--text); border: 2px solid var(--outline); border-radius: 6px; padding: 0 8px; color: var(--olive-ink); white-space: nowrap; }
+.flag.need { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; }
+.stats div { background: var(--paper); border-radius: 8px; padding: 8px 6px 7px; text-align: center; }
+.stats dt { font-size: .72rem; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+.stats dd { margin: 2px 0 0; font: 400 1.2rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+
+.clan .pitch { font-weight: 700; font-size: 1.02rem; }
+.clan .pitch::before { content: "“"; color: var(--curl-line); }
+.clan .pitch::after { content: "”"; color: var(--curl-line); }
+.clan .desc { font-size: .94rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
+
+.clan .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.clan .go .btn { flex: 1 1 auto; }
+.btn-plain { background: transparent; box-shadow: 0 3px 0 var(--rule); }
+.btn-plain:hover { background: var(--paper); box-shadow: 0 4px 0 var(--rule); }
+.btn-plain:active { box-shadow: 0 1px 0 var(--rule); }
+
+.nothing { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: var(--ink-soft); }
+.nothing strong { display: block; color: var(--ink); font: 400 1.6rem/1.2 var(--display); margin-bottom: 8px; }
+
+/* ---------- how to list ---------- */
+.list-yours { margin-top: 64px; max-width: 74ch; }
+.list-yours h2 { padding-top: 14px; border-top: 3px solid var(--indigo); font-size: 2.1rem; line-height: 1.1; }
+.list-yours > p { margin-top: 12px; color: var(--ink-soft); }
+.list-yours code { background: var(--paper-shade); padding: .08em .32em; border-radius: 3px; }
+.list-yours .btn { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tool.grow { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .dir { padding-top: 28px; }
+  .clans { grid-template-columns: minmax(0, 1fr); }
+  .tools { gap: 12px; }
+  .stats dd { font-size: 1.08rem; }
+}
