@@ -64,7 +64,7 @@
     if (TYPES[c.type]) flags.append(el("span", "flag", TYPES[c.type]));
     if (c.verified) {
       var badge = el("span", "flag verified", "Verified");
-      badge.title = "This clan shows claninfo.app in its in-game description, so its leaders stand by this listing.";
+      badge.title = "This clan names Clan Info in its in-game description, so its leaders stand by this listing.";
       flags.prepend(badge);
     }
     box.append(flags);
