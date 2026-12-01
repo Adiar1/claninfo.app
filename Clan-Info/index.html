@@ -130,12 +130,12 @@
         </ul>
       </article>
 
-      <article class="cmd" id="famegraph" data-search="famegraph stats fame graph history trend prediction player">
+      <article class="cmd" id="famegraph" data-search="famegraph stats fame graph history trend current war player">
         <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">&lt;player&gt; [wars]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
-        <p>A graph of one player's war fame over their recent wars, with average, median, high/low, a trend line, and a prediction for the next war.</p>
+        <p>A graph of one player's war fame, week by week, in their current clan. It starts from the first war they were in the clan for. Weeks they were out of the clan show as gaps instead of zeros, and the current war shows how they're doing so far. Weeks with no decks played are marked in red. The average, median and best/lowest count only weeks they were in the clan.</p>
         <table class="params">
           <tr><td>player</td><td>Required. Player tag or an @mention of a linked user.</td></tr>
-          <tr><td>wars</td><td>Optional. How many recent finished wars to include, 1–10 (default 10).</td></tr>
+          <tr><td>wars</td><td>Optional. Up to how many recent finished wars to show, 1–10 (default 10). Wars before they joined are left out.</td></tr>
         </table>
       </article>
 
