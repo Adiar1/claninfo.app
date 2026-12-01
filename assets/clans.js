@@ -46,14 +46,29 @@
     return button;
   }
 
+  // The clan's in-game badge, from the game's own art (assets/badges/<badgeId>.webp).
+  function badgeImage(id) {
+    if (!(Number.isInteger(id) && id >= 16000000 && id < 16000180)) return null;
+    var img = el("img", "crest");
+    img.src = "../assets/badges/" + id + ".webp";
+    img.alt = "";
+    img.width = 44;
+    img.height = 52;
+    img.loading = "lazy";
+    img.addEventListener("error", function () { img.remove(); });
+    return img;
+  }
+
   function card(c, i) {
     var box = el("article", "clan");
     box.style.setProperty("--i", Math.min(i, 12));
 
     var head = el("div", "clan-head");
-    var title = el("div");
+    var title = el("div", "clan-title");
     title.append(el("h3", null, c.name || "#" + c.tag));
     if (c.location) title.append(el("p", "where", c.location));
+    var badge = badgeImage(c.badgeId);
+    if (badge) head.append(badge);
     head.append(title, copyButton(c.tag));
     box.append(head);
 

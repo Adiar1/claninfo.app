@@ -23,7 +23,10 @@
 }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
 
-.clan-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.clan-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+.clan-head .crest { flex: none; width: 44px; height: auto; margin-top: -2px; }
+/* Room for a whole word of the name; when there isn't, the tag drops below. */
+.clan-title { flex: 1 1 9.5rem; min-width: 0; }
 .clan h3 { font-size: 1.5rem; line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
 .clan .where { margin-top: 4px; font-size: .92rem; color: var(--ink-soft); font-weight: 600; }
 .tagbtn {
