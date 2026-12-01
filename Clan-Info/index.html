@@ -131,19 +131,21 @@
         </ul>
       </article>
 
-      <article class="cmd" id="famegraph" data-search="famegraph stats fame graph history trend current war player decks family median time off former">
-        <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">&lt;player&gt; [wars]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
+      <article class="cmd" id="famegraph" data-search="famegraph stats fame graph history trend current war player decks family median time off former compare alt accounts">
+        <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">[player] [wars] [compare_with]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
         <p>A graph of one player's war fame, war by war, starting from the first war they were in. Each war also shows the decks they used and the clan's median fame, so you can see how they did next to everyone else.</p>
         <ul class="notes">
           <li><strong>Clan family:</strong> the player is followed across every clan in your <a href="#family"><code>/family</code></a>, like <a href="#whotokick"><code>/whotokick</code></a>, with each clan in its own colour. Former members can be looked up too.</li>
           <li>Wars they weren't in any family clan show as gaps, not zeros. Wars with no decks played are marked in red.</li>
           <li>Decks are out of what they could actually use: a clan that won on day 3 fought for 12 decks, and someone who joined on day 3 had 8.</li>
           <li>Wars on <a href="#timeoff"><code>/timeoff</code></a>, weeks they joined part-way through and weeks the clan didn't battle are shown but not counted in the numbers. When the bot recorded the war, it shows the day they joined.</li>
-          <li>The numbers: average, median, best and lowest fame, decks used out of decks possible, fame per deck, and how often they beat the clan median. The current war shows how they're doing so far.</li>
+          <li>The numbers: average fame, decks used out of decks possible, how often they beat the clan median, and their trend (for example "Up 3 wars in a row"). The current war shows how they're doing so far.</li>
+          <li>Buttons under the graph switch between the last 3, 5 or 10 wars, and <strong>Compare with…</strong> draws a second player as a yellow line. If you have alt accounts linked, you can switch between them there too.</li>
         </ul>
         <table class="params">
-          <tr><td>player</td><td>Required. Player tag or an @mention of a linked user.</td></tr>
+          <tr><td>player</td><td>Optional. Pick from the list (your accounts, then your family's members), type a tag, or @mention a linked user. Leave it empty for your own account.</td></tr>
           <tr><td>wars</td><td>Optional. Up to how many recent finished wars to show, 1–10 (default 10). Wars before they joined are left out.</td></tr>
+          <tr><td>compare_with</td><td>Optional. Another player to draw on the same graph.</td></tr>
         </table>
       </article>
 
