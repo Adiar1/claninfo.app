@@ -4,7 +4,7 @@
 (function () {
   var FEED = "https://45-56-114-189.sslip.io/directory.json";
   var MAX_MEMBERS = 50;
-  var TYPES = { open: "Open", inviteOnly: "Invite only" };
+  var TYPES = { open: "Open", inviteOnly: "Invite only", closed: "Closed · apply on Discord" };
 
   // Local previews can point at a test feed with ?feed=...
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
