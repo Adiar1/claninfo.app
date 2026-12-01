@@ -61,7 +61,8 @@
       <h2>How the bot works</h2>
       <p class="sec-intro">Every command is a Discord slash command: type <code>/</code> and pick it from the list. A few conventions apply everywhere.</p>
 
-      <p><strong>Tags or nicknames.</strong> Anywhere a clan tag is asked for, you can type the real tag (the <code>#</code> is optional, case doesn't matter) or a short nickname set in <code>/family</code>. Start typing and your server's clans pop up as suggestions. Anywhere a player tag is asked for, you can instead @mention a Discord user and the bot uses their linked account.</p>
+      <p><strong>Tags or nicknames.</strong> Anywhere a clan tag is asked for, you can type the real tag (the <code>#</code> is optional, case doesn't matter) or a short nickname set in <code>/family</code>. Start typing and your server's clans pop up as suggestions. Leave the clan empty and the bot uses your clan: the server's only clan, or else the server clan your linked account is in. Anywhere a player tag is asked for, you can instead @mention a Discord user and the bot uses their linked account.</p>
+      <p><strong>Counting wars.</strong> Wherever you can pick an earlier war, <code>wars_ago</code> counts weeks the same way: 0 is this week's war, 1 is last war, 2 the one before, up to 10.</p>
       <p><strong>Who can run what.</strong> Commands have three access levels. Anyone can run commands with no access badge. Commands marked <span class="badge">clan leadership</span> are for the leadership of that clan only: roles given to the clan in <a href="#setup"><code>/setup</code></a>, plus the clan's in-game Leader and Co-Leaders once they've linked their account (a family leader can turn that off). Commands marked <span class="badge">family leaders</span> are for the server owner, anyone with Manage Server, and the family-leader roles picked in <code>/setup</code>; family leaders also count as leadership of every clan. <a href="#permissions"><code>/permissions</code></a> shows who is in each level.</p>
       <p><strong>Per-server settings.</strong> Anything marked <span class="badge">per-server</span> (nicknames, reminders, roles, recruiting) is stored for that Discord server only. Account links are the exception: they're tied to your Discord account and work in any server.</p>
       <p><strong>Interactive results.</strong> Commands marked <span class="badge">interactive</span> reply with menus or buttons: sorting dropdowns, a <strong>Download CSV</strong> button on tables, and so on.</p>
@@ -78,11 +79,11 @@
       <p class="sec-intro">Fame and decks used, war by war. New members are flagged, and members who left mid-war stay in the totals.</p>
 
       <article class="cmd" id="war" data-search="war currentwar lastwar nthwar current last fame decks table history">
-        <h3 class="sig"><span class="slash">/</span>war <span class="arg">&lt;clan&gt; [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>war <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
         <p>Fame and decks used for every member in one war: the current war by default, or an earlier one.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 (default) is the current war, 1 is last war, up to 10. Older than last war is <span class="badge premium">premium</span>.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 (default) is this week's war, 1 is last war, up to 10. Older than last war is <span class="badge premium">premium</span>.</td></tr>
         </table>
         <ul class="notes">
           <li>Switch to any other war from the menu after it posts.</li>
@@ -93,11 +94,11 @@
       </article>
 
       <article class="cmd" id="warreport" data-search="warreport war report recap last week results placement standings summary">
-        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">&lt;clan&gt; [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
         <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished (or that it didn't), war trophies won or lost, and how that compares with the week before.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 1 (default) is the last finished war, 2 the one before, and so on.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 1 (default) is last war, 2 the one before, up to 10.</td></tr>
         </table>
         <ul class="notes">
           <li>Shows the full race standings, the clan's decks used out of decks possible (only counting days it actually battled, so 3-day wins aren't penalized), the top performers, and current members who left decks unused.</li>
@@ -106,10 +107,10 @@
       </article>
 
       <article class="cmd" id="warpreview" data-search="warpreview war preview upcoming week opponents scout prep roster">
-        <h3 class="sig"><span class="slash">/</span>warpreview <span class="arg">&lt;clan&gt;</span><span class="badges"><span class="badge premium">premium</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>warpreview <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>Prep for the week ahead: the clans in this week's race, strongest first by average placement over their last 5 races, with their war trophies, members, wins, how often they finish early, and the fame their members earn per week.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <ul class="notes">
           <li>Ends with your roster: members and open slots, new members since last war, members not linked to Discord, and who left decks unused last war.</li>
@@ -118,12 +119,12 @@
       </article>
 
       <article class="cmd" id="missedattacks" data-search="missedattacks missed attacks decks unused war day who didn't attack slackers report">
-        <h3 class="sig"><span class="slash">/</span>missedattacks <span class="arg">&lt;clan&gt; [day] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>missedattacks <span class="arg">[clan] [day] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>Lists the clan's current members who didn't use all 4 decks on a war day, grouped by how many attacks they missed, with their Discord mention if they're linked.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
           <tr><td>day</td><td>Optional. War day 1–4. Defaults to the latest recorded day; if that day is still running, the report says "so far today".</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 (default) is the latest recorded war, 1 the one before, and so on.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday.</td></tr>
         </table>
         <ul class="notes">
           <li>Uses the same recorded war days as <a href="#dailywar"><code>/dailywar</code></a>, so it only covers days since recording started for the clan.</li>
@@ -135,7 +136,7 @@
         <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">[player] [wars] [compare_with]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
         <p>A graph of one player's war fame, war by war, starting from the first war they were in. Each war also shows the decks they used and the clan's median fame, so you can see how they did next to everyone else.</p>
         <ul class="notes">
-          <li><strong>Clan family:</strong> the player is followed across every clan in your <a href="#family"><code>/family</code></a>, like <a href="#whotokick"><code>/whotokick</code></a>, with each clan in its own colour. Former members can be looked up too.</li>
+          <li><strong>Clan family:</strong> the player is followed across every clan in your <a href="#family"><code>/family</code></a>, like <a href="#rankcheck"><code>/rankcheck</code></a>, with each clan in its own colour. Former members can be looked up too.</li>
           <li>Wars they weren't in any family clan show as gaps, not zeros. Wars with no decks played are marked in red.</li>
           <li>Decks are out of what they could actually use: a clan that won on day 3 fought for 12 decks, and someone who joined on day 3 had 8.</li>
           <li>Wars on <a href="#timeoff"><code>/timeoff</code></a>, weeks they joined part-way through and weeks the clan didn't battle are shown but not counted in the numbers. When the bot recorded the war, it shows the day they joined.</li>
@@ -150,11 +151,11 @@
       </article>
 
       <article class="cmd" id="dailywar" data-search="dailywar daily day war fame scores rewards per day decks csv">
-        <h3 class="sig"><span class="slash">/</span>dailywar <span class="arg">&lt;clan&gt; [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>dailywar <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
         <p>The fame each player earned on each war day (days 1–4) plus their weekly total, which is handy for rewards.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 (default) is the latest recorded war, 1 the one before, and so on.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday.</td></tr>
         </table>
         <ul class="notes">
           <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute in the last 15 minutes before the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
@@ -170,18 +171,18 @@
       <p class="sec-intro">Look up players, browse a roster, and get data-backed suggestions for who to promote or kick.</p>
 
       <article class="cmd" id="player" data-search="player profile trophies cards ranked stats">
-        <h3 class="sig"><span class="slash">/</span>player <span class="arg">&lt;player&gt;</span></h3>
+        <h3 class="sig"><span class="slash">/</span>player <span class="arg">[player]</span></h3>
         <p>A detailed profile: trophies, card levels, ranked results, war stats, and clan role.</p>
         <table class="params">
-          <tr><td>player</td><td>Required. Player tag or an @mention of a linked user.</td></tr>
+          <tr><td>player</td><td>Optional. Pick from the list of your accounts and your clans' members, type a tag, or @mention a linked user. Leave it empty for your own account.</td></tr>
         </table>
       </article>
 
       <article class="cmd" id="members" data-search="members roster clan viewlinks new former linked not linked weeks average fame list">
-        <h3 class="sig"><span class="slash">/</span>members <span class="arg">&lt;clan&gt;</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge">interactive</span></span></h3>
         <p>The clan's roster: each member's rank, how many weeks they've been in the clan, their average fame per war, and their Discord name if they're linked.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <ul class="notes">
           <li>Buttons switch between <strong>All members</strong>, <strong>New members</strong> (joined since the last war), <strong>Former this season</strong> (fought for the clan this season and have since left), and <strong>Not linked</strong> (who still needs to link to Discord).</li>
@@ -199,45 +200,32 @@
       </article>
 
       <div class="callout">
-        <p><strong>How recommendations work.</strong> Until a leader sets rank requirements, <a href="#whotokick"><code>/whotokick</code></a> and <a href="#whotopromote"><code>/whotopromote</code></a> rank members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Available means 4 per war day the player was actually in the family, so someone who joined on day 3 had 8, not 16, and days after a clan crossed the finish line don't count (one member playing on alone doesn't change that). The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge, and wars someone spent on <a href="#timeoff"><code>/timeoff</code></a> aren't counted. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
-        <p><strong>Rank requirements.</strong> Once a leader sets them with <a href="#rankrules"><code>/rankrules</code></a>, all three commands below list exactly the members whose in-game rank doesn't match what they've earned: below the Member bar (kick), earned a higher rank (promote), or holding a rank they no longer meet (demote).</p>
+        <p><strong>How recommendations work.</strong> Until a leader sets rank requirements, <a href="#rankcheck"><code>/rankcheck</code></a> ranks members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Available means 4 per war day the player was actually in the family, so someone who joined on day 3 had 8, not 16, and days after a clan crossed the finish line don't count (one member playing on alone doesn't change that). The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge, and wars someone spent on <a href="#timeoff"><code>/timeoff</code></a> aren't counted. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
+        <p><strong>Rank requirements.</strong> Once a leader sets them with <a href="#rankrules"><code>/rankrules</code></a>, <code>/rankcheck</code> lists exactly the members whose in-game rank doesn't match what they've earned: below the Member bar (kick), earned a higher rank (promote), or holding a rank they no longer meet (demote).</p>
       </div>
 
-      <article class="cmd" id="whotokick" data-search="whotokick kick remove recommendations worst inactive">
-        <h3 class="sig"><span class="slash">/</span>whotokick <span class="arg">&lt;clan&gt; [n] [exclude_leadership]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
-        <p>With rank requirements set, lists members below the Member requirements, with what they're missing. Without them, lists the least active members first: lowest share of available war decks used, then lowest fame per deck. A starting point, not a verdict.</p>
+      <article class="cmd" id="rankcheck" data-search="rankcheck whotokick whotopromote whotodemote kick remove promote demote elder coleader recommendations inactive best rank">
+        <span id="whotokick"></span><span id="whotopromote"></span><span id="whotodemote"></span>
+        <h3 class="sig"><span class="slash">/</span>rankcheck <span class="arg">[clan] [show] [n] [exclude_leadership]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
+        <p>Who to kick, promote or demote. Buttons on the result switch between the three lists.</p>
+        <ul class="notes">
+          <li><strong>Who to kick:</strong> with rank requirements set, members below the Member requirements, with what they're missing. Without them, the least active members first: lowest share of available war decks used, then lowest fame per deck. A starting point, not a verdict.</li>
+          <li><strong>Who to promote:</strong> with rank requirements set, members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, the most reliable members first, by share of available war decks used, then the longer record, then fame per deck. Leaders are never listed.</li>
+          <li><strong>Who to demote:</strong> members holding a rank they no longer meet under the clan's <a href="#rankrules"><code>/rankrules</code></a>, the rank they've earned instead, and what they're missing. People holding an invite-only rank are never listed. Needs rank requirements to be set.</li>
+        </ul>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>show</td><td>Optional. Who to kick (default), Who to promote, or Who to demote.</td></tr>
           <tr><td>n</td><td>Optional. How many to list, 1–15 (default 5).</td></tr>
-          <tr><td>exclude_leadership</td><td>Optional. Set True to skip Co-Leaders and Leaders (default False).</td></tr>
-        </table>
-      </article>
-
-      <article class="cmd" id="whotopromote" data-search="whotopromote promote elder coleader recommendations best">
-        <h3 class="sig"><span class="slash">/</span>whotopromote <span class="arg">&lt;clan&gt; [n] [exclude_leadership]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
-        <p>With rank requirements set, lists members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, lists the most reliable members first, by share of available war decks used, then the longer record, then fame per deck. Leaders are never listed.</p>
-        <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
-          <tr><td>n</td><td>Optional. How many to list, 1–15 (default 5).</td></tr>
-          <tr><td>exclude_leadership</td><td>Optional. Set True to skip existing leadership (default False).</td></tr>
-        </table>
-      </article>
-
-      <article class="cmd" id="whotodemote" data-search="whotodemote demote rank down elder coleader requirements">
-        <h3 class="sig"><span class="slash">/</span>whotodemote <span class="arg">&lt;clan&gt; [n] [exclude_leadership]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
-        <p>Lists members holding a rank they no longer meet under the clan's <a href="#rankrules"><code>/rankrules</code></a>, the rank they've earned instead, and what they're missing. People holding an invite-only rank are never listed. Needs rank requirements to be set.</p>
-        <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
-          <tr><td>n</td><td>Optional. How many to list, 1–15 (default 5).</td></tr>
-          <tr><td>exclude_leadership</td><td>Optional. Set True to skip Co-Leaders and Leaders (default False).</td></tr>
+          <tr><td>exclude_leadership</td><td>Optional. Set True to leave out Co-Leaders and Leaders (default False).</td></tr>
         </table>
       </article>
 
       <article class="cmd" id="rankrules" data-search="rankrules rank requirements rules member elder coleader invite only setup promote kick demote">
-        <h3 class="sig"><span class="slash">/</span>rankrules <span class="arg">&lt;clan&gt;</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
-        <p>Sets what it takes to hold each in-game rank in a clan. The kick, promote and demote commands then compare every member's rank against these rules.</p>
+        <h3 class="sig"><span class="slash">/</span>rankrules <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <p>Sets what it takes to hold each in-game rank in a clan. <code>/rankcheck</code> then compares every member's rank against these rules.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <p><strong>Quick start:</strong> pick a <strong>template</strong>, then use <strong>Edit</strong> on any rank to put in your clan's own numbers.</p>
         <table class="params">
@@ -271,7 +259,7 @@
           <li>The last day can be a date or a length, like <code>1 week</code> or <code>5 days</code>. Leave it empty for a single day.</li>
           <li>If something can't be read, the bot says which box and a <strong>Fix it</strong> button reopens the form with what you typed.</li>
           <li>Up to 90 days at a time, starting up to 90 days ago. Dates are whole days in UTC.</li>
-          <li>While someone is away: <a href="#reminders">reminders</a> name them at the end instead of pinging them, <a href="#missedattacks">missed-attack reports</a> list them as on time off, and <a href="#whotokick"><code>/whotokick</code></a> and <a href="#whotodemote"><code>/whotodemote</code></a> leave them out. <a href="#warreport"><code>/warreport</code></a> marks their unused decks as time off.</li>
+          <li>While someone is away: <a href="#reminders">reminders</a> name them at the end instead of pinging them, <a href="#missedattacks">missed-attack reports</a> list them as on time off, and <a href="#rankcheck"><code>/rankcheck</code></a> leaves them out of kicks and demotions. <a href="#warreport"><code>/warreport</code></a> marks their unused decks as time off.</li>
           <li>Any war that overlaps their time off is skipped when judging them, and the judging window reaches back to older wars instead, so coming back doesn't put them on the kick list.</li>
           <li>Giving time off again over the same dates replaces it, which is how to fix a mistake.</li>
           <li>Changing someone's time off is for their clan's leadership or a family leader.</li>
@@ -309,7 +297,7 @@
         <h3 class="sig"><span class="slash">/</span>search <span class="arg">&lt;player tag&gt;</span></h3>
         <p>Finds the Discord account a Clash Royale tag is linked to, which is handy when someone's Discord name doesn't match their in-game name. Shows whether it's their main or an alt, plus the player's clan.</p>
         <table class="params">
-          <tr><td>player tag</td><td>Required. The player's tag, with or without the <code>#</code>.</td></tr>
+          <tr><td>player tag</td><td>Required. Pick from your clans' members, or type a tag with or without the <code>#</code>.</td></tr>
         </table>
       </article>
 
@@ -368,7 +356,7 @@
 
       <article class="cmd" id="family" data-search="family clan family feeder clans group which clans list add remove nickname nicklink viewnicks shortcut">
         <h3 class="sig"><span class="slash">/</span>family<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
-        <p>Choose exactly which clans make up this server's clan family. Player history in <code>/whotokick</code>, <code>/whotopromote</code>, <code>/whotodemote</code> and <code>/rankrules</code> follows people across these clans, so moving between them or helping one out keeps their record, and every family clan's war days are recorded.</p>
+        <p>Choose exactly which clans make up this server's clan family. Player history in <code>/rankcheck</code> and <code>/rankrules</code> follows people across these clans, so moving between them or helping one out keeps their record, and every family clan's war days are recorded.</p>
         <ul class="notes">
           <li><strong>Add clan</strong> by tag, <strong>Add all nicknamed clans</strong> as a quick start, remove clans from the menu, or <strong>Clear family</strong>.</li>
           <li><strong>Nicknames:</strong> pick a clan to give it a short nickname (up to 4 characters, like <code>hl</code>) that works anywhere a clan tag is asked for. Leave it empty to remove it. Each nickname is shown next to its clan here.</li>
@@ -378,10 +366,10 @@
       </article>
 
       <article class="cmd" id="reminders" data-search="reminders war attack reminders schedule times timezone channel">
-        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">&lt;clan&gt;</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
         <p>Sets up automatic reminders that ping members who still have attacks left, on war days (Thursday–Sunday). Run it again to edit or delete.</p>
         <table class="params">
-          <tr><td>clan</td><td>Required. Clan tag or a server nickname.</td></tr>
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <p><strong>Setup walkthrough:</strong></p>
         <ol class="steps">
