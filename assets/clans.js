@@ -62,6 +62,11 @@
     else if (openSpots(c) > 0) flags.append(el("span", "flag", openSpots(c) + " open " + (openSpots(c) === 1 ? "spot" : "spots")));
     else flags.append(el("span", "flag", "Full right now"));
     if (TYPES[c.type]) flags.append(el("span", "flag", TYPES[c.type]));
+    if (c.verified) {
+      var badge = el("span", "flag verified", "Verified");
+      badge.title = "This clan shows claninfo.app in its in-game description, so its leaders stand by this listing.";
+      flags.prepend(badge);
+    }
     box.append(flags);
 
     var stats = el("dl", "stats");
@@ -93,6 +98,7 @@
   }
 
   var SORTS = {
+    top: function (a, b) { return (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || b.warTrophies - a.warTrophies; },
     war: function (a, b) { return b.warTrophies - a.warTrophies; },
     open: function (a, b) { return openSpots(b) - openSpots(a) || b.warTrophies - a.warTrophies; },
     score: function (a, b) { return b.score - a.score; },
@@ -114,7 +120,7 @@
         && (isNaN(trophies) || (c.requiredTrophies || 0) <= trophies)
         && (!inputs.open.checked || openSpots(c) > 0)
         && (!inputs.discord.checked || c.invite);
-    }).sort(SORTS[inputs.sort.value] || SORTS.war);
+    }).sort(SORTS[inputs.sort.value] || SORTS.top);
 
     list.replaceChildren.apply(list, shown.map(card));
     if (!clans.length) {

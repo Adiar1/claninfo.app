@@ -37,6 +37,8 @@
 .flags { display: flex; flex-wrap: wrap; gap: 6px; }
 .flag { font: 800 .78rem/1.6 var(--text); border: 2px solid var(--outline); border-radius: 6px; padding: 0 8px; color: var(--olive-ink); white-space: nowrap; }
 .flag.need { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
+.flag.verified { border-color: var(--curl-line); color: var(--ink); background: var(--paper); cursor: help; }
+.flag.verified::before { content: "✓ "; color: var(--curl-line); }
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; }
 .stats div { background: var(--paper); border-radius: 8px; padding: 8px 6px 7px; text-align: center; }
