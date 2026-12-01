@@ -40,8 +40,13 @@
 .flags { display: flex; flex-wrap: wrap; gap: 6px; }
 .flag { font: 800 .78rem/1.6 var(--text); border: 2px solid var(--outline); border-radius: 6px; padding: 0 8px; color: var(--olive-ink); white-space: nowrap; }
 .flag.need { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
-.flag.verified { border-color: var(--curl-line); color: var(--ink); background: var(--paper); cursor: help; }
-.flag.verified::before { content: "✓ "; color: var(--curl-line); }
+
+.wars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .86rem; color: var(--ink-soft); }
+.wars-label { font-weight: 700; flex-basis: 100%; }
+.ranks { display: inline-flex; gap: 5px; }
+.rank { font: 800 .8rem/1.6 var(--text); min-width: 2.6em; text-align: center; border: 2px solid var(--outline); border-radius: 6px; color: var(--ink); background: var(--paper); cursor: help; }
+.rank.first { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
+.wars-fame { font-weight: 600; }
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; }
 .stats div { background: var(--paper); border-radius: 8px; padding: 8px 6px 7px; text-align: center; }

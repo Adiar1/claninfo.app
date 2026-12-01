@@ -59,6 +59,39 @@
     return img;
   }
 
+  function ordinal(n) {
+    var s = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+    return n + s;
+  }
+
+  function recentWars(c) {
+    return (c.recentWars || []).filter(function (w) { return w && w.rank; });
+  }
+
+  // Average place over the clan's recent races; clans with no record sort last.
+  function averagePlace(c) {
+    var wars = recentWars(c);
+    if (!wars.length) return Infinity;
+    return wars.reduce(function (sum, w) { return sum + w.rank; }, 0) / wars.length;
+  }
+
+  // The clan's last few river races, newest first: place in each, and average fame.
+  function warRecord(list) {
+    var wars = (list || []).filter(function (w) { return w && w.rank; });
+    if (!wars.length) return null;
+    var box = el("div", "wars");
+    box.append(el("span", "wars-label", "Last " + wars.length + (wars.length === 1 ? " war" : " wars") + ", newest first"));
+    var ranks = el("span", "ranks");
+    wars.forEach(function (w) {
+      var chip = el("span", "rank" + (w.rank === 1 ? " first" : ""), ordinal(w.rank));
+      chip.title = num(w.fame) + " fame";
+      ranks.append(chip);
+    });
+    var avg = wars.reduce(function (sum, w) { return sum + (w.fame || 0); }, 0) / wars.length;
+    box.append(ranks, el("span", "wars-fame", num(Math.round(avg)) + " fame a war on average"));
+    return box;
+  }
+
   function card(c, i) {
     var box = el("article", "clan");
     box.style.setProperty("--i", Math.min(i, 12));
@@ -77,17 +110,15 @@
     else if (openSpots(c) > 0) flags.append(el("span", "flag", openSpots(c) + " open " + (openSpots(c) === 1 ? "spot" : "spots")));
     else flags.append(el("span", "flag", "Full right now"));
     if (TYPES[c.type]) flags.append(el("span", "flag", TYPES[c.type]));
-    if (c.verified) {
-      var badge = el("span", "flag verified", "Verified");
-      badge.title = "This clan names Clan Info in its in-game description, so its leaders stand by this listing.";
-      flags.prepend(badge);
-    }
     box.append(flags);
 
     var stats = el("dl", "stats");
     stats.append(stat("Members", (c.members || 0) + "/" + MAX_MEMBERS), stat("War trophies", num(c.warTrophies)),
                  stat("Trophies needed", num(c.requiredTrophies)), stat("Donations a week", num(c.donations)));
     box.append(stats);
+
+    var record = warRecord(c.recentWars);
+    if (record) box.append(record);
 
     if (c.pitch) box.append(el("p", "pitch", c.pitch));
     if (c.description) box.append(el("p", "desc", c.description));
@@ -113,8 +144,8 @@
   }
 
   var SORTS = {
-    top: function (a, b) { return (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || b.warTrophies - a.warTrophies; },
     war: function (a, b) { return b.warTrophies - a.warTrophies; },
+    form: function (a, b) { return averagePlace(a) - averagePlace(b) || b.warTrophies - a.warTrophies; },
     open: function (a, b) { return openSpots(b) - openSpots(a) || b.warTrophies - a.warTrophies; },
     score: function (a, b) { return b.score - a.score; },
     name: function (a, b) { return a.name.localeCompare(b.name); }
@@ -135,7 +166,7 @@
         && (isNaN(trophies) || (c.requiredTrophies || 0) <= trophies)
         && (!inputs.open.checked || openSpots(c) > 0)
         && (!inputs.discord.checked || c.invite);
-    }).sort(SORTS[inputs.sort.value] || SORTS.top);
+    }).sort(SORTS[inputs.sort.value] || SORTS.war);
 
     list.replaceChildren.apply(list, shown.map(card));
     if (!clans.length) {
