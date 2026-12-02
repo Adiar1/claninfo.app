@@ -186,7 +186,7 @@
         <ul class="notes">
           <li>Buttons switch between <strong>All members</strong>, <strong>New members</strong> (joined since the last war), <strong>Former this season</strong> (fought for the clan this season and have since left), and <strong>Not linked</strong> (who still needs to link to Discord).</li>
           <li>Sort by rank, name, average fame, or time in the clan.</li>
-          <li>Average fame and weeks look back up to 10 wars. Download CSV includes tags and Discord IDs.</li>
+          <li>Average fame and weeks count every war on record: Clash Royale shows a clan's last 10, and the bot keeps each finished war it sees, so this reaches further back over time. Download CSV includes tags and Discord IDs.</li>
         </ul>
       </article>
 
@@ -235,7 +235,7 @@
         </table>
         <ul class="notes">
           <li><strong>Member</strong> is the bar for staying in the clan. Each rank can use any mix of these, leaving a box empty for no requirement: <strong>% of war decks used</strong>, <strong>fame needed in every war</strong>, <strong>fame per deck</strong>, and a place in the <strong>top X% of the clan by average fame</strong>.</li>
-          <li><strong>How requirements combine:</strong> for each rank, choose <em>must meet all</em> or <em>any one is enough</em>. <strong>Weeks in the clan family</strong> (how many of the last 10 wars someone was in one of your <a href="#family"><code>/family</code></a> clans, in a row or not) is always required on top, so new members can't skip ahead.</li>
+          <li><strong>How requirements combine:</strong> for each rank, choose <em>must meet all</em> or <em>any one is enough</em>. <strong>Weeks in the clan family</strong> (how many wars on record someone was in one of your <a href="#family"><code>/family</code></a> clans, in a row or not) is always required on top, so new members can't skip ahead.</li>
           <li><strong>Weekly fame</strong> is checked against every judged war, and is scaled down for partial weeks: a member who could only use 12 of 16 decks that week (joined mid-week, or the clan crossed the finish line early) needs 3/4 of the minimum.</li>
           <li>"Top X%" compares each member with the rest of the clan's judged members: top 10% of a 38-member clan is the best 4, and anyone tied with the last one in counts too.</li>
           <li>Mark Elder or Co-Leader <strong>invite only</strong> if no stats should earn it. Nobody is suggested for an invite-only rank, and people holding one are never suggested for demotion (they still have to meet the Member bar).</li>
