@@ -31,8 +31,15 @@
 (function () {
   var INVITE = "https://discord.com/oauth2/authorize?client_id=1260102504377483286";
   var TRACK = "https://45-56-114-189.sslip.io/track?from=";
-  var source = (new URLSearchParams(location.search).get("from") || "direct").toLowerCase();
-  if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(source)) source = "other";
+  // ?as=me adds Clan Info to the visitor's own account (a user app) instead of a server.
+  var params = new URLSearchParams(location.search);
+  var source = (params.get("from") || "direct").toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{0,28}$/.test(source)) source = "other";
+  if (params.get("as") === "me") {
+    INVITE += "&integration_type=1&scope=applications.commands";
+    source += "-me";
+    document.getElementById("link").href = INVITE;
+  }
   var gone = false;
   function go() { if (!gone) { gone = true; location.replace(INVITE); } }
   try {

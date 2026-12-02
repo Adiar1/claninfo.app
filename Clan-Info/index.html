@@ -77,9 +77,10 @@
       <p><strong>Per-server settings.</strong> Anything marked <span class="badge">per-server</span> (nicknames, reminders, roles, recruiting) is stored for that Discord server only. Account links are the exception: they're tied to your Discord account and work in any server.</p>
       <p><strong>Interactive results.</strong> Commands marked <span class="badge">interactive</span> reply with menus or buttons: sorting dropdowns, a <strong>Download CSV</strong> button on tables, and so on.</p>
       <p><strong>Premium.</strong> Commands marked <span class="badge premium">premium</span> need a Premium subscription for the server. See <a href="#premium">Premium</a>.</p>
+      <p id="anywhere"><strong>Use it anywhere.</strong> You can also <a href="../add/?from=guide&amp;as=me">add Clan Info to your own Discord account</a>. Then the commands marked <span class="badge">works anywhere</span> (<code>/player</code>, <code>/profile</code>, <code>/war</code>, <code>/members</code>, <code>/race</code>, <code>/tournament</code> and <code>/help</code>) work in any server, in DMs and in group chats, even where the bot hasn't been added. In a server without the bot, that server's nicknames and settings don't apply, and wars older than last week need a server with Premium.</p>
 
       <article class="cmd" id="help" data-search="help info about bot overview guide">
-        <h3 class="sig"><span class="slash">/</span>help</h3>
+        <h3 class="sig"><span class="slash">/</span>help<span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>Posts a short overview of the bot inside Discord: what it does and a link back to this guide.</p>
       </article>
     </section>
@@ -89,7 +90,7 @@
       <p class="sec-intro">Fame and decks used, war by war. New members are flagged, and members who left mid-war stay in the totals.</p>
 
       <article class="cmd" id="war" data-search="war currentwar lastwar nthwar current last fame decks table history">
-        <h3 class="sig"><span class="slash">/</span>war <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>war <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>Fame and decks used for every member in one war: the current war by default, or an earlier one.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -104,7 +105,7 @@
       </article>
 
       <article class="cmd" id="race" data-search="race river race live projection projected finish medals today standings colosseum">
-        <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>The live river race: every clan's medals and decks today, and where each clan is projected to finish.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -198,7 +199,7 @@
       <p class="sec-intro">Look up players, browse a roster, and get data-backed suggestions for who to promote or kick.</p>
 
       <article class="cmd" id="player" data-search="player profile trophies cards ranked stats">
-        <h3 class="sig"><span class="slash">/</span>player <span class="arg">[player]</span></h3>
+        <h3 class="sig"><span class="slash">/</span>player <span class="arg">[player]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>A detailed profile: trophies, card levels, ranked results, war stats, and clan role.</p>
         <table class="params">
           <tr><td>player</td><td>Optional. Pick from the list of your accounts and your clans' members, type a tag, or @mention a linked user. Leave it empty for your own account.</td></tr>
@@ -206,7 +207,7 @@
       </article>
 
       <article class="cmd" id="members" data-search="members roster clan viewlinks new former linked not linked weeks average fame list">
-        <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>The clan's roster: each member's rank, how many weeks they've been in the clan, their average fame per war, and their Discord name if they're linked.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -219,7 +220,7 @@
       </article>
 
       <article class="cmd" id="tournament" data-search="tournament rankings standings scores rank tourny">
-        <h3 class="sig"><span class="slash">/</span>tournament <span class="arg">&lt;tournament&gt;</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>tournament <span class="arg">&lt;tournament&gt;</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>Tournament standings: every entrant's name, score, and rank.</p>
         <table class="params">
           <tr><td>tournament</td><td>Required. The tournament tag.</td></tr>
@@ -312,7 +313,7 @@
       </article>
 
       <article class="cmd" id="profile" data-search="profile view linked tags accounts someone">
-        <h3 class="sig"><span class="slash">/</span>profile <span class="arg">[user]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>profile <span class="arg">[user]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>Shows the Clash accounts linked to you (or someone you mention), with clan and trophies. Pick any account to open its full player profile.</p>
         <table class="params">
           <tr><td>user</td><td>Optional. View another user's linked accounts.</td></tr>
