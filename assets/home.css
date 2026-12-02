@@ -29,44 +29,6 @@
 @keyframes follow { from { opacity: 0; transform: translateY(10px); } }
 @keyframes settle { from { opacity: 0; transform: translateY(26px) rotate(-7deg); } }
 
-/* A second kind of button for indigo: the logo's outline, with no fill. */
-.btn-line { background: transparent; color: var(--on-indigo); box-shadow: 0 4px 0 var(--indigo-deep); }
-.btn-line:hover { background: rgba(253, 251, 230, .08); box-shadow: 0 5px 0 var(--indigo-deep); }
-.btn-line:active { box-shadow: 0 1px 0 var(--indigo-deep); }
-
-/* ---------- Find a clan: the first thing on the scroll, for players ----------
-   An indigo plate holding a search that opens the directory, and the live
-   top clans drawn with the directory's own cards (assets/clans.css, clans.js). */
-.find { padding: 64px 0 76px; }
-.find-panel {
-  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 28px 48px; align-items: end;
-  background: var(--indigo); color: var(--on-indigo); border-radius: 18px; padding: 40px 40px 36px;
-  box-shadow: 0 0 0 3px var(--outline), 0 8px 0 3px var(--indigo-deep);
-}
-.find-kicker { font: 700 .95rem/1.3 var(--text); color: var(--outline); letter-spacing: .02em; }
-.find-intro h2 { margin-top: 6px; font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1; letter-spacing: .005em; text-shadow: 0 .05em 0 var(--indigo-deep); }
-.find-intro > p:last-child { margin-top: 14px; color: var(--on-indigo-soft); font-size: 1.08rem; max-width: 32em; }
-.find-search { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: end; }
-.find-search .tool { color: var(--on-indigo-soft); }
-.find-search .btn { grid-column: 1 / -1; }
-.find .filter {
-  width: 100%; font: 400 1rem/1.4 var(--text); color: var(--ink); background: var(--paper-hi);
-  border: 2px solid var(--outline); border-radius: 10px; padding: 10px 12px;
-}
-.find .filter::placeholder { color: var(--olive-ink); }
-.find .filter:focus { outline: 3px solid var(--outline); outline-offset: 1px; }
-.find .clans { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(300px, 370px)); justify-content: center; color: var(--ink); }
-.find .clan { box-shadow: 0 4px 0 var(--indigo-deep); }
-.find .nothing, .find-loading { grid-column: 1 / -1; color: var(--on-indigo-soft); }
-.find .nothing strong { color: var(--on-indigo); }
-.find-loading { padding: 40px 0; text-align: center; font-weight: 700; }
-.find-all { grid-column: 1 / -1; text-align: center; }
-.find-leaders { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; align-items: baseline; }
-.find-leaders h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: .005em; }
-.find-leaders p { color: var(--ink-soft); }
-.find-leaders code { color: var(--ink); }
-.find + .showcase { border-top: 2px solid var(--rule); }
-
 /* ---------- the showcase: ten features, one tile each, all the same size ---------- */
 .showcase { padding: 72px 0 92px; }
 .showcase-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; margin-bottom: 44px; }
@@ -156,9 +118,6 @@
   .showcase-head { margin-bottom: 32px; }
   .tiles { gap: 48px 36px; }
   .plate-row .split { padding: 60px 0; }
-  .find { padding: 44px 0 56px; }
-  .find-panel { grid-template-columns: minmax(0, 1fr); padding: 30px 26px 28px; }
-  .find-leaders { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   .note { position: static; }
   .also dl, .plans { margin-top: 32px; }
 }
@@ -172,13 +131,9 @@
   .hero h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
   .hero .lede { font-size: 1.14rem; }
   .hero .actions .btn { width: 100%; }
+  .hero .actions { gap: 14px; }
   /* windows run to the paper's edges so the text in them stays readable */
   .win { margin: 0 calc(6px - var(--pad)); border-radius: 6px; box-shadow: 0 0 0 2px var(--indigo); }
-  /* the plate runs to the paper's edges, like the screenshots */
-  .find-panel { margin: 0 calc(6px - var(--pad)); padding: 26px 16px 24px; border-radius: 12px; }
-  .find-search { grid-template-columns: minmax(0, 1fr); }
-  .find .clans { grid-template-columns: minmax(0, 1fr); }
-  .find .clan:nth-child(n+3) { display: none; }
   .also .item { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .plan { padding: 22px 20px 24px; }
   .plan .price { font-size: 2.2rem; }

@@ -85,6 +85,10 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .btn:hover { background: var(--paper-hi); transform: translateY(-1px); box-shadow: 0 5px 0 var(--curl-line); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--curl-line); }
 .btn svg { flex: none; }
+/* the second button on indigo: the logo's outline with no fill */
+.btn-line { background: transparent; color: var(--on-indigo); box-shadow: 0 4px 0 var(--indigo-deep); }
+.btn-line:hover { background: rgba(253, 251, 230, .08); box-shadow: 0 5px 0 var(--indigo-deep); }
+.btn-line:active { box-shadow: 0 1px 0 var(--indigo-deep); }
 .btn-sm { padding: 6px 14px; font-size: .92rem; border-radius: 10px; border-width: 2px; box-shadow: 0 3px 0 var(--curl-line); }
 .btn-sm:hover { box-shadow: 0 4px 0 var(--curl-line); }
 .btn-sm:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--curl-line); }

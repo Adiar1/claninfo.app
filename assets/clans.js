@@ -1,7 +1,6 @@
 // The clan directory: reads the listed clans from the bot's server and shows
-// them as cards, with search, filters and sorting. On the landing page it
-// shows the top few clans instead. Everything a clan's leaders or the game
-// wrote is put on the page as plain text, never as HTML.
+// them as cards, with search, filters and sorting. Everything a clan's leaders
+// or the game wrote is put on the page as plain text, never as HTML.
 (function () {
   var FEED = "https://45-56-114-189.sslip.io/directory.json";
   var MAX_MEMBERS = 50;
@@ -11,12 +10,8 @@
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var override = local && new URLSearchParams(location.search).get("feed");
 
-  var ASSETS = new URL(".", document.currentScript.src);
-  var FEATURED = 3;
-
   var $ = function (id) { return document.getElementById(id); };
-  var featured = $("featured-clans");
-  var list = featured || $("clans"), count = featured ? $("featured-count") : $("count");
+  var list = $("clans"), count = $("count");
   var inputs = { q: $("q"), where: $("where"), trophies: $("trophies"), sort: $("sort"), open: $("open"), discord: $("discord") };
   var clans = [];
 
@@ -55,7 +50,7 @@
   function badgeImage(id) {
     if (!(Number.isInteger(id) && id >= 16000000 && id < 16000180)) return null;
     var img = el("img", "crest");
-    img.src = new URL("badges/" + id + ".webp", ASSETS).href;
+    img.src = "../assets/badges/" + id + ".webp";
     img.alt = "";
     img.width = 44;
     img.height = 52;
@@ -191,34 +186,19 @@
     places.forEach(function (place) { inputs.where.append(new Option(place, place)); });
   }
 
-  // The landing page: the clans with the most war trophies, and how many there are in all.
-  function renderFeatured() {
-    var top = clans.slice().sort(SORTS.war).slice(0, FEATURED);
-    list.replaceChildren.apply(list, top.map(card));
-    if (!clans.length) list.append(nothing("No clans listed yet", "Leaders: run /directory in your Discord server to list yours."));
-    if (count) count.textContent = clans.length > top.length ? "See all " + clans.length + " clans" : "Open Find a clan";
-  }
-
-  if (!featured) {
-    // A search sent from the landing page arrives as ?q=...&trophies=...
-    var asked = new URLSearchParams(location.search);
-    if (asked.get("q")) inputs.q.value = asked.get("q").slice(0, 80);
-    if (/^\d{1,5}$/.test(asked.get("trophies") || "")) inputs.trophies.value = asked.get("trophies");
-    Object.keys(inputs).forEach(function (key) {
-      inputs[key].addEventListener(key === "q" || key === "trophies" ? "input" : "change", render);
-    });
-  }
+  Object.keys(inputs).forEach(function (key) {
+    inputs[key].addEventListener(key === "q" || key === "trophies" ? "input" : "change", render);
+  });
 
   fetch(override || FEED, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       clans = (data.clans || []).filter(function (c) { return c && c.tag; });
-      if (featured) return renderFeatured();
       fillPlaces();
       render();
     })
     .catch(function () {
-      if (!featured) count.textContent = "";
+      count.textContent = "";
       list.replaceChildren(nothing("Couldn't load the clans", "Try again in a minute."));
     });
 })();
