@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/clans.css">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
@@ -40,7 +41,7 @@
       <p class="lede">War reports, promotion lists, war-day reminders, recruiting and member roles, for one clan or a whole family of clans. Plus a free listing in the <a href="clans/">clan directory</a>.</p>
       <div class="actions">
         <a class="btn" href="add/?from=site-home"><svg width="20" height="20" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
-        <a href="Clan-Info/">Read the commands</a>
+        <a class="btn btn-line" href="clans/">Find a clan</a>
       </div>
       <p class="terms">Free to add. Premium is <b>$4.99 a month</b> per server, and the first 7 days are free.</p>
     </div>
@@ -51,6 +52,27 @@
 <main class="scroll">
   <div class="roll roll-top" aria-hidden="true"><div class="tube"></div></div>
   <div class="paper">
+  <section class="find" id="find" aria-labelledby="find-title">
+    <div class="find-panel">
+      <div class="find-intro">
+        <p class="find-kicker">Looking for a clan?</p>
+        <h2 id="find-title">Find a clan</h2>
+        <p>Clash Royale clans that want players, with their war trophies, open spots, recent wars and a button into their Discord. Every clan is listed by its own leaders.</p>
+      </div>
+      <form class="find-search" action="clans/" method="get" role="search">
+        <label class="tool grow"><span>Search</span><input class="filter" name="q" type="search" placeholder="Name, tag or country" autocomplete="off" maxlength="80"></label>
+        <label class="tool"><span>My trophies</span><input class="filter" name="trophies" type="number" inputmode="numeric" min="0" max="20000" step="100" placeholder="Any"></label>
+        <button class="btn" type="submit">Search clans</button>
+      </form>
+      <div class="clans" id="featured-clans" aria-live="polite"><p class="find-loading">Loading clans…</p></div>
+      <p class="find-all"><a class="btn btn-line" href="clans/" id="featured-count">Open Find a clan</a></p>
+    </div>
+    <div class="find-leaders" id="directory">
+      <h3>Lead a clan? List it for free.</h3>
+      <p>Run <code>/directory</code> in your server. A Leader or Co-Leader puts a short code in the clan's in-game description once, so nobody can list a clan they don't run. Members, war trophies and requirements then update every hour, and the listing gets a Join our Discord button to a channel you pick. No Premium needed.</p>
+    </div>
+  </section>
+
   <section class="showcase" id="features">
     <header class="showcase-head">
       <h2>What it does</h2>
@@ -120,21 +142,7 @@
     </div>
   </section>
 
-  <section class="plate-row also" id="directory">
-    <div class="split">
-      <div class="note">
-        <h2>Get found by recruits</h2>
-        <p><code>/directory</code> lists your clans on <a href="clans/">Find a clan</a>, where players looking for a clan can search by country, trophies and open spots, then join your Discord.</p>
-      </div>
-      <dl>
-        <div class="item"><dt>Free</dt><dd>for every server with Clan Info, no Premium needed.</dd></div>
-        <div class="item"><dt>Only real leaders</dt><dd>can list a clan: a Leader or Co-Leader puts a short code in its in-game description once.</dd></div>
-        <div class="item"><dt>Always current</dt><dd>members, war trophies and requirements update every hour.</dd></div>
-        <div class="item"><dt>Join our Discord</dt><dd>button on every listing, leading to a channel you pick.</dd></div>
-      </dl>
-    </div>
-  </section>
-  <section class="plate-row also">
+ <section class="plate-row also">
     <div class="split">
       <div class="note">
         <h2>Who can do what</h2>
@@ -220,5 +228,6 @@
 
 <script src="assets/site.js" defer></script>
 <script src="assets/quill.js" defer></script>
+<script src="assets/clans.js" defer></script>
 </body>
 </html>
