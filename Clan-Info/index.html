@@ -92,6 +92,22 @@
         </ul>
       </article>
 
+      <article class="cmd" id="race" data-search="race river race live projection projected finish medals today standings colosseum">
+        <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <p>The live river race: every clan's medals and decks today, and where each clan is projected to finish.</p>
+        <table class="params">
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+        </table>
+        <ul class="notes">
+          <li>Each war day, the clans still racing earn race progress by that day's medals (3,000 for the most, then 1,800, 1,000, 600 and 400) plus boat defenses. A clan that reaches 10,000 has finished.</li>
+          <li>The projection assumes each clan keeps playing as many decks a day as it has this week, at its medals per deck. On war day 1 it goes by each clan's last war.</li>
+          <li>Your clan's part shows decks left, the best you can still score today, and how many medals it takes to pass the clan above you.</li>
+          <li>Colosseum week has no finish line, so it ranks clans by projected total medals.</li>
+          <li>On training days it lists the clans you'll face; scout them with <a href="#warpreview"><code>/warpreview</code></a>.</li>
+          <li>Press Refresh for the latest numbers.</li>
+        </ul>
+      </article>
+
       <article class="cmd" id="warreport" data-search="warreport war report recap last week results placement standings summary">
         <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
         <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished (or that it didn't), war trophies won or lost, and how that compares with the week before.</p>
