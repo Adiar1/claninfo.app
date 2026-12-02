@@ -279,7 +279,7 @@
         <ul class="notes">
           <li>Your first account is the main; you can add up to 20 accounts total.</li>
           <li>To unlink an account, use the <strong>Remove</strong> button. Removing someone else's links is for clan leadership.</li>
-          <li>Setting a main tag also sets that person's server nickname to their in-game name. Alts don't change it. Discord doesn't let bots rename the server owner or anyone whose highest role is above the bot's; the bot says so when that happens.</li>
+          <li>Setting a main tag can also set that person's server nickname to their in-game name, depending on the server's <a href="#onboarding">Nicknames</a> setting: <strong>Always</strong> renames them, <strong>Member chooses</strong> asks with two buttons (and the panel gets a <strong>Nickname</strong> button to change the answer later), and <strong>Never</strong> leaves it alone. Alts don't change it. Discord doesn't let bots rename the server owner or anyone whose highest role is above the bot's; the bot says so when that happens.</li>
         </ul>
       </article>
 
@@ -305,6 +305,7 @@
         <ul class="notes">
           <li>The bot needs the <strong>Manage Nicknames</strong> permission.</li>
           <li>Alts are ignored, and members whose nickname already matches are left alone.</li>
+          <li>It follows the <a href="#onboarding">Nicknames</a> setting: clans set to <strong>Never</strong> are skipped, and in clans set to <strong>Member chooses</strong> only members who picked their in-game name are renamed.</li>
           <li>Discord doesn't let bots rename the server owner or anyone whose highest role is above the bot's. Move the bot's role higher in Server Settings → Roles to include more people.</li>
         </ul>
       </article>
@@ -341,9 +342,10 @@
         <h3 class="sig">Onboarding<span class="badges"><span class="badge premium">premium</span><span class="badge">family leaders</span> <span class="badge">per-server</span></span></h3>
         <p>Set up on the <strong>Onboarding</strong> page of <a href="#setup"><code>/setup</code></a>. It uses the rank roles and clan roles from steps 4 and 5.</p>
         <ul class="notes">
-          <li><strong>Link button:</strong> pick a channel and the bot posts a <strong>Link my account</strong> button there. A new member presses it and enters their player tag. They're linked and get their clan role, rank role and nickname right away. A tag already linked to someone else is refused.</li>
+          <li><strong>Link button:</strong> pick a channel and the bot posts a <strong>Link my account</strong> button there. A new member presses it and enters their player tag. They're linked and get their clan role and rank role right away, and their nickname as the Nicknames setting says. A tag already linked to someone else is refused.</li>
           <li><strong>Guest role:</strong> optional. Given to linked people who aren't in one of your clans. The log channel flags them as possible recruits, with their current clan and trophies.</li>
-          <li><strong>Hourly role sync:</strong> every hour, each linked member's roles follow the game: promotions, demotions, moving between your clans, and leaving the family. Their nickname follows their main account too, unless you turn <strong>Nicknames</strong> off. <strong>Sync now</strong> runs it straight away and shows what changed. Linking with <code>/link</code> also applies roles while sync is on.</li>
+          <li><strong>Hourly role sync:</strong> every hour, each linked member's roles follow the game: promotions, demotions, moving between your clans, and leaving the family. Their nickname follows their main account too, where the Nicknames setting allows it. <strong>Sync now</strong> runs it straight away and shows what changed. Linking with <code>/link</code> also applies roles while sync is on.</li>
+          <li><strong>Nicknames:</strong> whether linked members' server nicknames follow their in-game names. <strong>Always</strong> (the default) renames them on linking and keeps it matching. <strong>Member chooses</strong> asks each member when they link their main account, and remembers the answer. <strong>Never</strong> leaves nicknames alone. Set it for the whole server, then give any clan its own setting; a member follows the clan their main account is in. Renaming on link works without Premium.</li>
           <li><strong>Remove roles on leave:</strong> on by default. Turn it off to let people keep their clan and rank roles after they leave the family.</li>
           <li><strong>Rejoining:</strong> members who were already linked get their roles back as soon as they rejoin the server.</li>
           <li><strong>Log channel:</strong> optional. New links and every role change are posted here, without pinging anyone.</li>
