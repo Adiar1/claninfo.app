@@ -56,6 +56,17 @@
   <main class="guide">
     <p class="empty" id="empty">No commands match that search.</p>
 
+    <div class="ask" id="ask" data-endpoint="" hidden>
+      <h2>Ask about a command</h2>
+      <p class="sec-intro">Stuck on something specific? Ask in plain words. Answers come from this guide and the bot's current code.</p>
+      <div class="ask-log" id="ask-log" aria-live="polite"></div>
+      <form class="ask-form" id="ask-form">
+        <textarea id="ask-input" rows="2" maxlength="1500" placeholder="e.g. Why didn't /rankcheck suggest promoting someone who attacked every day?" aria-label="Your question"></textarea>
+        <button class="btn btn-sm" type="submit">Ask</button>
+      </form>
+      <p class="ask-note">AI answers can be wrong. For bugs or anything account-specific, ask in the <a href="https://discord.gg/2QXyQxgRCU">support server</a>.</p>
+    </div>
+
     <section id="start" data-info>
       <h2>How the bot works</h2>
       <p class="sec-intro">Every command is a Discord slash command: type <code>/</code> and pick it from the list. A few conventions apply everywhere.</p>
@@ -520,6 +531,7 @@
 </footer>
 
 <script src="../assets/site.js" defer></script>
+<script src="ask.js" defer></script>
 <script>
   (function () {
     var input = document.getElementById("filter");
