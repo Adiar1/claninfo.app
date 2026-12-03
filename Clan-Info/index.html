@@ -496,7 +496,7 @@
         <h3 class="sig"><span class="slash">/</span>subscription</h3>
         <p>Shows whether this server has Premium and what it includes. Members with <strong>Manage Server</strong> also get buttons to subscribe or manage billing (update the card, see invoices, or cancel). Payments are handled by Stripe.</p>
         <ul class="notes">
-          <li>Premium is $4.99 a month per server and starts with a 7-day free trial. Cancel in <strong>Manage billing</strong> before it ends and nothing is charged.</li>
+          <li>Premium is $4.99 a month per server. Every server gets Premium free for its first 14 days after adding the bot, with no card. Two days before the trial ends, and again when it ends, the bot posts a message with a <strong>Subscribe</strong> button in your log channel (or the channel where it said hello). Subscribing during the trial doesn't cost you the free days: the first payment is on the day the trial would have ended.</li>
           <li>After checkout, press <strong>Refresh status</strong>. Premium also turns on by itself within about 10 minutes.</li>
           <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If a subscription ends, those stop (clans go back to the family's rules) but your settings are kept, so they resume if you subscribe again.</li>
         </ul>
@@ -564,5 +564,6 @@
   })();
 </script>
 
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cea6800b13b04f15b47761c201451432"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
