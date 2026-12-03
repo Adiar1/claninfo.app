@@ -104,18 +104,20 @@
         </ul>
       </article>
 
-      <article class="cmd" id="race" data-search="race river race live projection projected finish medals today standings colosseum">
+      <article class="cmd" id="race" data-search="race river race live projection projected finish medals today standings colosseum average per deck decks left">
         <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
-        <p>The live river race: every clan's medals and decks today, and where each clan is projected to finish.</p>
+        <p>The live river race or Colosseum: each clan's medals, decks used, average medals per deck and decks left, and where each clan is projected to finish.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <ul class="notes">
           <li>Each war day, the clans still racing earn race progress by that day's medals (3,000 for the most, then 1,800, 1,000, 600 and 400) plus boat defenses. A clan that reaches 10,000 has finished.</li>
-          <li>The projection assumes each clan keeps playing as many decks a day as it has this week, at its medals per deck. On war day 1 it goes by each clan's last war.</li>
-          <li>Your clan's part shows decks left, the best you can still score today, and how many medals it takes to pass the clan above you.</li>
-          <li>Colosseum week has no finish line, so it ranks clans by projected total medals.</li>
-          <li>On training days it lists the clans you'll face; scout them with <a href="#warpreview"><code>/warpreview</code></a>.</li>
+          <li>Clans are listed in projected finishing order. Each one shows its boat, today's medals, decks used, average per deck and decks left, and its projected medals and place for today.</li>
+          <li>The projection assumes each clan keeps playing as many decks a day as it has this week, at its medals per deck. On day 1 it goes by each clan's last war.</li>
+          <li>Decks left only count the clan's current members, so players who left don't inflate it.</li>
+          <li>Your clan's part shows the best you can still score today, and how many medals it takes to pass the clan above you.</li>
+          <li>Colosseum week has no finish line and no daily ranking. Clans are listed by projected total medals, each with its medals, decks used and average for the week so far, and decks left today and for the rest of the week.</li>
+          <li>On training days it lists the clans you'll face and says whether the week is Colosseum; scout them with <a href="#warpreview"><code>/warpreview</code></a>.</li>
           <li>On war days, <strong>Who has decks left</strong> shows you (only you) which current members still have decks today and how many, in the same layout as <a href="#missedattacks"><code>/missedattacks</code></a>. Members on time off are listed apart.</li>
           <li>Press Refresh for the latest numbers.</li>
         </ul>
