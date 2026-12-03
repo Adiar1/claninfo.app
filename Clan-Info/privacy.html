@@ -49,6 +49,7 @@
     <li><strong>Clan directory listings.</strong> When leaders list a clan with <code>/directory</code>: the clan tag, the server's ID, the line for recruits they wrote, the channel ID and invite code for the Join our Discord button, and the Discord user ID of whoever listed it. The <a href="../clans/">Find a clan</a> page publicly shows the clan's public stats from the Clash Royale API, the line for recruits and the invite link. It never shows any player's or leader's details.</li>
     <li><strong>Usage.</strong> When a server adds or removes the bot: the server's ID, name and member count, the time, and the Discord user ID of whoever added it (from the server's audit log, or the server owner's if the bot can't read it). For each server, how many commands have been run there and when the first and last were, and how many failed, for which general reason (such as a missing permission) and the last one's name. The "Add to Discord" links on this site count clicks by where the link was posted (for example "reddit"), with the time and nothing about the visitor; a server that adds the bot shortly after a click may be credited to that link.</li>
     <li><strong>War records.</strong> For clans a server tracks, the bot records each player's in-game name, player tag, war fame and decks used per war day. This comes from the public Clash Royale API.</li>
+    <li><strong>Questions to the guide helper.</strong> When you use "Ask about a command" on the <a href="./">command guide</a>, the question and the answer are saved with the time, the visitor's country (worked out from the connection, without saving the IP address), a random ID that groups follow-up questions from the same page visit, and technical details such as how long the answer took. Nothing ties a question to a Discord account unless you type that into it.</li>
     <li><strong>Premium.</strong> For servers with a subscription: the server ID, the Stripe customer and subscription IDs, the subscription's status and renewal date, and the Discord user ID of whoever started the subscription. Card and bank details go straight to Stripe; the bot never sees or stores them.</li>
   </ul>
   <p>The bot does not read the content of messages in your server. It sees only the slash commands, buttons and menus people use with it, and the server's member list (user IDs, roles and nicknames). It uses the member list to give and update roles and nicknames for linked members (onboarding and nickname syncing), and to show only people who are still in the server in its results. Discord sends the member list to the bot while it runs; the bot holds it in memory and never saves it.</p>
@@ -62,6 +63,8 @@
     <li><strong>DeckAI</strong> receives the player or clan details needed when someone uses <code>/spy</code>.</li>
     <li><strong>Stripe</strong> handles Premium payments under its own <a href="https://stripe.com/privacy">privacy policy</a>.</li>
     <li><strong>Akamai (Linode)</strong> hosts the server the bot runs on.</li>
+    <li><strong>Cloudflare</strong> runs the guide helper and stores its saved questions and answers.</li>
+    <li><strong>The AI service that writes the guide helper's answers</strong> receives your question and the recent conversation, along with parts of the guide and the bot's code it looks up.</li>
     <li><strong>Discord</strong> delivers everything the bot posts, under Discord's own policies.</li>
   </ul>
   <p>Data is not shared with anyone else unless the law requires it.</p>
@@ -75,6 +78,7 @@
     <li>Directory listings stay until leaders unlist the clan or the bot leaves the server.</li>
     <li>War records are kept so leaders can review past wars.</li>
     <li>Premium records are kept for as long as needed for billing and accounting.</li>
+    <li>Guide helper questions and answers are kept to improve the guide and the bot. To have yours removed, message the developer with roughly what you asked and when.</li>
     <li>Nightly backups of the database are kept for 14 days, and a copy is sent privately to the developer so data survives a server failure.</li>
     <li>Error logs on the server may include server, channel or user IDs and are rotated automatically.</li>
   </ul>

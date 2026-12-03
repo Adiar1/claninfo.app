@@ -14,6 +14,8 @@
   var input = document.getElementById("ask-input");
   var button = form.querySelector("button");
   var history = [];
+  // Random per page load, so follow-up questions can be read together later.
+  var conversation = window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
 
   function escape(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -70,7 +72,7 @@
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-8) })
+      body: JSON.stringify({ messages: history.slice(-8), conversation: conversation })
     })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (data) {
