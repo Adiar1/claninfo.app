@@ -208,7 +208,7 @@
         </table>
       </article>
 
-      <article class="cmd" id="members" data-search="members roster clan viewlinks new former linked not linked weeks average fame list tags player tags bulk link members many at once">
+      <article class="cmd" id="members" data-search="members roster clan viewlinks new former linked not linked weeks average fame list tags player tags bulk link members many at once type names ask them to link">
         <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
         <p>The clan's roster: each member's player tag and rank, how many weeks they've been in the clan, their average fame per war, and their Discord name if they're linked.</p>
         <table class="params">
@@ -218,7 +218,13 @@
           <li>Buttons switch between <strong>All members</strong>, <strong>New members</strong> (joined since the last war), <strong>Former this season</strong> (fought for the clan this season and have since left), and <strong>Not linked</strong> (who still needs to link to Discord).</li>
           <li>Sort by rank, name, average fame, or time in the clan. Long lists are split into pages with <strong>Previous</strong> and <strong>Next</strong>.</li>
           <li>Average fame and weeks count every war on record: Clash Royale shows a clan's last 10, and the bot keeps each finished war it sees, so this reaches further back over time. Download CSV includes Discord IDs.</li>
-          <li><strong>Link members</strong> (on <strong>Not linked</strong>, for clan leadership) links many players at once. The bot pairs each unlinked player with the server member whose nickname or username is their in-game name, including names like <code>Bob | Clan</code>. Only certain pairs are made: if two members or two players share a name, nobody is paired. Drop any wrong pair, use <strong>Pick members</strong> to choose a member for each player left, or <strong>Paste links</strong> with one player per line (a tag and a mention, user ID or exact name, in either order). Then <strong>Link</strong> saves them all. <strong>Whole family</strong> covers every <a href="#family"><code>/family</code></a> clan you lead.</li>
+          <li><strong>Link members</strong> (on <strong>Not linked</strong>, for clan leadership) links many players at once. The bot pairs each unlinked player with the server member whose nickname or username is their in-game name, including names like <code>Bob | Clan</code>. Only certain pairs are made: if two members or two players share a name, nobody is paired. Drop any wrong pair, then link the rest one of three ways:
+            <ul>
+              <li><strong>Type names</strong> opens a form already listing every player left, one per line like <code>Bob #2PP8Q0J2Y = </code>. Type each member's Discord name after the <code>=</code> and leave the ones you don't know blank. Any name, nickname or username works, and so does the start of one (<code>tom</code> for <code>Tomahawk</code>) when only one member fits. You can also clear the form and paste a list, one player per line: a tag and a mention, user ID or name, in either order. Lines that can't be used are listed with the reason.</li>
+              <li><strong>Pick members</strong> gives each player a member menu to search, 4 players per page.</li>
+              <li><strong>Ask them to link</strong> posts the players left in the channel you're in, with the <a href="#onboarding">Link my account</a> button. Each member taps it and picks their own name, and the list shrinks as they do.</li>
+            </ul>
+            <strong>Link</strong> saves every pair at once. <strong>Whole family</strong> covers every <a href="#family"><code>/family</code></a> clan you lead.</li>
           <li>Link members never moves a tag that's already linked to someone else, and doesn't change nicknames; <a href="#syncnicknames"><code>/syncnicknames</code></a> does that afterwards.</li>
         </ul>
       </article>
@@ -376,7 +382,7 @@
         <h3 class="sig">Onboarding<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span></span></h3>
         <p>Set up on the <strong>Onboarding</strong> page of <a href="#setup"><code>/setup</code></a>. It uses the rank roles and clan roles from steps 4 and 5.</p>
         <ul class="notes">
-          <li><strong>Link button:</strong> pick a channel and the bot posts a <strong>Link my account</strong> button there. A new member presses it and enters their player tag. They're linked and get their clan role and rank role right away, and their nickname as the Nicknames setting says. A tag already linked to someone else is refused.</li>
+          <li><strong>Link button:</strong> pick a channel and the bot posts a <strong>Link my account</strong> button there. A new member presses it and picks their name from the family's players nobody has linked yet (their clan first, when there are several), or taps <strong>Enter my tag</strong> if they're not on the list. They're linked and get their clan role and rank role right away, and their nickname as the Nicknames setting says. A tag already linked to someone else is refused.</li>
           <li><strong>Guest role:</strong> optional. Given to linked people who aren't in one of your clans. The log channel flags them as possible recruits, with their current clan and trophies.</li>
           <li><strong>Hourly role sync:</strong> every hour, each linked member's roles follow the game: promotions, demotions, moving between your clans, and leaving the family. Their nickname follows their main account too, where the Nicknames setting allows it. <strong>Sync now</strong> runs it straight away and shows what changed. Linking with <code>/link</code> also applies roles while sync is on (with each clan's own rules, while that clan's sync is on).</li>
           <li><strong>Nicknames:</strong> whether linked members' server nicknames follow their in-game names. <strong>Always</strong> (the default) renames them on linking and keeps it matching. <strong>Member chooses</strong> asks each member when they link their main account, and remembers the answer. <strong>Never</strong> leaves nicknames alone. A member follows the clan their main account is in.</li>
