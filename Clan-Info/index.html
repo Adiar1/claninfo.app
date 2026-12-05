@@ -225,7 +225,7 @@
               <li><strong>Ask them to link</strong> posts the players left in the channel you're in, with the <a href="#onboarding">Link my account</a> button. Each member taps it and picks their own name, and the list shrinks as they do.</li>
             </ul>
             <strong>Link</strong> saves every pair at once. <strong>Whole family</strong> covers every <a href="#family"><code>/family</code></a> clan you lead.</li>
-          <li>Link members never moves a tag that's already linked to someone else, and doesn't change nicknames; <a href="#syncnicknames"><code>/syncnicknames</code></a> does that afterwards.</li>
+          <li>Link members never moves a tag that's already linked to someone else, and doesn't change nicknames on its own. After linking, <strong>Set nicknames</strong> renames just the members you linked, following the <a href="#onboarding">Nicknames</a> setting like <a href="#syncnicknames"><code>/syncnicknames</code></a> does.</li>
         </ul>
       </article>
 
@@ -339,9 +339,14 @@
         </table>
       </article>
 
-      <article class="cmd" id="syncnicknames" data-search="syncnicknames sync nicknames rename everyone in game name bulk discord name">
-        <h3 class="sig"><span class="slash">/</span>syncnicknames<span class="badges"><span class="badge">interactive</span><span class="badge">family leaders</span></span></h3>
-        <p>Sets the server nickname of every linked member to the in-game name of their main account, all at once. It shows how many members it will rename and asks you to confirm first, then reports who was renamed and who was skipped and why.</p>
+      <article class="cmd" id="syncnicknames" data-search="syncnicknames sync nicknames rename everyone in game name bulk discord name clan member role">
+        <h3 class="sig"><span class="slash">/</span>syncnicknames <span class="arg">[clan] [member] [role]</span><span class="badges"><span class="badge">interactive</span> <span class="badge">clan leadership</span> <span class="badge">family leaders</span></span></h3>
+        <p>Sets the server nickname of linked members to the in-game name of their main account, all at once. With no options it covers every linked member in the server; the options narrow it down, and they combine (a clan and a role means members of that clan with that role). It shows how many members it will rename and asks you to confirm first, then reports who was renamed and who was skipped and why.</p>
+        <table class="params">
+          <tr><td>clan</td><td>Optional. Only members whose main account is in this clan right now. That clan's leadership can run it; without a clan it's for family leaders.</td></tr>
+          <tr><td>member</td><td>Optional. Only this member.</td></tr>
+          <tr><td>role</td><td>Optional. Only members with this role.</td></tr>
+        </table>
         <ul class="notes">
           <li>The bot needs the <strong>Manage Nicknames</strong> permission.</li>
           <li>Alts are ignored, and members whose nickname already matches are left alone.</li>
