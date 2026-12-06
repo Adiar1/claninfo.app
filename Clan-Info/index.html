@@ -250,6 +250,7 @@
           <li><strong>Who to kick:</strong> with rank requirements set, members below the Member requirements, with what they're missing. Without them, the least active members first: lowest share of available war decks used, then lowest fame per deck; up to 20 are listed. A starting point, not a verdict.</li>
           <li><strong>Who to promote:</strong> with rank requirements set, members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, the most reliable members first, by share of available war decks used, then the longer record, then fame per deck; up to 20 are listed. Leaders are never listed.</li>
           <li><strong>Who to demote:</strong> members holding a rank they no longer meet under the clan's <a href="#rankrules"><code>/rankrules</code></a>, the rank they've earned instead, and what they're missing. People holding an invite-only rank are never listed. Needs rank requirements to be set.</li>
+          <li>Accounts marked with <a href="#boatfill"><code>/boatfill</code></a> are left out of all three lists and named above the list. The <strong>Boat fill</strong> button on the result opens that menu for the clan's leadership.</li>
         </ul>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -301,6 +302,21 @@
           <li>Any war that overlaps their time off is skipped when judging them, and the judging window reaches back to older wars instead, so coming back doesn't put them on the kick list.</li>
           <li>Giving time off again over the same dates replaces it, which is how to fix a mistake.</li>
           <li>Changing someone's time off is for their clan's leadership or a family leader.</li>
+        </ul>
+      </article>
+
+      <article class="cmd" id="boatfill" data-search="boatfill boat fill defense defenses filler alt ignore exclude leave out rankcheck">
+        <h3 class="sig"><span class="slash">/</span>boatfill <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <p>Opens a private menu for marking accounts that are only in the clan to fill boat defenses. <a href="#rankcheck"><code>/rankcheck</code></a> leaves marked accounts out of every list.</p>
+        <table class="params">
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>Mark accounts as boat fill</td><td>Pick one or more of the clan's members.</td></tr>
+          <tr><td>Remove the mark</td><td>Pick marked accounts to have <code>/rankcheck</code> list them again.</td></tr>
+        </table>
+        <ul class="notes">
+          <li>Works for accounts that aren't linked to Discord.</li>
+          <li>A mark belongs to one clan in one server. It doesn't follow the account to another clan, and comes back into effect if the account returns.</li>
+          <li>The <strong>Boat fill</strong> button on a <code>/rankcheck</code> result opens the same menu.</li>
         </ul>
       </article>
     </section>
