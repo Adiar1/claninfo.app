@@ -245,16 +245,16 @@
       <article class="cmd" id="rankcheck" data-search="rankcheck whotokick whotopromote whotodemote kick remove promote demote elder coleader recommendations inactive best rank">
         <span id="whotokick"></span><span id="whotopromote"></span><span id="whotodemote"></span>
         <h3 class="sig"><span class="slash">/</span>rankcheck <span class="arg">[clan] [show] [n] [exclude_leadership]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
-        <p>Who to kick, promote or demote. Buttons on the result switch between the three lists.</p>
+        <p>Who to kick, promote or demote. Buttons on the result switch between the three lists. A long list is split into pages of <code>n</code> members, with Back and Forward under the list, and only the person who ran the command can turn them.</p>
         <ul class="notes">
-          <li><strong>Who to kick:</strong> with rank requirements set, members below the Member requirements, with what they're missing. Without them, the least active members first: lowest share of available war decks used, then lowest fame per deck. A starting point, not a verdict.</li>
-          <li><strong>Who to promote:</strong> with rank requirements set, members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, the most reliable members first, by share of available war decks used, then the longer record, then fame per deck. Leaders are never listed.</li>
+          <li><strong>Who to kick:</strong> with rank requirements set, members below the Member requirements, with what they're missing. Without them, the least active members first: lowest share of available war decks used, then lowest fame per deck; up to 20 are listed. A starting point, not a verdict.</li>
+          <li><strong>Who to promote:</strong> with rank requirements set, members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, the most reliable members first, by share of available war decks used, then the longer record, then fame per deck; up to 20 are listed. Leaders are never listed.</li>
           <li><strong>Who to demote:</strong> members holding a rank they no longer meet under the clan's <a href="#rankrules"><code>/rankrules</code></a>, the rank they've earned instead, and what they're missing. People holding an invite-only rank are never listed. Needs rank requirements to be set.</li>
         </ul>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
           <tr><td>show</td><td>Optional. Who to kick (default), Who to promote, or Who to demote.</td></tr>
-          <tr><td>n</td><td>Optional. How many to list, 1–15 (default 5).</td></tr>
+          <tr><td>n</td><td>Optional. Members per page, 1–15 (default 5). Back and Forward on the result show the rest.</td></tr>
           <tr><td>exclude_leadership</td><td>Optional. Set True to leave out Co-Leaders and Leaders (default False).</td></tr>
         </table>
       </article>
