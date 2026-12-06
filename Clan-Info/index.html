@@ -413,7 +413,7 @@
       </article>
 
       <article class="cmd" id="reminders" data-search="reminders war attack reminders schedule times timezone channel">
-        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
         <p>Sets up automatic reminders that ping members who still have attacks left, on war days (Thursday–Sunday). Run it again to edit or delete.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -425,6 +425,7 @@
           <li><strong>Pick one or more times.</strong><p>Choose hours within the war day (each runs 10:00 → 10:00 UTC). Reminders then fire automatically at those times on war days.</p></li>
         </ol>
         <ul class="notes">
+          <li>Free for one clan per server. Reminders for more clans, and the missed-attack report, are <span class="badge premium">premium</span>. If Premium ends, the first clan you set up keeps its reminders.</li>
           <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times, change channel, turn the missed-attack report on or off, or delete.</li>
           <li><strong>Missed-attack report:</strong> a few minutes after each war day ends (10:00 UTC), the bot posts who in the clan didn't use all 4 decks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
         </ul>
@@ -513,9 +514,9 @@
         <h3 class="sig"><span class="slash">/</span>subscription</h3>
         <p>Shows whether this server has Premium and what it includes. Members with <strong>Manage Server</strong> also get buttons to subscribe or manage billing (update the card, see invoices, or cancel). Payments are handled by Stripe.</p>
         <ul class="notes">
-          <li>Premium is $4.99 a month per server. Every server gets Premium free for its first 14 days after adding the bot, with no card. Two days before the trial ends, and again when it ends, the bot posts a message with a <strong>Subscribe</strong> button in your log channel (or the channel where it said hello). Subscribing during the trial doesn't cost you the free days: the first payment is on the day the trial would have ended.</li>
+          <li>Premium is $4.99 a month per server. Every server gets Premium free for its first 35 days after adding the bot, a full Clash Royale season, with no card. Two days before the trial ends, and again when it ends, the bot posts a message with a <strong>Subscribe</strong> button in your log channel (or the channel where it said hello). Subscribing during the trial doesn't cost you the free days: the first payment is on the day the trial would have ended.</li>
           <li>After checkout, press <strong>Refresh status</strong>. Premium also turns on by itself within about 10 minutes.</li>
-          <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If a subscription ends, those stop (clans go back to the family's rules) but your settings are kept, so they resume if you subscribe again.</li>
+          <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If Premium ends, those stop (clans go back to the family's rules, and one clan keeps its reminders) but your settings are kept, so they resume if you subscribe again.</li>
         </ul>
       </article>
     </section>
