@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/site.css?v=3">
-<link rel="stylesheet" href="guide.css?v=3">
+<link rel="stylesheet" href="guide.css?v=4">
 </head>
 <body>
 
@@ -75,8 +75,8 @@
       <p><strong>Tags or nicknames.</strong> Anywhere a clan tag is asked for, you can type the real tag (the <code>#</code> is optional, case doesn't matter) or a short nickname set in <code>/family</code>. Start typing and your server's clans pop up as suggestions. Leave the clan empty and the bot uses your clan: the server's only clan, or else the server clan your linked account is in. If your accounts are in several of the server's clans, it uses your main account's. Anywhere a player tag is asked for, you can instead @mention a Discord user and the bot uses their linked account.</p>
       <p><strong>Counting wars.</strong> Wherever you can pick an earlier war, <code>wars_ago</code> counts weeks the same way: 0 is this week's war, 1 is last war, 2 the one before, up to 10.</p>
       <p><strong>Who can run what.</strong> Commands have three access levels. Anyone can run commands with no access badge. Commands marked <span class="badge">clan leadership</span> are for the leadership of that clan only: roles given to the clan in <a href="#setup"><code>/setup</code></a>, plus the clan's in-game Leader and Co-Leaders once they've linked their account (a family leader can turn that off for each clan). Commands marked <span class="badge">family leaders</span> are for the server owner, anyone with Manage Server, and the family-leader roles picked in <code>/setup</code>; family leaders also count as leadership of every clan. <a href="#permissions"><code>/permissions</code></a> shows who is in each level.</p>
-      <p><strong>Per-server settings.</strong> Anything marked <span class="badge">per-server</span> (nicknames, reminders, roles, recruiting) is stored for that Discord server only. Account links are the exception: they're tied to your Discord account and work in any server.</p>
-      <p><strong>Interactive results.</strong> Commands marked <span class="badge">interactive</span> reply with menus or buttons: sorting dropdowns, a <strong>Download CSV</strong> button on tables, and so on.</p>
+      <p><strong>Per-server settings.</strong> Nicknames, reminders, roles and recruiting are stored for each Discord server separately. Account links are the exception: they're tied to your Discord account and work in any server.</p>
+      <p><strong>Interactive results.</strong> Many commands reply with menus or buttons: sorting dropdowns, a <strong>Download CSV</strong> button on tables, and so on.</p>
       <p><strong>Premium.</strong> Commands marked <span class="badge premium">premium</span> need a Premium subscription for the server. See <a href="#premium">Premium</a>.</p>
       <p id="anywhere"><strong>Use it anywhere.</strong> You can also <a href="../add/?from=guide&amp;as=me">add Clan Info to your own Discord account</a>. Then the commands marked <span class="badge">works anywhere</span> (<code>/player</code>, <code>/profile</code>, <code>/war</code>, <code>/members</code>, <code>/race</code>, <code>/tournament</code> and <code>/help</code>) work in any server, in DMs and in group chats, even where the bot hasn't been added. In a server without the bot, that server's nicknames and settings don't apply, and wars older than last week need a server with Premium. Replies there come with an <strong>Add to this server</strong> button, so anyone who likes what they see can add the bot.</p>
 
@@ -91,7 +91,7 @@
       <p class="sec-intro">Fame and decks used, war by war. New members are flagged, and members who left mid-war stay in the totals.</p>
 
       <article class="cmd" id="war-command" data-search="war currentwar lastwar nthwar current last fame decks table history">
-        <h3 class="sig"><span class="slash">/</span>war <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>war <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>Fame and decks used for every member in one war: the current war by default, or an earlier one.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -106,7 +106,7 @@
       </article>
 
       <article class="cmd" id="race" data-search="race river race live projection projected finish medals today standings colosseum average per deck decks left">
-        <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>race <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>The live river race or Colosseum: each clan's medals, decks used, average medals per deck and decks left, and where each clan is projected to finish.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -125,7 +125,7 @@
       </article>
 
       <article class="cmd" id="warreport" data-search="warreport war report recap last week results placement standings summary weekly automatic post every week">
-        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span></h3>
         <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished, war trophies won or lost, and how that compares with the week before.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -166,7 +166,7 @@
       </article>
 
       <article class="cmd" id="famegraph" data-search="famegraph stats fame graph history trend current war player decks family median time off former compare alt accounts">
-        <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">[player] [wars] [compare_with]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>famegraph <span class="arg">[player] [wars] [compare_with]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>A graph of one player's war fame, war by war, starting from the first war they were in. Each war also shows the decks they used and the clan's median fame, so you can see how they did next to everyone else.</p>
         <ul class="notes">
           <li><strong>Clan family:</strong> the player is followed across every clan in your <a href="#family"><code>/family</code></a>, like <a href="#rankcheck"><code>/rankcheck</code></a>, with each clan in its own colour. Former members can be looked up too.</li>
@@ -184,7 +184,7 @@
       </article>
 
       <article class="cmd" id="dailywar" data-search="dailywar daily day war fame scores rewards per day decks csv">
-        <h3 class="sig"><span class="slash">/</span>dailywar <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>dailywar <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>The fame each player earned on each war day (days 1–4) plus their weekly total, which is handy for rewards.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -212,7 +212,7 @@
       </article>
 
       <article class="cmd" id="members" data-search="members roster clan viewlinks new former linked not linked weeks average fame list tags player tags bulk link members many at once type names ask them to link">
-        <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>members <span class="arg">[clan]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>The clan's roster: each member's player tag and rank, how many weeks they've been in the clan, their average fame per war, and their Discord name if they're linked.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -233,7 +233,7 @@
       </article>
 
       <article class="cmd" id="tournament" data-search="tournament rankings standings scores rank tourny">
-        <h3 class="sig"><span class="slash">/</span>tournament <span class="arg">&lt;tournament&gt;</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>tournament <span class="arg">&lt;tournament&gt;</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>Tournament standings: every entrant's name, score, and rank.</p>
         <table class="params">
           <tr><td>tournament</td><td>Required. The tournament tag.</td></tr>
@@ -247,7 +247,7 @@
 
       <article class="cmd" id="rankcheck" data-search="rankcheck whotokick whotopromote whotodemote kick remove promote demote elder coleader recommendations inactive best rank">
         <span id="whotokick"></span><span id="whotopromote"></span><span id="whotodemote"></span>
-        <h3 class="sig"><span class="slash">/</span>rankcheck <span class="arg">[clan] [show] [n] [exclude_leadership]</span><span class="badges"><span class="badge">interactive</span><span class="badge">clan leadership</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>rankcheck <span class="arg">[clan] [show] [n] [exclude_leadership]</span><span class="badges"><span class="badge">clan leadership</span></span></h3>
         <p>Who to kick, promote or demote. Buttons on the result switch between the three lists. A long list is split into pages of <code>n</code> members, with Back and Forward under the list, and only the person who ran the command can turn them.</p>
         <ul class="notes">
           <li>Free for the first 3 members of each list, shown only to you. The whole list, the fame graphs and the Boat fill button are <span class="badge premium">premium</span>.</li>
@@ -266,7 +266,7 @@
       </article>
 
       <article class="cmd" id="rankrules" data-search="rankrules rank requirements rules member elder coleader invite only setup promote kick demote">
-        <h3 class="sig"><span class="slash">/</span>rankrules <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>rankrules <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
         <p>Sets what it takes to hold each in-game rank in a clan. <code>/rankcheck</code> then compares every member's rank against these rules.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -290,7 +290,7 @@
       </article>
 
       <article class="cmd" id="timeoff" data-search="timeoff time off away vacation holiday break excuse leave absence inactive exams dates">
-        <h3 class="sig"><span class="slash">/</span>timeoff<span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>timeoff<span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
         <p>Opens a private menu for marking players as away (a holiday, exams, a break) for a range of dates, so they aren't pinged or judged while they're gone. The dates can be in the future, or in the past to excuse wars someone already missed.</p>
         <table class="params">
           <tr><td>Give time off to a member</td><td>Pick someone from the server. It covers every account they've linked. A form then asks for the first and last day away (both included) and an optional reason.</td></tr>
@@ -311,7 +311,7 @@
       </article>
 
       <article class="cmd" id="boatfill" data-search="boatfill boat fill defense defenses filler alt ignore exclude leave out rankcheck">
-        <h3 class="sig"><span class="slash">/</span>boatfill <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>boatfill <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
         <p>Opens a private menu for marking accounts that are only in the clan to fill boat defenses. <a href="#rankcheck"><code>/rankcheck</code></a> leaves marked accounts out of every list.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -326,7 +326,7 @@
       </article>
 
       <article class="cmd" id="losetowin" data-search="losetowin lose to win l2w lose on purpose losing strategically throw tank war skip don't attack fame reminders">
-        <h3 class="sig"><span class="slash">/</span>losetowin <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>losetowin <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
         <p>Opens a private menu for marking a war your clan loses on purpose, so it doesn't count against anyone. Mark next week's war, this week's, or one that's already over.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -350,7 +350,7 @@
       <p class="sec-intro">Link your Clash Royale accounts to your Discord profile once, and every command that takes a player can use an @mention instead of a tag. Links work in any server.</p>
 
       <article class="cmd" id="link" data-search="link manager main tag alt add remove accounts bulk many members">
-        <h3 class="sig"><span class="slash">/</span>link <span class="arg">[user]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>link <span class="arg">[user]</span></h3>
         <p>Opens the link manager: buttons to set your main tag, add alt accounts, and remove accounts.</p>
         <table class="params">
           <tr><td>user</td><td>Optional. Manage someone else's links instead of your own (clan leadership).</td></tr>
@@ -364,7 +364,7 @@
       </article>
 
       <article class="cmd" id="profile" data-search="profile view linked tags accounts someone">
-        <h3 class="sig"><span class="slash">/</span>profile <span class="arg">[user]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>profile <span class="arg">[user]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
         <p>Shows the Clash accounts linked to you (or someone you mention), with King Tower level, clan and trophies. Pick any account to open its full player profile.</p>
         <table class="params">
           <tr><td>user</td><td>Optional. View another user's linked accounts.</td></tr>
@@ -380,7 +380,7 @@
       </article>
 
       <article class="cmd" id="syncnicknames" data-search="syncnicknames sync nicknames rename everyone in game name bulk discord name clan member role">
-        <h3 class="sig"><span class="slash">/</span>syncnicknames <span class="arg">[clan] [member] [role]</span><span class="badges"><span class="badge">interactive</span> <span class="badge">clan leadership</span> <span class="badge">family leaders</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>syncnicknames <span class="arg">[clan] [member] [role]</span><span class="badges"><span class="badge">clan leadership</span> <span class="badge">family leaders</span></span></h3>
         <p>Sets the server nickname of linked members to the in-game name of their main account, all at once. With no options it covers every linked member in the server; the options narrow it down, and they combine (a clan and a role means members of that clan with that role). It shows how many members it will rename and asks you to confirm first, then reports who was renamed and who was skipped and why.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Only members whose main account is in this clan right now. That clan's leadership can run it; without a clan it's for family leaders.</td></tr>
@@ -402,7 +402,7 @@
       <p class="sec-intro">One-time configuration for your Discord server. Just added the bot? Run <code>/setup</code> and work through it top to bottom. Whoever added the bot also gets these steps by DM, and if no clan has been added a day later, the bot posts one reminder in the welcome channel. If a command says the bot is missing a permission, open Server Settings → Roles and drag Clan Info's role above the roles it should hand out. Step 6, <a href="#onboarding">Onboarding</a>, links new members and keeps everyone's roles matching the game.</p>
 
       <article class="cmd" id="setup" data-search="setup start getting started configure new server leaders roles permissions family dashboard updates changelog news announcements follow">
-        <h3 class="sig"><span class="slash">/</span>setup<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>setup<span class="badges"><span class="badge">family leaders</span></span></h3>
         <p>A setup checklist for the whole server. Each step shows ✅ once it's done, and everything can be changed later by running it again.</p>
         <ol class="steps">
           <li><strong>Clan family</strong><p>Opens <a href="#family"><code>/family</code></a> to add your clans.</p></li>
@@ -421,12 +421,12 @@
       </article>
 
       <article class="cmd" id="permissions" data-search="permissions who can run access leaders roles tiers perms">
-        <h3 class="sig"><span class="slash">/</span>permissions<span class="badges"><span class="badge">per-server</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>permissions</h3>
         <p>Shows the three access levels, the commands in each, who is in them in this server, what you yourself can run, and which Discord roles match each in-game rank. Only you see the reply.</p>
       </article>
 
       <article class="cmd" id="onboarding" data-search="onboarding verify link button new members roles sync automatic nickname guest join welcome">
-        <h3 class="sig">Onboarding<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span></span></h3>
+        <h3 class="sig">Onboarding<span class="badges"><span class="badge">family leaders</span></span></h3>
         <p>Set up on the <strong>Onboarding</strong> page of <a href="#setup"><code>/setup</code></a>. It uses the rank roles and clan roles from steps 4 and 5.</p>
         <ul class="notes">
           <li><strong>Link button:</strong> pick a channel and the bot posts a <strong>Link my account</strong> button there. A new member presses it and picks their name from the family's players nobody has linked yet (their clan first, when there are several), or taps <strong>Enter my tag</strong> if they're not on the list. They're linked and get their clan role and rank role right away, and their nickname as the Nicknames setting says. A tag already linked to someone else is refused.</li>
@@ -443,7 +443,7 @@
       </article>
 
       <article class="cmd" id="family" data-search="family clan family feeder clans group which clans list add remove nickname nicklink viewnicks shortcut">
-        <h3 class="sig"><span class="slash">/</span>family<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>family<span class="badges"><span class="badge">family leaders</span></span></h3>
         <p>Choose exactly which clans make up this server's clan family. Player history in <code>/rankcheck</code> and <code>/rankrules</code> follows people across these clans, so moving between them or helping one out keeps their record, and every family clan's war days are recorded.</p>
         <ul class="notes">
           <li><strong>Add clan</strong> by tag, <strong>Add all nicknamed clans</strong> as a quick start, remove clans from the menu, or <strong>Clear family</strong>.</li>
@@ -454,7 +454,7 @@
       </article>
 
       <article class="cmd" id="reminders" data-search="reminders war attack reminders schedule times timezone channel">
-        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge">clan leadership</span></span></h3>
         <p>Sets up automatic reminders that ping members who still have attacks left, on war days. Run it again to edit or delete.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -498,7 +498,7 @@
       <p><strong>Use suggested</strong> keeps the clan on auto-tracking. The other buttons pin a number the bot won't overwrite. After that it leaves the clan alone. No more pings when members leave, until you change the number yourself or tap <strong>Use suggested</strong> to put it back on auto-tracking. When someone joins, the number drops on its own with no ping. The buttons still work after the bot restarts.</p>
 
       <article class="cmd" id="recruiting-menu" data-search="recruiting recruit needs managers rotation roster channel setrecruitchannel setclanmanager setrecruitmode editneeds viewneeds viewclanmanagers">
-        <h3 class="sig"><span class="slash">/</span>recruiting<span class="badges"><span class="badge premium">premium</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>recruiting<span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>Every clan's recruiting in one place: recruits needed, members, mode and managers, most-needed first. Anyone can look.</p>
         <ul class="notes">
           <li><strong>Pick a clan</strong> to manage it (that clan's leadership): choose its managers, <strong>Set number…</strong> to pin a count, <strong>Track open slots</strong> to hand it back to the bot, or switch between <strong>standard</strong> and <strong>rotation roster</strong>.</li>
@@ -508,7 +508,7 @@
       </article>
 
       <article class="cmd" id="directory" data-search="directory clan directory list listing find a clan website claninfo.app invite discord join">
-        <h3 class="sig"><span class="slash">/</span>directory<span class="badges"><span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>directory</h3>
         <p>Lists your clans on <a href="../clans/">Find a clan</a>, the clan directory on this site, where players looking for a clan see its war trophies, open spots, trophy requirement and a <strong>Join our Discord</strong> button. Free for every server. For clan leadership.</p>
         <ul class="notes">
           <li><strong>List a clan</strong>: type its tag and, if you like, a line for recruits. The bot gives you a short code. A Leader or Co-Leader puts it anywhere in the clan's in-game description, then you press <strong>Check description</strong>. This proves you run the clan. The code isn't case-sensitive. Don't add a web address: the game blanks a description that holds a link it doesn't allow. The code can come out again once it's listed.</li>
@@ -528,7 +528,7 @@
       <p class="sec-intro">Deck-level scouting for war duels, powered by DeckAI.</p>
 
       <article class="cmd" id="spy" data-search="spy spy_ai scout opponent war decks duel winrate deckai">
-        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;player&gt; [user]</span><span class="badges"><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;player&gt; [user]</span></h3>
         <p>For a war duel (best of 3): your opponent's war decks they can still play today, your chance to win a match with each of your decks against each of theirs, your chance to win the duel, and which deck to open with.</p>
         <table class="params">
           <tr><td>player</td><td>Required. Your opponent's player tag.</td></tr>
@@ -564,7 +564,7 @@
       </article>
 
       <article class="cmd" id="refer" data-search="refer referral invite link share free premium days code">
-        <h3 class="sig"><span class="slash">/</span>refer<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>refer<span class="badges"><span class="badge">family leaders</span></span></h3>
         <p>Shows your server's own link to Clan Info and the servers that added the bot through it. For each one that counts, your server gets 35 more days of Premium. Only you see the reply.</p>
         <ul class="notes">
           <li>The new server confirms who sent it: during its first 7 days, <code>/setup</code> shows <strong>Who sent you?</strong>, where a leader picks your server or types your code. It can be set once.</li>
@@ -607,7 +607,7 @@
 
 <script src="../assets/site.js?v=3" defer></script>
 <script src="ask.js?v=3" defer></script>
-<script src="guide.js?v=3" defer></script>
+<script src="guide.js?v=4" defer></script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cea6800b13b04f15b47761c201451432"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

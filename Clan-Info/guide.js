@@ -109,14 +109,14 @@
     cards.forEach(function (c) {
       var hit = !searching || c.getAttribute("data-search").indexOf(q) !== -1
         || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.classList.toggle("named", searching && nameOf(c).toLowerCase().indexOf(q) !== -1);
       c.style.display = hit ? "" : "none";
       if (links[c.id]) links[c.id].parentNode.style.display = hit ? "" : "none";
       if (hit) found++;
     });
 
     sections.forEach(function (s) {
-      var show = !searching || (!s.hasAttribute("data-info") && s.querySelector(".cmd[data-search]:not([style*='none'])"));
-      s.style.display = show ? "" : "none";
+      var show = !searching || s.querySelector(".cmd[data-search]:not([style*='none'])");
       if (links[s.id]) links[s.id].parentNode.style.display = show ? "" : "none";
     });
 

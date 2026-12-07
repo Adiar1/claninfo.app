@@ -21,17 +21,7 @@ html { scroll-padding-bottom: var(--roll); }
 .hero .terms b { color: var(--on-indigo); font-weight: 700; }
 .hero .art { justify-self: end; width: min(100%, 440px); margin-right: -10px; }
 
-/* on load: the headline comes up word by word, then the rest follows */
-.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
-.hero h1 .w > span { display: inline-block; animation: rise .75s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 60ms); }
-.hero .lede, .hero .actions, .hero .terms { animation: follow .6s ease-out both; }
-.hero .lede { animation-delay: .5s; }
-.hero .actions { animation-delay: .6s; }
-.hero .terms { animation-delay: .7s; }
-.hero .art { animation: settle .95s var(--ease) .2s both; transform-origin: 30% 90%; }
-/* it starts hidden only while this runs, so the headline shows with animations off */
-@keyframes rise { from { transform: translateY(108%); } }
-@keyframes settle { from { opacity: 0; transform: translateY(26px) rotate(-7deg); } }
+.hero .pitch, .hero .art { animation: follow .4s var(--ease) both; }
 
 /* ---------- the showcase ----------
    One group for each part of running a clan. A big example leads each group,
@@ -53,6 +43,7 @@ html { scroll-padding-bottom: var(--roll); }
 .tile h4 { margin: 4px 0 0; font: 400 var(--t4)/1.15 var(--display); letter-spacing: .005em; text-wrap: balance; }
 .tile > p:last-child { margin-top: 8px; font-size: var(--t2); color: var(--ink-soft); }
 .showcase code { color: var(--ink); }
+.cmdname span { margin-left: 8px; font: 700 var(--t1)/1.4 var(--text); color: var(--ink); }
 
 /* A window onto each Discord message, which opens the whole message. The
    message is never drawn smaller than it can be read: a window too narrow for
@@ -159,6 +150,8 @@ html { scroll-padding-bottom: var(--roll); }
   .inkwell { order: -1; justify-self: end; margin-bottom: -14px; }
 }
 @media (max-width: 560px) {
+  /* the page's own scroll comes into view instead */
+  .hero .art { display: none; }
   .hero .lede { font-size: var(--t3); }
   .hero .actions .btn { width: 100%; }
   .hero .actions { gap: 16px; }
