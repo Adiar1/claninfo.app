@@ -116,7 +116,7 @@
           <li>The projection assumes each clan keeps playing as many decks a day as it has this week, at its medals per deck. On day 1 it goes by each clan's last war.</li>
           <li>Decks left only count the clan's current members, so players who left don't inflate it.</li>
           <li>Your clan's part shows the best you can still score today, and how many medals it takes to pass the clan above you.</li>
-          <li>Colosseum week has no finish line and no daily ranking. Clans are listed by medals so far, each with its projected week total and place, decks left today and for the rest of the week, and average medals per deck.</li>
+          <li>In Colosseum, clans are listed by medals so far, each with its projected week total and place, decks left today and for the rest of the week, and average medals per deck.</li>
           <li>On training days it lists the clans you'll face and says whether the week is Colosseum; scout them with <a href="#warpreview"><code>/warpreview</code></a>.</li>
           <li>On war days, <strong>Who has decks left</strong> shows you (only you) which current members still have decks today and how many, in the same layout as <a href="#missedattacks"><code>/missedattacks</code></a>. Members on time off are listed apart.</li>
           <li>Press Refresh for the latest numbers.</li>
@@ -125,7 +125,7 @@
 
       <article class="cmd" id="warreport" data-search="warreport war report recap last week results placement standings summary weekly automatic post every week">
         <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
-        <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished (or that it didn't), war trophies won or lost, and how that compares with the week before.</p>
+        <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished, war trophies won or lost, and how that compares with the week before.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
           <tr><td>wars_ago</td><td>Optional. 1 (default) is last war, 2 the one before, up to 10. Older than last war is <span class="badge premium">premium</span>.</td></tr>
@@ -133,7 +133,7 @@
         <ul class="notes">
           <li>Shows the full race standings, the clan's decks used out of decks possible (only counting days it actually battled, so 3-day wins aren't penalized), the top performers, and current members who left decks unused.</li>
           <li>Download CSV (<span class="badge premium">premium</span>) gives every player's fame and decks, with Discord IDs and whether they're still in the clan.</li>
-          <li><strong>Post every week</strong> (<span class="badge premium">premium</span>) posts this report by itself after every war, on Mondays shortly after 10:00 UTC. Clan leadership sees the button under the report and picks the channel; family leaders can then use the same channel for every family clan. It doesn't ping anyone. Press it again to change the channel or turn it off.</li>
+          <li><strong>Post every week</strong> (<span class="badge premium">premium</span>) posts this report by itself after every war. Clan leadership sees the button under the report and picks the channel; family leaders can then use the same channel for every family clan. It doesn't ping anyone. Press it again to change the channel or turn it off.</li>
         </ul>
       </article>
 
@@ -155,7 +155,7 @@
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
           <tr><td>day</td><td>Optional. War day 1–4. Defaults to the latest recorded day; if that day is still running, the report says "so far today".</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday. Older than last war is <span class="badge premium">premium</span>.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until this week's starts. Older than last war is <span class="badge premium">premium</span>.</td></tr>
         </table>
         <ul class="notes">
           <li>Free for one clan per server: the first clan with <a href="#reminders"><code>/reminders</code></a>, or else the first one in <a href="#family"><code>/family</code></a>, or else the first one you run it on. More clans are <span class="badge premium">premium</span>.</li>
@@ -187,7 +187,7 @@
         <p>The fame each player earned on each war day (days 1–4) plus their weekly total, which is handy for rewards.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until this week's starts.</td></tr>
         </table>
         <ul class="notes">
           <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute around the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
@@ -240,7 +240,7 @@
       </article>
 
       <div class="callout">
-        <p><strong>How recommendations work.</strong> Until a leader sets rank requirements, <a href="#rankcheck"><code>/rankcheck</code></a> ranks members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Available means 4 per war day the player was actually in the family, so someone who joined on day 3 had 8, not 16, and days after a clan crossed the finish line don't count (one member playing on alone doesn't change that). The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge, and wars someone spent on <a href="#timeoff"><code>/timeoff</code></a> aren't counted. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
+        <p><strong>How recommendations work.</strong> Until a leader sets rank requirements, <a href="#rankcheck"><code>/rankcheck</code></a> ranks members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Only war days they were in the family count, and none after the clan finished. The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge, and wars someone spent on <a href="#timeoff"><code>/timeoff</code></a> aren't counted. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
         <p><strong>Rank requirements.</strong> Once a leader sets them with <a href="#rankrules"><code>/rankrules</code></a>, <code>/rankcheck</code> lists exactly the members whose in-game rank doesn't match what they've earned: below the Member bar (kick), earned a higher rank (promote), or holding a rank they no longer meet (demote).</p>
       </div>
 
@@ -454,7 +454,7 @@
 
       <article class="cmd" id="reminders" data-search="reminders war attack reminders schedule times timezone channel">
         <h3 class="sig"><span class="slash">/</span>reminders <span class="arg">[clan]</span><span class="badges"><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
-        <p>Sets up automatic reminders that ping members who still have attacks left, on war days (Thursday–Sunday). Run it again to edit or delete.</p>
+        <p>Sets up automatic reminders that ping members who still have attacks left, on war days. Run it again to edit or delete.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
@@ -462,12 +462,12 @@
         <ol class="steps">
           <li><strong>Pick a channel.</strong><p>Where the reminders get posted. The bot needs View Channel and Send Messages there.</p></li>
           <li><strong>Pick a timezone.</strong><p>Only used to show the reminder times in your local clock; the schedule itself is anchored to the war day.</p></li>
-          <li><strong>Pick one or more times.</strong><p>Choose hours within the war day (each runs 10:00 → 10:00 UTC). Reminders then fire automatically at those times on war days.</p></li>
+          <li><strong>Pick one or more times.</strong><p>Reminders go out at those times on every war day.</p></li>
         </ol>
         <ul class="notes">
           <li>Free for one clan per server. Reminders for more clans, and the missed-attack report, are <span class="badge premium">premium</span>. If Premium ends, the first clan you set up keeps its reminders.</li>
           <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times, change channel, turn the missed-attack report on or off, or delete.</li>
-          <li><strong>Missed-attack report:</strong> a few minutes after each war day ends (10:00 UTC), the bot posts who in the clan didn't use all 4 decks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
+          <li><strong>Missed-attack report:</strong> a few minutes after each war day ends, the bot posts who in the clan missed attacks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
           <li>In a war marked "Don't attack" with <a href="#losetowin"><code>/losetowin</code></a>, neither is posted.</li>
         </ul>
       </article>
@@ -510,7 +510,7 @@
         <h3 class="sig"><span class="slash">/</span>directory<span class="badges"><span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
         <p>Lists your clans on <a href="../clans/">Find a clan</a>, the clan directory on this site, where players looking for a clan see its war trophies, open spots, trophy requirement and a <strong>Join our Discord</strong> button. Free for every server. For clan leadership.</p>
         <ul class="notes">
-          <li><strong>List a clan</strong>: type its tag and, if you like, a line for recruits. The bot gives you a short code. A Leader or Co-Leader puts it anywhere in the clan's in-game description, then you press <strong>Check description</strong>. This proves you run the clan. The code isn't case-sensitive: capitals, spaces and the dash don't matter, so <code>ci-ab12c</code> or just <code>AB12C</code> works too. Don't add a web address: the game blanks a description that holds a link it doesn't allow. The code can come out again once it's listed.</li>
+          <li><strong>List a clan</strong>: type its tag and, if you like, a line for recruits. The bot gives you a short code. A Leader or Co-Leader puts it anywhere in the clan's in-game description, then you press <strong>Check description</strong>. This proves you run the clan. The code isn't case-sensitive. Don't add a web address: the game blanks a description that holds a link it doesn't allow. The code can come out again once it's listed.</li>
           <li>Clans are listed by war trophies, and each card shows the clan's last five river races: where it placed and its average fame.</li>
           <li>Pick a channel for the <strong>Join our Discord</strong> button. The bot makes a permanent invite there, so it needs Create Invite in that channel.</li>
           <li>Pick a listed clan to change its line for recruits, its Discord button, or to unlist it.</li>
@@ -535,7 +535,7 @@
         </table>
         <ul class="notes">
           <li>Win rates come from <a href="https://deckai.app">DeckAI</a>, using the 4 war decks saved on the dueling player's DeckAI profile and their card levels. Link the DeckAI ID in <code>/link</code>, and save your war decks on DeckAI before your duels.</li>
-          <li>Decks your opponent already played since the 10:00 UTC war-day reset are shown crossed out, since they can't play them again today.</li>
+          <li>Decks your opponent already played today are shown crossed out.</li>
           <li>The suggested opener can save your strongest deck for later: it aims to win the duel, not just the first match. The duel chance assumes your opponent picks any of their remaining decks with equal chance.</li>
           <li>During the duel, pick the deck each side played and tap <strong>I won</strong> or <strong>I lost</strong>. The bot updates your next pick and your chance to win the duel until it's decided.</li>
         </ul>
