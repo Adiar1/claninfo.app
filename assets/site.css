@@ -157,6 +157,9 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   padding: calc(var(--roll) / 2 + 1px) var(--pad) calc(var(--roll) + 8px);
 }
 
+/* Pages for reading or looking things up leave out the rolls: a plain sheet. */
+.scroll > .paper:only-child { border: 3px solid var(--outline); border-radius: 14px; padding: 0 var(--pad); }
+
 .roll { position: relative; z-index: 2; height: var(--roll); --h: var(--roll); --th: calc(var(--h) + 6px); pointer-events: none; }
 /* Each roll is cut straight out of the logo, together with what the logo
    draws on the paper beside it: the paper's edge lines and the roll's shade.

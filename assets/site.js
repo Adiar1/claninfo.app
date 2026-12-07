@@ -14,8 +14,8 @@
 // The page works the same without this.
 (function () {
   var scroll = document.querySelector(".scroll");
-  if (!scroll) return;
-  var topRoll = scroll.querySelector(".roll-top");
+  var topRoll = scroll && scroll.querySelector(".roll-top");
+  if (!topRoll) return;
   var bottomTube = scroll.querySelector(".roll-bottom .tube");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STRIP = 0.2801; // how far down its picture the bottom roll itself begins
