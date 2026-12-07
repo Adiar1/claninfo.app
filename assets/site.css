@@ -28,6 +28,16 @@
   --text: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
+  /* Text sizes. Every page uses these and no others. */
+  --t1: .8125rem;                              /* labels, badges */
+  --t2: .9375rem;                              /* small text */
+  --t3: 1.0625rem;                             /* body */
+  --t4: 1.25rem;                               /* lead text, small headings */
+  --t5: 1.625rem;                              /* card headings */
+  --t6: clamp(1.75rem, 2.6vw, 2.125rem);       /* headings on the paper */
+  --t7: clamp(2rem, 3.3vw, 2.75rem);           /* a landing page section */
+  --t8: clamp(2.6rem, 5vw, 4.25rem);           /* a page's title */
+
   --bar: 60px;
   --roll: 60px;       /* thickness of a full roll */
   --roll-thin: 38px;  /* the bottom roll once everything is unrolled */
@@ -37,12 +47,12 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 20px); scroll-padding-bottom: var(--roll); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 20px); }
 body {
   margin: 0;
   background: var(--indigo);
   color: var(--ink);
-  font: 400 17px/1.6 var(--text);
+  font: 400 var(--t3)/1.6 var(--text);
   -webkit-font-smoothing: antialiased;
 }
 img, svg { display: block; }
@@ -60,40 +70,81 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
 
 /* ---------- top bar ---------- */
-.bar { position: sticky; top: 0; z-index: 10; background: var(--indigo); color: var(--on-indigo); }
+/* the shadow covers the sliver Firefox leaves above the bar at part-pixel scroll positions */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--indigo); color: var(--on-indigo); box-shadow: 0 -2px var(--indigo); }
 .bar .wrap { display: flex; align-items: center; height: var(--bar); gap: 32px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 400 1.4rem/1 var(--display); letter-spacing: .01em; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 8px; font: 400 var(--t4)/1 var(--display); letter-spacing: .01em; text-decoration: none; }
 .brand img { width: 36px; height: 36px; transition: transform .35s var(--ease); }
 .brand:hover img { transform: rotate(-10deg); }
-.bar ul { display: flex; gap: 28px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+/* The links are a popover so phones can open them from the menu button; on
+   wider screens they are simply part of the bar. */
+.bar ul {
+  display: flex; gap: 28px; list-style: none; margin: 0 0 0 auto; padding: 0;
+  position: static; width: auto; height: auto; border: 0; background: none; color: inherit; overflow: visible;
+}
+.menu {
+  display: none; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -10px; padding: 0;
+  border: 0; background: none; color: var(--on-indigo); cursor: pointer;
+}
 .bar ul a {
-  font-size: .98rem; font-weight: 700; color: var(--on-indigo-soft); text-decoration: none; padding: 4px 0;
+  font-size: var(--t2); font-weight: 700; color: var(--on-indigo-soft); text-decoration: none; padding: 4px 0;
   background: linear-gradient(var(--outline), var(--outline)) 0 100% / 0 2px no-repeat;
   transition: color .15s, background-size .25s var(--ease);
 }
 .bar ul a:hover, .bar ul a[aria-current] { color: var(--on-indigo); background-size: 100% 2px; }
 
-/* ---------- buttons: parchment with the logo's outline and a lip to press ---------- */
+/* ---------- buttons: the logo's outline and a lip to press ----------
+   Parchment on indigo, indigo on parchment, so the main button always stands out. */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 12px 22px; border-radius: 12px; border: 3px solid var(--outline);
-  font: 800 1.02rem/1.2 var(--text); text-decoration: none;
-  background: var(--on-indigo); color: var(--indigo);
-  box-shadow: 0 4px 0 var(--curl-line);
+  --fill: var(--on-indigo); --hover: var(--paper-hi); --edge: var(--outline); --lip: var(--curl-line);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: 12px; border: 3px solid var(--edge);
+  font: 800 var(--t3)/1.2 var(--text); text-decoration: none; cursor: pointer;
+  background: var(--fill); color: var(--indigo);
+  box-shadow: 0 4px 0 var(--lip);
   transition: transform .09s ease-out, box-shadow .09s ease-out, background-color .15s;
 }
-.btn:hover { background: var(--paper-hi); transform: translateY(-1px); box-shadow: 0 5px 0 var(--curl-line); }
-.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--curl-line); }
+.btn:hover { background: var(--hover); transform: translateY(-1px); box-shadow: 0 5px 0 var(--lip); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lip); }
 .btn svg { flex: none; }
-/* the second button on indigo: the logo's outline with no fill */
-.btn-line { background: transparent; color: var(--on-indigo); box-shadow: 0 4px 0 var(--indigo-deep); }
-.btn-line:hover { background: rgba(253, 251, 230, .08); box-shadow: 0 5px 0 var(--indigo-deep); }
-.btn-line:active { box-shadow: 0 1px 0 var(--indigo-deep); }
-.btn-sm { padding: 6px 14px; font-size: .92rem; border-radius: 10px; border-width: 2px; box-shadow: 0 3px 0 var(--curl-line); }
-.btn-sm:hover { box-shadow: 0 4px 0 var(--curl-line); }
-.btn-sm:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--curl-line); }
+.paper .btn { --fill: var(--indigo-lift); --hover: var(--rule-on-indigo); --edge: var(--indigo-lift); --lip: var(--indigo-deep); color: var(--on-indigo); }
+/* the second button: an outline with no fill */
+.btn-line { --fill: transparent; --hover: rgba(253, 251, 230, .08); --lip: var(--indigo-deep); color: var(--on-indigo); }
+.paper .btn-line { --fill: transparent; --hover: var(--paper-shade); --edge: var(--curl-line); --lip: var(--outline); color: var(--indigo); }
+.btn-sm { padding: 8px 16px; font-size: var(--t2); border-radius: 10px; border-width: 2px; box-shadow: 0 3px 0 var(--lip); }
+.btn-sm:hover { box-shadow: 0 4px 0 var(--lip); }
+.btn-sm:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
 
-.cmdname { font: 600 .92rem/1.4 var(--mono); color: var(--olive-ink); }
+.cmdname { font: 600 var(--t2)/1.4 var(--mono); color: var(--olive-ink); }
+
+/* ---------- a page's title, on the indigo above the scroll ---------- */
+.page-head { color: var(--on-indigo); }
+.page-head .wrap { padding-top: 44px; padding-bottom: 48px; }
+.page-head h1 { font-size: var(--t8); line-height: 1; letter-spacing: .005em; text-shadow: 0 .05em 0 var(--indigo-deep); animation: follow .6s ease-out both; }
+.page-head p { margin-top: 16px; max-width: 60ch; font-size: var(--t3); color: var(--on-indigo-soft); animation: follow .6s ease-out .1s both; }
+@keyframes follow { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- a heading on the paper, under an ink line ---------- */
+.ruled { padding-top: 12px; border-top: 3px solid var(--indigo); font-size: var(--t6); line-height: 1.1; letter-spacing: .005em; }
+
+/* ---------- boxes to type in ---------- */
+.filter {
+  width: 100%;
+  font: 400 var(--t2)/1.4 var(--text);
+  color: var(--ink);
+  background: var(--paper-hi);
+  border: 2px solid var(--curl-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.filter::placeholder { color: var(--olive-ink); }
+.filter:focus { outline: 2px solid var(--indigo); outline-offset: 1px; }
+
+/* ---------- numbered steps ---------- */
+.steps { margin: 12px 0 0; padding-left: 22px; }
+.steps > li { margin: 12px 0; }
+.steps > li::marker { font-weight: 800; }
+.steps p { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--t2); }
 
 /* ---------- the scroll ---------- */
 .scroll { position: relative; max-width: 1252px; margin: 0 auto; padding: 4px calc(var(--roll) * .3 + 6px); overflow: clip; }
@@ -131,18 +182,18 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
 .roll-bottom {
-  position: sticky; bottom: 4px; margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
+  margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
   --h: calc(var(--roll) - (var(--roll) - var(--roll-thin)) * var(--p, 0));
 }
 /* behind the bottom roll and below it nothing has been unrolled yet, wherever the window ends */
 .roll-bottom::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: calc(100% + 3px - var(--th) * .8371); height: 300vh; background: var(--indigo); }
 
 /* ---------- footer ---------- */
-.foot { color: var(--on-indigo-soft); font-size: .94rem; }
-.foot .wrap { padding-top: 34px; padding-bottom: 48px; }
-.foot .inner { border-top: 1px solid var(--rule-on-indigo); padding-top: 30px; display: grid; gap: 14px; }
-.foot .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.foot .links a { color: var(--on-indigo); text-decoration: none; font-weight: 700; }
+.foot { color: var(--on-indigo-soft); font-size: var(--t2); }
+.foot .wrap { padding-top: 32px; padding-bottom: 48px; }
+.foot .inner { border-top: 1px solid var(--rule-on-indigo); padding-top: 24px; display: grid; gap: 12px; }
+.foot .links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.foot .links a { padding: 8px 0; color: var(--on-indigo); text-decoration: none; font-weight: 700; }
 .foot .links a:hover { text-decoration: underline; text-decoration-color: var(--outline); }
 .foot p { max-width: 78ch; }
 .foot p a { text-decoration-color: var(--rule-on-indigo); }
@@ -150,13 +201,26 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 @media (max-width: 900px) {
   :root { --roll: 50px; --roll-thin: 34px; --over: 10px; --pad: 30px; }
   .split { grid-template-columns: minmax(0, 1fr); }
+  .bar .wrap { gap: 12px; }
+  .bar .btn { margin-left: auto; }
+  .menu { display: grid; }
   .bar ul { display: none; }
-  .bar .wrap { justify-content: space-between; }
+  .bar ul:popover-open {
+    display: grid; gap: 0; position: fixed; inset: var(--bar) 0 auto; margin: 0; padding: 4px 0 12px;
+    background: var(--indigo-lift); color: var(--on-indigo); border-bottom: 3px solid var(--indigo-deep);
+  }
+  .bar ul::backdrop { inset: var(--bar) 0 0; background: rgba(18, 10, 41, .6); }
+  .bar ul a, .bar ul a:hover, .bar ul a[aria-current] { display: block; padding: 12px calc(var(--roll) * .3 + 6px + var(--over) + 3px + var(--pad)); font-size: var(--t3); color: var(--on-indigo); background: none; }
+  .bar ul a[aria-current] { box-shadow: inset 4px 0 0 var(--outline); }
 }
 @media (max-width: 560px) {
   :root { --roll: 44px; --roll-thin: 30px; --over: 6px; --pad: 17px; }
   .scroll { padding: 4px calc(var(--roll) * .3 + 9px); }
   .wrap { padding: 0 22px; }
+  .bar ul a, .bar ul a:hover, .bar ul a[aria-current] { padding-left: 22px; padding-right: 22px; }
+}
+@media (max-width: 380px) {
+  .bar .brand img { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

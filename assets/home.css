@@ -1,5 +1,10 @@
 /* The landing page. Builds on site.css. */
 
+/* Here the scroll unrolls as you read: its bottom roll stays at the foot of the
+   window. Other pages keep it at the end, out of the way of what's being read. */
+html { scroll-padding-bottom: var(--roll); }
+.roll-bottom { position: sticky; bottom: 4px; }
+
 /* ---------- opening ----------
    Sized so the first screen ends with the scroll still rolled shut. */
 .hero { color: var(--on-indigo); overflow: hidden; }
@@ -8,83 +13,106 @@
   min-height: calc(100svh - var(--bar) - var(--roll) * 2 - 22px);
   padding-top: 40px; padding-bottom: 56px;
 }
-.hero h1 { font-size: clamp(2.9rem, 5.9vw, 4.9rem); line-height: 1; letter-spacing: .005em; text-shadow: 0 .05em 0 var(--indigo-deep); }
+.hero h1 { font-size: var(--t8); line-height: 1; letter-spacing: .005em; text-shadow: 0 .05em 0 var(--indigo-deep); }
 .hero h1 .keep { white-space: nowrap; }
-.hero .lede { margin-top: 26px; max-width: 30em; font-size: 1.28rem; line-height: 1.5; color: var(--on-indigo-soft); }
-.hero .actions { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.hero .actions a:not(.btn) { font-weight: 700; }
-.hero .terms { margin-top: 24px; font-size: 1rem; color: var(--on-indigo-soft); }
+.hero .lede { margin-top: 24px; max-width: 30em; font-size: var(--t4); line-height: 1.5; color: var(--on-indigo-soft); }
+.hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.hero .terms { margin-top: 24px; max-width: 34em; font-size: var(--t2); color: var(--on-indigo-soft); }
 .hero .terms b { color: var(--on-indigo); font-weight: 700; }
 .hero .art { justify-self: end; width: min(100%, 440px); margin-right: -10px; }
 
 /* on load: the headline comes up word by word, then the rest follows */
 .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
-.hero h1 .w > span { display: inline-block; transform: translateY(108%); animation: rise .75s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 60ms); }
+.hero h1 .w > span { display: inline-block; animation: rise .75s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 60ms); }
 .hero .lede, .hero .actions, .hero .terms { animation: follow .6s ease-out both; }
 .hero .lede { animation-delay: .5s; }
 .hero .actions { animation-delay: .6s; }
 .hero .terms { animation-delay: .7s; }
-.hero .art { animation: settle .95s cubic-bezier(.2, .9, .3, 1.18) .2s both; transform-origin: 30% 90%; }
-@keyframes rise { to { transform: none; } }
-@keyframes follow { from { opacity: 0; transform: translateY(10px); } }
+.hero .art { animation: settle .95s var(--ease) .2s both; transform-origin: 30% 90%; }
+/* it starts hidden only while this runs, so the headline shows with animations off */
+@keyframes rise { from { transform: translateY(108%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(26px) rotate(-7deg); } }
 
-/* ---------- the showcase: ten features, one tile each, all the same size ---------- */
-.showcase { padding: 72px 0 92px; }
-.showcase-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; margin-bottom: 44px; }
-.showcase-head h2 { font-size: clamp(2rem, 3.3vw, 2.75rem); line-height: 1.05; letter-spacing: .005em; }
-.showcase-head p { color: var(--olive-ink); font-size: .98rem; }
+/* ---------- the showcase ----------
+   One group for each part of running a clan. A big example leads each group,
+   and the rest of it follows in smaller tiles. */
+.showcase { padding: 72px 0 96px; }
+.showcase-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 40px; }
+.showcase-head h2 { font-size: var(--t7); line-height: 1.05; letter-spacing: .005em; }
+.showcase-head p { color: var(--olive-ink); font-size: var(--t2); }
 .if-touch { display: none; }
 @media (hover: none) { .if-hover { display: none; } .if-touch { display: inline; } }
 
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 56px; }
-.tile h3 { margin-top: 6px; font-size: 1.65rem; line-height: 1.1; letter-spacing: .005em; }
-.tile .cmdname { margin-top: 22px; }
-.tile > p:last-child { margin-top: 10px; color: var(--ink-soft); }
-.tile code { color: var(--ink); }
+.area + .area { margin-top: 80px; }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: center; margin-top: 28px; }
+.lead + .lead { margin-top: 40px; }
+.lead h4 { margin: 4px 0 0; text-wrap: balance; font: 400 var(--t5)/1.1 var(--display); letter-spacing: .005em; }
+.say > p:last-child { margin-top: 12px; color: var(--ink-soft); }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 40px; }
+.tile .cmdname { margin-top: 16px; }
+.tile h4 { margin: 4px 0 0; font: 400 var(--t4)/1.15 var(--display); letter-spacing: .005em; text-wrap: balance; }
+.tile > p:last-child { margin-top: 8px; font-size: var(--t2); color: var(--ink-soft); }
+.showcase code { color: var(--ink); }
 
-/* A window onto each Discord message. Every window is the same shape; the
-   message slides up inside it when you point at it, so the whole thing can
-   be read without one feature taking more of the page than another. */
+/* A window onto each Discord message, which opens the whole message. The
+   message is never drawn smaller than it can be read: a window too narrow for
+   it shows the left of it, past the bot's picture. */
 .win {
-  position: relative; aspect-ratio: 596 / 380; overflow: hidden; container-type: size;
-  border-radius: 10px; background: #1A1A1E; box-shadow: 0 0 0 3px var(--indigo);
+  display: block; position: relative; aspect-ratio: 596 / 380; overflow: hidden; container-type: size;
+  border: 3px solid var(--indigo); border-radius: 12px; background: #1A1A1E; cursor: zoom-in;
+  transition: border-color .15s;
 }
-.win img { width: 100%; height: auto; transition: transform .6s var(--ease); }
+.win:hover { border-color: var(--curl-line); }
+.win img { width: max(100%, 600px); max-width: none; height: auto; margin-left: min(0px, calc((100cqw - 600px) * .2)); }
 .win::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
   background: linear-gradient(rgba(26, 26, 30, 0), #1A1A1E);
-  transition: opacity .25s;
 }
-.win.fits::after { display: none; }
-.win:hover img, .win:focus img { transform: translateY(calc(100cqh - 100%)); transition: transform var(--pan, 1.5s) cubic-bezier(.45, .05, .55, .95); }
-.win:hover::after, .win:focus::after { opacity: 0; }
-.win:focus-visible { outline: 3px solid var(--outline); outline-offset: 5px; }
+.lead .win.fits::after { display: none; }
+/* narrow windows crop the right side too */
+@container (max-width: 500px) {
+  .win::before {
+    content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 56px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(26, 26, 30, 0), #1A1A1E);
+  }
+}
+.win:focus-visible { outline: 3px solid var(--indigo); outline-offset: 4px; border-radius: 12px; }
+
+/* the whole message, over the page */
+.shot { width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 3px solid var(--outline); border-radius: 14px; background: #1A1A1E; overflow: hidden; }
+.shot[open] { display: flex; animation: follow .2s ease-out both; }
+.shot::backdrop { background: rgba(18, 10, 41, .8); }
+.shot-view { overflow: auto; overscroll-behavior: contain; }
+.shot-view img { width: clamp(600px, 92vw, 775px); max-width: none; height: auto; }
+.shot-close { position: absolute; z-index: 1; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--outline); border-radius: 10px; background: var(--paper); color: var(--indigo); cursor: pointer; }
+.shot-close:hover { background: var(--paper-hi); }
 
 /* ---------- sections that follow, text on the left ---------- */
-.plate-row .split { padding: 92px 0; }
-.showcase + .plate-row .split, .plate-row + .plate-row .split { border-top: 2px solid var(--rule); }
+.plate-row { padding: 80px 0; border-top: 2px solid var(--rule); }
 .note { position: sticky; top: calc(var(--bar) + 36px); align-self: start; }
-.note h2 { font-size: clamp(2rem, 3.3vw, 2.75rem); line-height: 1.05; letter-spacing: .005em; }
-.note > p { margin-top: 16px; color: var(--ink-soft); font-size: 1.08rem; max-width: 30em; }
+.note h2 { font-size: var(--t7); line-height: 1.05; letter-spacing: .005em; }
+.note > p { margin-top: 16px; color: var(--ink-soft); max-width: 30em; }
 .note code { color: var(--ink); }
 
 /* ---------- the rest of what it does ---------- */
 .also dl { margin: 0; }
-.also .item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 28px; padding: 18px 0; border-top: 2px solid var(--rule); }
+.also .item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 28px; padding: 16px 0; border-top: 2px solid var(--rule); }
 .also .item:last-child { border-bottom: 2px solid var(--rule); }
 .also dt { font-weight: 800; }
 .also dd { margin: 0; color: var(--ink-soft); }
 
 /* ---------- pricing ---------- */
-.plan { padding: 28px 30px 30px; border-radius: 14px; }
-.plan + .plan { margin-top: 20px; }
-.plan-free { border: 3px solid var(--outline); background: var(--paper-hi); }
-.plan-premium { background: var(--indigo); color: var(--on-indigo); box-shadow: 0 5px 0 var(--indigo-deep); }
+.pricing .showcase-head { margin-bottom: 32px; }
+.pricing .showcase-head p { font-size: var(--t3); color: var(--ink-soft); }
+.pricing .showcase-head code { color: var(--ink); }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.plan { padding: 28px 32px 32px; border-radius: 14px; border: 3px solid var(--outline); background: var(--paper-hi); }
+.plan-premium { border-color: var(--indigo); background: var(--indigo); color: var(--on-indigo); box-shadow: 0 5px 0 var(--indigo-deep); }
 .plan header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.plan h3 { font-size: 1.7rem; letter-spacing: .01em; }
-.plan .price { font: 400 2.7rem/1 var(--display); }
-.plan .per { margin-top: 4px; text-align: right; font-size: .98rem; color: var(--on-indigo-soft); }
+.plan h3 { font-size: var(--t5); letter-spacing: .01em; }
+.plan .price { font: 400 var(--t7)/1 var(--display); }
+.plan .per { margin-top: 4px; text-align: right; font-size: var(--t2); color: var(--ink-soft); }
+.plan-premium .per { color: var(--on-indigo-soft); }
 .plan ul { margin: 20px 0 0; padding: 0; list-style: none; }
 .plan li { padding: 10px 0; border-top: 2px solid var(--rule); }
 .plan-premium li { border-top-color: var(--rule-on-indigo); }
@@ -93,11 +121,11 @@
 
 /* ---------- closing ---------- */
 .closing { color: var(--on-indigo); overflow-x: clip; }
-.closing .wrap { padding-top: 84px; padding-bottom: 60px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; }
-.closing h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.02; text-shadow: 0 .05em 0 var(--indigo-deep); }
-.closing p { margin-top: 14px; color: var(--on-indigo-soft); font-size: 1.1rem; }
+.closing .wrap { padding-top: 80px; padding-bottom: 60px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; }
+.closing h2 { font-size: var(--t7); line-height: 1.02; text-shadow: 0 .05em 0 var(--indigo-deep); }
+.closing p { margin-top: 12px; color: var(--on-indigo-soft); }
 .closing code { color: var(--on-indigo); }
-.closing .btn { margin-top: 30px; }
+.closing .btn { margin-top: 28px; }
 
 /* The logo's inkwell and quill, as two pictures so the quill can leave the ink.
    The quill goes in behind the front of the inkwell's mouth. --u is one pixel
@@ -116,27 +144,29 @@
   .hero .art { justify-self: center; width: min(58%, 270px); margin: 36px 0 0; }
   .showcase { padding: 48px 0 60px; }
   .showcase-head { margin-bottom: 32px; }
-  .tiles { gap: 48px 36px; }
-  .plate-row .split { padding: 60px 0; }
+  .area + .area { margin-top: 64px; }
+  .lead { column-gap: 32px; }
+  .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plate-row { padding: 60px 0; }
   .note { position: static; }
-  .also dl, .plans { margin-top: 32px; }
+  .also dl { margin-top: 32px; }
 }
 @media (max-width: 700px) {
-  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .lead, .more, .plans { grid-template-columns: minmax(0, 1fr); }
+  .lead .say { margin-top: 16px; }
   /* the inkwell sits above the line it writes, so both are in view together */
   .closing .wrap { grid-template-columns: minmax(0, 1fr); }
   .inkwell { order: -1; justify-self: end; margin-bottom: -14px; }
 }
 @media (max-width: 560px) {
-  .hero h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
-  .hero .lede { font-size: 1.14rem; }
+  .hero .lede { font-size: var(--t3); }
   .hero .actions .btn { width: 100%; }
-  .hero .actions { gap: 14px; }
+  .hero .actions { gap: 16px; }
   /* windows run to the paper's edges so the text in them stays readable */
-  .win { margin: 0 calc(6px - var(--pad)); border-radius: 6px; box-shadow: 0 0 0 2px var(--indigo); }
+  .win { margin: 0 calc(6px - var(--pad)); border-width: 2px; border-radius: 8px; }
+  .tile .win { aspect-ratio: 2 / 1; }
   .also .item { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-  .plan { padding: 22px 20px 24px; }
-  .plan .price { font-size: 2.2rem; }
+  .plan { padding: 20px 20px 24px; }
   .closing .wrap { padding-top: 60px; }
   .closing .btn { width: 100%; }
   .inkwell { --pot: 48px; }

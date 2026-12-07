@@ -1,100 +1,90 @@
-/* The clan directory. Builds on site.css and ../Clan-Info/guide.css (page heading, inputs, steps). */
+/* The clan directory. Builds on site.css. */
 
 .dir { padding: 40px 0 56px; }
 
-/* ---------- the heading, and the way to the bot's own page ---------- */
-.page-head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 28px 48px; align-items: center; }
-.bot-plug {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start;
-  border: 3px solid var(--outline); border-radius: 16px; padding: 20px 22px 22px;
-  box-shadow: 0 6px 0 var(--indigo-deep); animation: follow .6s ease-out .2s both;
-}
-.bot-plug img { width: 72px; height: auto; }
-.bot-plug h2 { font-size: 1.6rem; line-height: 1.05; letter-spacing: .005em; }
-.page-head .bot-plug p { margin-top: 8px; font-size: .98rem; line-height: 1.45; }
-.bot-plug .btn { margin-top: 14px; }
-
 /* ---------- search and filters ---------- */
-.tools { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 14px 16px; align-items: end; }
-.tool { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; color: var(--ink-soft); }
-.tool select.filter { appearance: none; padding-right: 34px; cursor: pointer;
+.tools { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 12px 16px; align-items: end; }
+.tool-set { display: contents; }
+.more-tools { display: none; }
+.tool { display: grid; gap: 4px; font-weight: 700; font-size: var(--t2); color: var(--ink-soft); }
+.tool input[type="number"] { appearance: textfield; }
+.tool select.filter { appearance: none; padding-right: 36px; cursor: pointer;
   background: var(--paper-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E133E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; }
-.checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
-.checks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.checks input { width: 18px; height: 18px; accent-color: var(--indigo); }
+.checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700; font-size: var(--t2); }
+.checks label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.checks input { margin: 0; width: 18px; height: 18px; accent-color: var(--indigo); }
 
-.count { margin: 26px 0 16px; color: var(--ink-soft); font-weight: 700; }
+.count { margin: 20px 0 16px; color: var(--ink-soft); font-weight: 700; }
 
 /* ---------- clan cards ---------- */
 .clans { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
 .clan {
   display: flex; flex-direction: column; gap: 12px;
   background: var(--paper-hi); border: 2px solid var(--outline); border-radius: 14px;
-  padding: 18px 20px 20px; box-shadow: 0 4px 0 var(--rule);
-  animation: pop .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms);
+  padding: 20px; box-shadow: 0 4px 0 var(--rule);
 }
-@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.clans.fresh .clan { animation: pop .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(12px); } }
 
-.clan-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
-.clan-head .crest { flex: none; width: 44px; height: auto; margin-top: -2px; }
-/* Room for a whole word of the name; when there isn't, the tag drops below. */
-.clan-title { flex: 1 1 9.5rem; min-width: 0; }
-.clan h3 { font-size: 1.5rem; line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
-.clan .where { margin-top: 4px; font-size: .92rem; color: var(--ink-soft); font-weight: 600; }
+.clan-head { display: flex; align-items: center; gap: 12px; }
+.clan-head .crest { flex: none; width: 44px; height: auto; }
+.clan-title { flex: 1; min-width: 0; }
+.clan h3 { font-size: var(--t5); line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
+.clan .where { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: var(--t2); color: var(--ink-soft); font-weight: 600; }
+/* the tag: click to copy */
 .tagbtn {
-  flex: none; font: 600 .86rem/1 var(--mono); color: var(--olive-ink); cursor: pointer;
-  background: none; border: 2px dashed var(--outline); border-radius: 8px; padding: 6px 8px;
-  transition: background-color .15s, color .15s;
+  font: 600 var(--t1)/1 var(--mono); color: var(--olive-ink); cursor: pointer; padding: 8px 0; border: 0; background: none;
+  text-decoration: underline dashed var(--curl-line); text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
-.tagbtn:hover { background: var(--paper-shade); color: var(--ink); }
-.tagbtn.done { border-style: solid; color: var(--ink); }
+.tagbtn:hover { color: var(--ink); text-decoration-style: solid; }
+.tagbtn.done { color: var(--ink); text-decoration: none; }
 
-.flags { display: flex; flex-wrap: wrap; gap: 6px; }
-.flag { font: 800 .78rem/1.6 var(--text); border: 2px solid var(--outline); border-radius: 6px; padding: 0 8px; color: var(--olive-ink); white-space: nowrap; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; }
+.flag { font: 800 var(--t1)/1.6 var(--text); border: 2px solid var(--outline); border-radius: 6px; padding: 0 8px; color: var(--olive-ink); white-space: nowrap; }
 .flag.need { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
 
-.wars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .86rem; color: var(--ink-soft); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.stats div { background: var(--paper); border-radius: 8px; padding: 8px 12px; }
+.stats dt { font-size: var(--t1); font-weight: 700; color: var(--ink-soft); line-height: 1.3; }
+.stats dd { margin: 0; font: 400 var(--t4)/1.2 var(--display); font-variant-numeric: tabular-nums; }
+
+.wars { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--t1); color: var(--ink-soft); }
 .wars-label { font-weight: 700; flex-basis: 100%; }
-.ranks { display: inline-flex; gap: 5px; }
-.rank { font: 800 .8rem/1.6 var(--text); min-width: 2.6em; text-align: center; border: 2px solid var(--outline); border-radius: 6px; color: var(--ink); background: var(--paper); cursor: help; }
+.ranks { display: inline-flex; gap: 4px; }
+.rank { font: 800 var(--t1)/1.6 var(--text); min-width: 2.6em; text-align: center; border: 2px solid var(--outline); border-radius: 6px; color: var(--ink); background: var(--paper); cursor: help; }
 .rank.first { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
 .wars-fame { font-weight: 600; }
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; }
-.stats div { background: var(--paper); border-radius: 8px; padding: 8px 6px 7px; text-align: center; }
-.stats dt { font-size: .72rem; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
-.stats dd { margin: 2px 0 0; font: 400 1.2rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
-
-.clan .pitch { font-weight: 700; font-size: 1.02rem; }
+.clan .pitch { font-weight: 700; }
 .clan .pitch::before { content: "“"; color: var(--curl-line); }
 .clan .pitch::after { content: "”"; color: var(--curl-line); }
-.clan .desc { font-size: .94rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
+.clan .desc { font-size: var(--t2); color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
 
-.clan .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
-.clan .go .btn { flex: 1 1 auto; }
-.btn-plain { background: transparent; box-shadow: 0 3px 0 var(--rule); }
-.btn-plain:hover { background: var(--paper); box-shadow: 0 4px 0 var(--rule); }
-.btn-plain:active { box-shadow: 0 1px 0 var(--rule); }
+.clan .go { display: grid; gap: 12px; margin-top: auto; padding: 4px 0 2px; }
 
 .nothing { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: var(--ink-soft); }
-.nothing strong { display: block; color: var(--ink); font: 400 1.6rem/1.2 var(--display); margin-bottom: 8px; }
+.nothing strong { display: block; color: var(--ink); font: 400 var(--t5)/1.2 var(--display); margin-bottom: 8px; }
 
-/* ---------- how to list ---------- */
-.list-yours { margin-top: 64px; max-width: 74ch; }
-.list-yours h2 { padding-top: 14px; border-top: 3px solid var(--indigo); font-size: 2.1rem; line-height: 1.1; }
+/* ---------- for leaders: listing a clan, and the bot behind the list ---------- */
+.leaders { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: 40px 56px; align-items: start; margin-top: 64px; }
 .list-yours > p { margin-top: 12px; color: var(--ink-soft); }
 .list-yours code { background: var(--paper-shade); padding: .08em .32em; border-radius: 3px; }
-.list-yours .btn { margin-top: 18px; }
+.list-yours .btn { margin-top: 16px; }
+.bot-plug { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 20px 24px; border: 2px solid var(--outline); border-radius: 14px; background: var(--paper-hi); }
+.bot-plug img { width: 60px; height: auto; }
+.bot-plug h2 { font-size: var(--t4); line-height: 1.1; letter-spacing: .005em; }
+.bot-plug p { margin-top: 8px; font-size: var(--t2); line-height: 1.5; color: var(--ink-soft); }
+.bot-plug .btn { margin-top: 16px; }
 
 @media (max-width: 900px) {
-  .page-head .wrap { grid-template-columns: minmax(0, 1fr); }
-  .bot-plug { max-width: 32rem; }
-  .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .tool.grow { grid-column: 1 / -1; }
+  .tools { grid-template-columns: minmax(0, 1fr) auto; }
+  .more-tools { display: inline-flex; margin-bottom: 3px; }
+  .tool-set { display: none; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; align-items: end; }
+  .tool-set.open { display: grid; }
+  .leaders { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .dir { padding-top: 28px; }
+  .dir { padding-top: 24px; }
   .clans { grid-template-columns: minmax(0, 1fr); }
-  .tools { gap: 12px; }
-  .stats dd { font-size: 1.08rem; }
+  .clan { padding: 16px; }
 }

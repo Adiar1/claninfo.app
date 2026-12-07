@@ -99,10 +99,13 @@
     var head = el("div", "clan-head");
     var title = el("div", "clan-title");
     title.append(el("h3", null, c.name || "#" + c.tag));
-    if (c.location) title.append(el("p", "where", c.location));
+    var where = el("p", "where");
+    if (c.location) where.append(el("span", null, c.location));
+    where.append(copyButton(c.tag));
+    title.append(where);
     var badge = badgeImage(c.badgeId);
     if (badge) head.append(badge);
-    head.append(title, copyButton(c.tag));
+    head.append(title);
     box.append(head);
 
     var flags = el("div", "flags");
@@ -130,7 +133,7 @@
       join.rel = "nofollow noopener";
       go.append(join);
     }
-    var game = el("a", "btn btn-sm btn-plain", "Open in Clash Royale");
+    var game = el("a", "btn btn-sm btn-line", "Open in Clash Royale");
     game.href = "https://link.clashroyale.com/?clanInfo?id=" + encodeURIComponent(c.tag);
     game.rel = "nofollow noopener";
     go.append(game);
@@ -186,8 +189,23 @@
     places.forEach(function (place) { inputs.where.append(new Option(place, place)); });
   }
 
+  // On phones, everything but the search box waits behind a Filters button,
+  // which says how many are on.
+  var more = $("more"), tools = $("tools");
+  more.addEventListener("click", function () {
+    more.setAttribute("aria-expanded", String(tools.classList.toggle("open")));
+  });
+  function countFilters() {
+    var on = [inputs.where.value, inputs.trophies.value, inputs.open.checked, inputs.discord.checked].filter(Boolean).length;
+    more.textContent = on ? "Filters (" + on + ")" : "Filters";
+  }
+
   Object.keys(inputs).forEach(function (key) {
-    inputs[key].addEventListener(key === "q" || key === "trophies" ? "input" : "change", render);
+    inputs[key].addEventListener(key === "q" || key === "trophies" ? "input" : "change", function () {
+      list.classList.remove("fresh"); // the cards only make an entrance the first time
+      countFilters();
+      render();
+    });
   });
 
   fetch(override || FEED, { cache: "no-cache" })

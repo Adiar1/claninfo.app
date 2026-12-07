@@ -1,3 +1,13 @@
+// On phones the bar's links open from the menu button (a popover, so it needs
+// no script to open). Following one closes it, as "Pricing" can stay on the page.
+(function () {
+  var links = document.getElementById("menu");
+  if (!links || !links.hidePopover) return;
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a") && links.matches(":popover-open")) links.hidePopover();
+  });
+})();
+
 // Keeps the bottom roll in step with the page: what it draws on the paper
 // above it only shows once there is paper there, and (unless the visitor asks
 // for less motion) the roll gets thinner as more of the scroll is let out.

@@ -10,21 +10,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/site.css?v=2">
-<link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="legal.css?v=3">
 </head>
 <body>
 <nav class="bar" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="../"><img src="../assets/logo-192.png" alt="" width="34" height="34">Clan Info</a>
-    <ul>
+    <ul id="menu" popover>
       <li><a href="./">Commands</a></li>
       <li><a href="../clans/">Find a clan</a></li>
       <li><a href="../#pricing">Pricing</a></li>
       <li><a href="https://discord.gg/2QXyQxgRCU">Support</a></li>
     </ul>
     <a class="btn btn-sm" href="../add/?from=site-guide">Add to Discord</a>
+    <button class="menu" type="button" popovertarget="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h16M3 11h16M3 16.5h16"/></svg></button>
   </div>
 </nav>
 <header class="page-head">
@@ -125,7 +125,7 @@
     <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
   </div></div>
 </footer>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js?v=3" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cea6800b13b04f15b47761c201451432"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

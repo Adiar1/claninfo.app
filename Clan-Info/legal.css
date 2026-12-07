@@ -1,9 +1,9 @@
 /* Terms and Privacy: one narrow reading column on the scroll.
-   Builds on ../assets/site.css and guide.css (for the page heading). */
+   Builds on ../assets/site.css. */
 .legal { max-width: 68ch; margin: 0 auto; padding: 36px 0 48px; }
-.legal h2 { margin-top: 40px; padding-top: 14px; border-top: 2px solid var(--rule); font-size: 1.55rem; letter-spacing: .005em; }
+.legal h2 { margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--rule); font-size: var(--t5); letter-spacing: .005em; }
 .legal h2:first-of-type { margin-top: 32px; }
 .legal p { margin-top: 12px; }
 .legal ul { margin: 12px 0 0; padding-left: 20px; }
-.legal li { margin: 7px 0; }
+.legal li { margin: 8px 0; }
 .legal li::marker { color: var(--curl-line); }
