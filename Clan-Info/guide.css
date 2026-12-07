@@ -2,6 +2,10 @@
 
 .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 64px; padding: 40px 0 56px; }
 
+/* keyboard only: past the contents list, shown once focused */
+.skip { position: fixed; z-index: 11; top: 8px; left: 8px; }
+.skip:not(:focus) { transform: translateY(-200%); }
+
 /* contents */
 .toc { position: sticky; top: calc(var(--bar) + 24px); align-self: start; max-height: calc(100vh - var(--bar) - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--outline) transparent; font-size: var(--t2); }
 .toc .find { position: sticky; top: 0; z-index: 1; padding: 3px 3px 12px; background: var(--paper); }
@@ -104,7 +108,7 @@
 .ask-note { font-size: var(--t1); color: var(--ink-soft); }
 
 @media (max-width: 900px) {
-  .ask-form textarea { min-height: 92px; }
+  .ask-form textarea { min-height: 92px; font-size: 1rem; }
   html { scroll-padding-top: calc(var(--bar) + 72px); }
   .layout { display: block; padding: 0 0 40px; }
   /* the search box stays under the bar, on a strip of the paper */
@@ -113,7 +117,6 @@
     top: var(--bar); z-index: 5; margin: 0 calc(-1 * var(--pad)); padding: 12px var(--pad);
     background: linear-gradient(90deg, var(--paper) 68%, #F9F8DF);
   }
-  .toc .filter { font-size: 1rem; } /* smaller, and an iPhone zooms in on it */
   .toc > ol { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 32px; font-size: var(--t2); }
   .toc a { padding: 8px 0; }
   .toc .toc-cmds { display: none; }

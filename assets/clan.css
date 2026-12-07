@@ -1,6 +1,7 @@
 /* One clan's page. Builds on site.css. */
 .clan-page { padding: 32px 0 56px; }
 .page-head h1 { overflow-wrap: anywhere; }
+#about { min-height: 3.2em; } /* two lines, so the sheet stays put when the clan loads */
 
 .lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .lookup label { flex-basis: 100%; font-weight: 700; font-size: var(--t2); color: var(--ink-soft); }

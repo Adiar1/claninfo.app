@@ -108,7 +108,7 @@
     result.append(el("h2", "ruled", "Last " + (wars.length === 1 ? "war" : wars.length + " wars, newest first")));
     var list = el("ol", "results");
     wars.forEach(function (w) {
-      var li = el("li", "small", num(w.fame) + " medals");
+      var li = el("li", "small", num(w.fame) + " fame");
       li.prepend(el("b", null, ordinal(w.rank)));
       list.append(li);
     });

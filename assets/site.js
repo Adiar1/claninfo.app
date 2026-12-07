@@ -16,7 +16,8 @@
   var scroll = document.querySelector(".scroll");
   var topRoll = scroll && scroll.querySelector(".roll-top");
   if (!topRoll) return;
-  var bottomTube = scroll.querySelector(".roll-bottom .tube");
+  var roll = scroll.querySelector(".roll-bottom");
+  var bottomTube = roll.querySelector(".tube");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STRIP = 0.2801; // how far down its picture the bottom roll itself begins
   var queued = false;
@@ -26,10 +27,10 @@
     var box = scroll.getBoundingClientRect();
     var tube = bottomTube.getBoundingClientRect();
     var gap = tube.top + tube.height * STRIP - topRoll.getBoundingClientRect().bottom;
-    scroll.style.setProperty("--gap", Math.max(gap, 0).toFixed(1) + "px");
+    roll.style.setProperty("--gap", Math.max(gap, 0).toFixed(1) + "px");
     if (calm) return;
     var out = Math.min(Math.max(window.innerHeight - box.top, 0), box.height);
-    scroll.style.setProperty("--p", (out / box.height).toFixed(4));
+    roll.style.setProperty("--p", (out / box.height).toFixed(4));
   }
 
   function ask() {

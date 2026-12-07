@@ -75,6 +75,7 @@
     card.classList.toggle("open", yes);
     button.setAttribute("aria-expanded", String(yes));
     button.textContent = yes ? "Hide details" : "Show details";
+    button.setAttribute("aria-label", button.textContent + " for " + nameOf(card));
   }
   cards.forEach(function (card) {
     var summary = card.querySelector(".sig + p");
@@ -82,12 +83,12 @@
     var rest = node("div", "cmd-more");
     rest.id = card.id + "-more";
     while (summary.nextSibling) rest.append(summary.nextSibling);
-    var button = node("button", "cmd-toggle", "Show details");
+    var button = node("button", "cmd-toggle");
     button.type = "button";
     button.setAttribute("aria-controls", rest.id);
-    button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", function () { open(card, !card.classList.contains("open")); });
     card.append(button, rest);
+    open(card, false);
   });
 
   // A link to a command, or to something inside one, opens it.

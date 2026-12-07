@@ -23,6 +23,7 @@
   --on-indigo: #F0EECC;
   --on-indigo-soft: #B5AFC2;
   --rule-on-indigo: #40365D;
+  --focus: var(--outline); /* the keyboard focus ring; indigo on the paper */
 
   --display: "Lilita One", "Nunito", system-ui, sans-serif;
   --text: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -62,7 +63,7 @@ p { margin: 0; }
 p, li, dd { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--outline); transition: text-decoration-color .15s; }
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 3px solid var(--outline); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space: nowrap; }
 ::selection { background: var(--indigo); color: var(--on-indigo); }
 
@@ -138,7 +139,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   padding: 8px 12px;
 }
 .filter::placeholder { color: var(--olive-ink); }
-.filter:focus { outline: 2px solid var(--indigo); outline-offset: 1px; }
+.filter:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* ---------- numbered steps ---------- */
 .steps { margin: 12px 0 0; padding-left: 22px; }
@@ -149,6 +150,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 /* ---------- the scroll ---------- */
 .scroll { position: relative; max-width: 1252px; margin: 0 auto; padding: 4px calc(var(--roll) * .3 + 6px); overflow: clip; }
 .paper {
+  --focus: var(--indigo);
   margin: 0 var(--over);
   /* its edge lines are as heavy as the logo draws them beside the rolls */
   border: solid; border-width: 0 calc((var(--roll) + 6px) * .052); border-color: var(--outline) var(--outline) var(--outline) var(--curl-line);
@@ -202,6 +204,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .foot p a { text-decoration-color: var(--rule-on-indigo); }
 
 @media (max-width: 900px) {
+  .filter { font-size: 1rem; } /* smaller, and an iPhone zooms in on it */
   :root { --roll: 50px; --roll-thin: 34px; --over: 10px; --pad: 30px; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .bar .wrap { gap: 12px; }
