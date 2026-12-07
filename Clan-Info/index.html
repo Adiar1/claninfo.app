@@ -124,15 +124,15 @@
       </article>
 
       <article class="cmd" id="warreport" data-search="warreport war report recap last week results placement standings summary">
-        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">interactive</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>warreport <span class="arg">[clan] [wars_ago]</span><span class="badges"><span class="badge">interactive</span></span></h3>
         <p>A recap of a finished war, ready to share: where the clan placed among the 5 clans, the fame its members earned, race progress and the day it finished (or that it didn't), war trophies won or lost, and how that compares with the week before.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 1 (default) is last war, 2 the one before, up to 10.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 1 (default) is last war, 2 the one before, up to 10. Older than last war is <span class="badge premium">premium</span>.</td></tr>
         </table>
         <ul class="notes">
           <li>Shows the full race standings, the clan's decks used out of decks possible (only counting days it actually battled, so 3-day wins aren't penalized), the top performers, and current members who left decks unused.</li>
-          <li>Download CSV gives every player's fame and decks, with Discord IDs and whether they're still in the clan.</li>
+          <li>Download CSV (<span class="badge premium">premium</span>) gives every player's fame and decks, with Discord IDs and whether they're still in the clan.</li>
         </ul>
       </article>
 
@@ -149,16 +149,17 @@
       </article>
 
       <article class="cmd" id="missedattacks" data-search="missedattacks missed attacks decks unused war day who didn't attack slackers report">
-        <h3 class="sig"><span class="slash">/</span>missedattacks <span class="arg">[clan] [day] [wars_ago]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
+        <h3 class="sig"><span class="slash">/</span>missedattacks <span class="arg">[clan] [day] [wars_ago]</span></h3>
         <p>Lists the clan's current members who didn't use all 4 decks on a war day, grouped by how many attacks they missed, with their Discord mention if they're linked.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
           <tr><td>day</td><td>Optional. War day 1–4. Defaults to the latest recorded day; if that day is still running, the report says "so far today".</td></tr>
-          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday.</td></tr>
+          <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday. Older than last war is <span class="badge premium">premium</span>.</td></tr>
         </table>
         <ul class="notes">
+          <li>Free for one clan per server: the first clan with <a href="#reminders"><code>/reminders</code></a>, or else the first one in <a href="#family"><code>/family</code></a>, or else the first one you run it on. More clans are <span class="badge premium">premium</span>.</li>
           <li>Uses the same recorded war days as <a href="#dailywar"><code>/dailywar</code></a>, so it only covers days since recording started for the clan.</li>
-          <li>Clans with <a href="#reminders"><code>/reminders</code></a> set up also get this report posted automatically after each war day.</li>
+          <li>Clans with <a href="#reminders"><code>/reminders</code></a> set up also get this report posted automatically after each war day (<span class="badge premium">premium</span>).</li>
         </ul>
       </article>
 
@@ -189,7 +190,7 @@
         </table>
         <ul class="notes">
           <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute in the last 15 minutes before the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
-          <li>Recording is automatic for any clan in your <a href="#family"><code>/family</code></a>, or with a nickname, reminder, or recruiting setup, in a Premium server. Running /dailywar on any other clan starts recording it.</li>
+          <li>Recording is automatic for any clan in your <a href="#family"><code>/family</code></a>, or with a nickname, reminder, or recruiting setup, in a Premium server. Running /dailywar on any other clan starts recording it. A server without Premium gets one clan recorded, for <a href="#missedattacks"><code>/missedattacks</code></a>.</li>
           <li>Once a war ends, its last day is corrected using the exact final totals.</li>
           <li>Download CSV gives fame and decks used for each day, with tags and Discord IDs.</li>
         </ul>
@@ -532,7 +533,7 @@
         <ul class="notes">
           <li>Premium is $4.99 a month per server. Every server gets Premium free for its first 35 days after adding the bot, a full Clash Royale season, with no card. Two days before the trial ends, and again when it ends, the bot posts a message with a <strong>Subscribe</strong> button in your log channel (or the channel where it said hello). Subscribing during the trial doesn't cost you the free days: the first payment is on the day the trial would have ended.</li>
           <li>After checkout, press <strong>Refresh status</strong>. Premium also turns on by itself within about 10 minutes.</li>
-          <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If Premium ends, those stop (clans go back to the family's rules, and one clan keeps its reminders) but your settings are kept, so they resume if you subscribe again.</li>
+          <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If Premium ends, those stop (clans go back to the family's rules, and one clan keeps its reminders and <code>/missedattacks</code>) but your settings are kept, so they resume if you subscribe again.</li>
         </ul>
       </article>
     </section>
