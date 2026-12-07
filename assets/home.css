@@ -17,6 +17,9 @@ html { scroll-padding-bottom: var(--roll); }
 .hero h1 .keep { white-space: nowrap; }
 .hero .lede { margin-top: 24px; max-width: 30em; font-size: var(--t4); line-height: 1.5; color: var(--on-indigo-soft); }
 .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.hero .lookup { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 28rem; }
+.hero .lookup label { flex-basis: 100%; font-size: var(--t2); font-weight: 700; }
+.hero .lookup .filter { flex: 1; width: auto; min-width: 0; }
 .hero .terms { margin-top: 24px; max-width: 34em; font-size: var(--t2); color: var(--on-indigo-soft); }
 .hero .terms b { color: var(--on-indigo); font-weight: 700; }
 .hero .art { justify-self: end; width: min(100%, 440px); margin-right: -10px; }

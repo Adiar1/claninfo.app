@@ -98,7 +98,11 @@
 
     var head = el("div", "clan-head");
     var title = el("div", "clan-title");
-    title.append(el("h3", null, c.name || "#" + c.tag));
+    var name = el("h3"), page = el("a", null, c.name || "#" + c.tag);
+    page.href = "../clan/?tag=" + encodeURIComponent(c.tag);
+    page.title = "See this clan's live war";
+    name.append(page);
+    title.append(name);
     var where = el("p", "where");
     if (c.location) where.append(el("span", null, c.location));
     where.append(copyButton(c.tag));

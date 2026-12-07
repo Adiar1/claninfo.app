@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/home.css?v=4">
+<link rel="stylesheet" href="assets/home.css?v=5">
 </head>
 <body>
 
@@ -43,6 +43,11 @@
         <a class="btn" href="add/?from=site-home"><svg width="20" height="20" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-line" href="clans/">Find a clan</a>
       </div>
+      <form class="lookup" role="search" action="clan/">
+        <label for="tag">See any clan's live war</label>
+        <input class="filter" id="tag" name="tag" type="text" placeholder="Clan tag, like #8GVVLULY" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+        <button class="btn btn-line btn-sm" type="submit">Look up</button>
+      </form>
       <p class="terms">Free to add. Premium is <b>$4.99 a month</b> per server, and every server gets its first 35 days free, a full Clash Royale season. No card needed.</p>
     </div>
     <img class="art" src="assets/logo-art.webp" alt="" width="960" height="1095">
