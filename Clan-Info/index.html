@@ -555,6 +555,7 @@
         <p>Shows whether this server has Premium and what it includes. Members with <strong>Manage Server</strong> also get buttons to subscribe or manage billing (update the card, see invoices, or cancel). Payments are handled by Stripe.</p>
         <ul class="notes">
           <li>Premium is $4.99 a month per server. Every server gets Premium free for its first 35 days after adding the bot, a full Clash Royale season, with no card. Two days before the trial ends, and again when it ends, the bot posts a message with a <strong>Subscribe</strong> button in your log channel (or the channel where it said hello). Subscribing during the trial doesn't cost you the free days: the first payment is on the day the trial would have ended.</li>
+          <li>People with Manage Server also see how many referrals counted.</li>
           <li>After checkout, press <strong>Refresh status</strong>. Premium also turns on by itself within about 10 minutes.</li>
           <li>Premium also covers CSV downloads, each clan's own <a href="#onboarding">onboarding rules</a>, and the background work behind reminders, recruiting tracking, and daily war recording. If Premium ends, those stop (clans go back to the family's rules, and one clan keeps its reminders and <code>/missedattacks</code>) but your settings are kept, so they resume if you subscribe again.</li>
         </ul>
@@ -568,6 +569,7 @@
           <li>Then they confirm their clan: a Leader or Co-Leader puts a code from <code>/setup</code> in its in-game description, and a leader presses <strong>Check description</strong>. The code can come out afterwards.</li>
           <li>A server counts when it is a different, active clan that keeps using the bot for 4 weeks. Each one is checked before the days are added.</li>
           <li>Each server shows as checking (with its week), counted or not counted.</li>
+          <li>When a referral counts, 35 days are added to your free days. If you pay for Premium, your next payment moves back 35 days instead.</li>
           <li>Discord shows this command to people with Manage Server. To let a family-leader role use it, allow the role under Server Settings, Integrations, Clan Info.</li>
         </ul>
       </article>
