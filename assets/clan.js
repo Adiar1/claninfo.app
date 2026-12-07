@@ -89,7 +89,7 @@
   }
 
   function showRace(race, tag) {
-    result.append(el("h2", "ruled", (race.colosseum ? "Colosseum" : "River race, week00a0" + race.week)
+    result.append(el("h2", "ruled", (race.colosseum ? "Colosseum" : "River race, week " + race.week)
       + (race.day ? ", day " + race.day + " of " + LAST_DAY : ", training days")));
     var ours = race.clans.find(function (c) { return c.tag === tag; });
     if (!race.day) result.append(el("p", null, "Projections start on battle day 1. These are the clans in this week's race."));
