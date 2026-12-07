@@ -170,7 +170,7 @@
           <li><strong>Clan family:</strong> the player is followed across every clan in your <a href="#family"><code>/family</code></a>, like <a href="#rankcheck"><code>/rankcheck</code></a>, with each clan in its own colour. Former members can be looked up too.</li>
           <li>Wars they weren't in any family clan show as gaps, not zeros. Wars with no decks played are marked in red.</li>
           <li>Decks are out of what they could actually use: a clan that won on day 3 fought for 12 decks, and someone who joined on day 3 had 8.</li>
-          <li>Wars on <a href="#timeoff"><code>/timeoff</code></a>, weeks they joined part-way through and weeks the clan didn't battle are shown but not counted in the numbers. When the bot recorded the war, it shows the day they joined.</li>
+          <li>Wars on <a href="#timeoff"><code>/timeoff</code></a>, weeks they joined part-way through and weeks the clan didn't battle are shown but not counted in the numbers. In wars marked with <a href="#losetowin"><code>/losetowin</code></a>, fame isn't counted, and decks aren't either if the clan didn't attack. When the bot recorded the war, it shows the day they joined.</li>
           <li>The numbers: average fame, decks used out of decks possible, how often they beat the clan median, and their trend (for example "Up 3 wars in a row"). The current war shows how they're doing so far.</li>
           <li>Buttons under the graph switch between the last 3, 5 or 10 wars, and <strong>Compare with…</strong> draws a second player as a yellow line. If you have alt accounts linked, you can switch between them there too.</li>
         </ul>
@@ -218,7 +218,7 @@
         <ul class="notes">
           <li>Buttons switch between <strong>All members</strong>, <strong>New members</strong> (joined since the last war), <strong>Former this season</strong> (fought for the clan this season and have since left), and <strong>Not linked</strong> (who still needs to link to Discord).</li>
           <li>Sort by rank, name, average fame, or time in the clan. Long lists are split into pages with <strong>Previous</strong> and <strong>Next</strong>.</li>
-          <li>Average fame and weeks count every war on record: Clash Royale shows a clan's last 10, and the bot keeps each finished war it sees, so this reaches further back over time. Download CSV includes Discord IDs.</li>
+          <li>Average fame and weeks count every war on record: Clash Royale shows a clan's last 10, and the bot keeps each finished war it sees, so this reaches further back over time. Wars marked with <a href="#losetowin"><code>/losetowin</code></a> are left out of average fame. Download CSV includes Discord IDs.</li>
           <li><strong>Link members</strong> (on <strong>Not linked</strong>, for clan leadership) links many players at once. The bot pairs each unlinked player with the server member whose nickname or username is their in-game name, including names like <code>Bob | Clan</code>. Only certain pairs are made: if two members or two players share a name, nobody is paired. Drop any wrong pair, then link the rest one of three ways:
             <ul>
               <li><strong>Type names</strong> opens a form already listing every player left, one per line like <code>Bob #2PP8Q0J2Y = </code>. Type each member's Discord name after the <code>=</code> and leave the ones you don't know blank. Any name, nickname or username works, and so does the start of one (<code>tom</code> for <code>Tomahawk</code>) when only one member fits. You can also clear the form and paste a list, one player per line: a tag and a mention, user ID or name, in either order. Lines that can't be used are listed with the reason.</li>
@@ -253,6 +253,7 @@
           <li><strong>Who to promote:</strong> with rank requirements set, members who've earned a higher rank than they hold (e.g. Member → Elder) and which requirements they meet; invite-only ranks are never suggested. Without them, the most reliable members first, by share of available war decks used, then the longer record, then fame per deck; up to 20 are listed. Leaders are never listed.</li>
           <li><strong>Who to demote:</strong> members holding a rank they no longer meet under the clan's <a href="#rankrules"><code>/rankrules</code></a>, the rank they've earned instead, and what they're missing. People holding an invite-only rank are never listed. Needs rank requirements to be set.</li>
           <li>Accounts marked with <a href="#boatfill"><code>/boatfill</code></a> are left out of all three lists and named above the list. The <strong>Boat fill</strong> button on the result opens that menu for the clan's leadership.</li>
+          <li>Wars marked with <a href="#losetowin"><code>/losetowin</code></a> don't count against anyone.</li>
         </ul>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
@@ -319,6 +320,25 @@
           <li>Works for accounts that aren't linked to Discord.</li>
           <li>A mark belongs to one clan in one server. It doesn't follow the account to another clan, and comes back into effect if the account returns.</li>
           <li>The <strong>Boat fill</strong> button on a <code>/rankcheck</code> result opens the same menu.</li>
+        </ul>
+      </article>
+
+      <article class="cmd" id="losetowin" data-search="losetowin lose to win l2w lose on purpose losing strategically throw tank war skip don't attack fame reminders">
+        <h3 class="sig"><span class="slash">/</span>losetowin <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
+        <p>Opens a private menu for marking a war your clan loses on purpose, so it doesn't count against anyone. Mark next week's war, this week's, or one that's already over.</p>
+        <table class="params">
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+          <tr><td>Pick a war</td><td>Starts on this week's war.</td></tr>
+          <tr><td>Play and lose</td><td>Everyone still plays their decks but loses. Missed decks count as usual, fame doesn't, and <a href="#reminders">reminders</a> tell members to lose on purpose.</td></tr>
+          <tr><td>Don't attack</td><td>Nothing from that war counts. Reminders and automatic missed-attack reports stop until it's over.</td></tr>
+          <tr><td>Remove mark</td><td>The war counts as usual again.</td></tr>
+        </table>
+        <ul class="notes">
+          <li><a href="#rankcheck"><code>/rankcheck</code></a> uses older wars in place of what a marked war leaves out. If there are none, losing on purpose never costs anyone their rank or earns them a higher one.</li>
+          <li><a href="#famegraph"><code>/famegraph</code></a> still shows marked wars, shaded, but leaves them out of the numbers. <a href="#members"><code>/members</code></a> leaves them out of average fame.</li>
+          <li><a href="#warreport"><code>/warreport</code></a> says when a war was lost on purpose.</li>
+          <li>Someone who fought for another clan in your <a href="#family"><code>/family</code></a> while theirs didn't attack is judged on that clan's war.</li>
+          <li>A mark covers the whole war, for one clan in one server.</li>
         </ul>
       </article>
     </section>
@@ -447,6 +467,7 @@
           <li>Free for one clan per server. Reminders for more clans, and the missed-attack report, are <span class="badge premium">premium</span>. If Premium ends, the first clan you set up keeps its reminders.</li>
           <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times, change channel, turn the missed-attack report on or off, or delete.</li>
           <li><strong>Missed-attack report:</strong> a few minutes after each war day ends (10:00 UTC), the bot posts who in the clan didn't use all 4 decks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
+          <li>In a war marked "Don't attack" with <a href="#losetowin"><code>/losetowin</code></a>, neither is posted.</li>
         </ul>
       </article>
     </section>
