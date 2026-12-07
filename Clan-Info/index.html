@@ -189,7 +189,7 @@
           <tr><td>wars_ago</td><td>Optional. 0 is this week's war, 1 is last war, up to 10. Left empty, it's the latest war with recorded days, so last week's war until Thursday.</td></tr>
         </table>
         <ul class="notes">
-          <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute in the last 15 minutes before the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
+          <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute around the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
           <li>Recording is automatic for any clan in your <a href="#family"><code>/family</code></a>, or with a nickname, reminder, or recruiting setup, in a Premium server. Running /dailywar on any other clan starts recording it. A server without Premium gets one clan recorded, for <a href="#missedattacks"><code>/missedattacks</code></a>.</li>
           <li>Once a war ends, its last day is corrected using the exact final totals.</li>
           <li>Download CSV gives fame and decks used for each day, with tags and Discord IDs.</li>
