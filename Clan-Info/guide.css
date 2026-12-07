@@ -67,7 +67,7 @@
 .example-body { border-left: 4px solid var(--indigo); background: var(--paper-shade); border-radius: 0 8px 8px 0; padding: 12px 16px; }
 .example-body p { margin: 4px 0; }
 
-.empty { display: none; color: var(--ink-soft); padding: 24px 0; }
+.guide .found { order: -2; margin: 0; font-weight: 700; color: var(--ink-soft); }
 
 /* ask about a command */
 .ask { margin-bottom: 64px; }

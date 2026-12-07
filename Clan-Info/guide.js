@@ -4,7 +4,7 @@
 (function () {
   var input = document.getElementById("filter");
   var ask = document.getElementById("ask");
-  var empty = document.getElementById("empty");
+  var status = document.getElementById("found");
   var guide = document.querySelector(".guide");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".cmd[data-search]"));
   var sections = Array.prototype.slice.call(guide.querySelectorAll("section"));
@@ -122,7 +122,7 @@
     });
 
     guide.classList.toggle("searching", searching);
-    empty.style.display = searching && !found ? "block" : "none";
+    status.textContent = !searching ? "" : !found ? "No commands match that search." : found + (found === 1 ? " command" : " commands");
     // the results start at the top, wherever the page was when typing began
     if (searching && guide.getBoundingClientRect().top < 0) guide.scrollIntoView();
   });

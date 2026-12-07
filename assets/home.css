@@ -4,6 +4,12 @@
    window. Other pages keep it at the end, out of the way of what's being read. */
 html { scroll-padding-bottom: var(--roll); }
 .roll-bottom { position: sticky; bottom: 4px; }
+/* Rolled shut, it stops this far under the top roll, so the two never run into
+   each other. A sticky box keeps its margin inside the scroll; the paper's
+   margin takes the same amount back. */
+.scroll { --shut: calc(var(--roll) * .23); }
+.roll-bottom { margin-top: calc(var(--roll) + var(--shut)); }
+.paper { margin-bottom: calc(var(--roll) * -2 - var(--shut) + var(--roll-thin) / 2); }
 
 /* ---------- opening ----------
    Sized so the first screen ends with the scroll still rolled shut. */
@@ -134,8 +140,9 @@ html { scroll-padding-bottom: var(--roll); }
 .closing h2.unwritten .ink { clip-path: inset(-.2em 100% -.2em -.1em); }
 
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 36px; padding-bottom: 40px; }
-  .hero .art { justify-self: center; width: min(58%, 270px); margin: 36px 0 0; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(216px, 1fr); padding-top: 36px; padding-bottom: 40px; }
+  /* the picture takes the height that's left, so the rolls still end the screen */
+  .hero .art { justify-self: center; width: min(58%, 270px); height: 0; min-height: 100%; margin: 0; padding-top: 36px; object-fit: contain; }
   .showcase { padding: 48px 0 60px; }
   .showcase-head { margin-bottom: 32px; }
   .area + .area { margin-top: 64px; }
@@ -154,6 +161,7 @@ html { scroll-padding-bottom: var(--roll); }
 }
 @media (max-width: 560px) {
   /* the page's own scroll comes into view instead */
+  .hero .wrap { min-height: 0; grid-template-rows: auto; }
   .hero .art { display: none; }
   .hero .lede { font-size: var(--t3); }
   .hero .actions .btn { width: 100%; }

@@ -35,6 +35,7 @@
     var button = el("button", "tagbtn", "#" + tag);
     button.type = "button";
     button.title = "Copy the clan tag";
+    button.setAttribute("aria-live", "polite"); // says "Copied" aloud
     button.addEventListener("click", function () {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText("#" + tag).then(function () {
@@ -98,7 +99,7 @@
 
     var head = el("div", "clan-head");
     var title = el("div", "clan-title");
-    var name = el("h3"), page = el("a", null, c.name || "#" + c.tag);
+    var name = el("h2"), page = el("a", null, c.name || "#" + c.tag);
     page.href = "../clan/?tag=" + encodeURIComponent(c.tag);
     page.title = "See this clan's live war";
     name.append(page);
@@ -134,12 +135,14 @@
     if (c.invite && /^https:\/\/discord\.gg\/[\w-]+$/.test(c.invite)) {
       var join = el("a", "btn btn-sm", "Join our Discord");
       join.href = c.invite;
+      join.setAttribute("aria-label", "Join our Discord: " + c.name);
       join.rel = "nofollow noopener";
       go.append(join);
     }
     var game = el("a", "btn btn-sm btn-line", "Open in Clash Royale");
     game.href = "https://link.clashroyale.com/?clanInfo?id=" + encodeURIComponent(c.tag);
     game.rel = "nofollow noopener";
+    game.setAttribute("aria-label", "Open in Clash Royale: " + c.name);
     go.append(game);
     box.append(go);
     return box;

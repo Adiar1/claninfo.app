@@ -7,3 +7,5 @@
 .legal ul { margin: 12px 0 0; padding-left: 20px; }
 .legal li { margin: 8px 0; }
 .legal li::marker { color: var(--curl-line); }
+/* the buttons on 404.html */
+.legal .ways { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }

@@ -178,7 +178,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   bottom: calc(-3px - var(--th) * .0156); height: calc(var(--th) * 1.4107);
   left: calc(var(--over) - var(--th) * .0739); right: calc(var(--over) - var(--th) * .4013);
   border-width: 0 calc(var(--th) * .6473) 0 calc(var(--th) * 1.067);
-  border-image: url("roll-bottom.webp") 0 290 0 478 fill stretch;
+  border-image: url("roll-bottom.webp?v=2") 0 290 0 478 fill stretch;
   /* what it draws on the paper above it fades in below what the top roll draws */
   --cut: clamp(0px, calc(var(--th) * .2751 + (var(--roll) + 6px) * .2447 - var(--gap, 100vh)), calc(var(--th) * .2751));
   -webkit-mask-image: linear-gradient(180deg, transparent var(--cut), #000 calc(var(--cut) + var(--th) * .12));
@@ -205,6 +205,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 
 @media (max-width: 900px) {
   .filter { font-size: 1rem; } /* smaller, and an iPhone zooms in on it */
+  .filter, .btn-sm { min-height: 44px; } /* big enough for a thumb */
   :root { --roll: 50px; --roll-thin: 34px; --over: 10px; --pad: 30px; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .bar .wrap { gap: 12px; }

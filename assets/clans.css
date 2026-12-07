@@ -29,7 +29,7 @@
 .clan-head { display: flex; align-items: center; gap: 12px; }
 .clan-head .crest { flex: none; width: 44px; height: auto; }
 .clan-title { flex: 1; min-width: 0; }
-.clan h3 { font-size: var(--t5); line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
+.clan h2 { font-size: var(--t5); line-height: 1.1; letter-spacing: .005em; overflow-wrap: anywhere; }
 .clan .where { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: var(--t2); color: var(--ink-soft); font-weight: 600; }
 /* the tag: click to copy */
 .tagbtn {
