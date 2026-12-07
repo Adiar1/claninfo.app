@@ -415,7 +415,7 @@
         </ol>
         <p>When setup is done, it suggests what to try next, including <a href="#directory"><code>/directory</code></a> to list your clans on <a href="../clans/">Find a clan</a>.</p>
         <p>When the bot joins a server it posts a short welcome pointing here.</p>
-        <p>In a server's first 7 days, setup also asks whether another server sent you, so that server gets credit (see <a href="#refer"><code>/refer</code></a>).</p>
+        <p>In a server's first 7 days, setup also asks whether another server sent you, so that server gets credit (see <a href="#refer"><code>/refer</code></a>). It then asks you to confirm your main clan with a code in its in-game description, which changes nothing for your server.</p>
       </article>
 
       <article class="cmd" id="permissions" data-search="permissions who can run access leaders roles tiers perms">
@@ -488,7 +488,7 @@
       <div class="example">
         <p class="example-label">When a clan loses a member, the bot posts in that clan's thread and mentions its managers:</p>
         <div class="example-body">
-          <p><strong>1 member left Highlanders</strong>. Is the number below right?</p>
+          <p><strong>Bob</strong> left <strong>Highlanders</strong>. Is the number below right?</p>
           <p>Recruits needed: <strong>3</strong> &nbsp;·&nbsp; Members 47/50 &nbsp;·&nbsp; auto-tracked</p>
           <p class="muted">Buttons: <code>Use suggested</code> <code>+1</code> <code>−1</code> <code>Set exact…</code> <code>We're full</code></p>
         </div>
@@ -565,6 +565,7 @@
         <p>Shows your server's own link to Clan Info and the servers that added the bot through it. For each one that counts, your server gets 35 more days of Premium. Only you see the reply.</p>
         <ul class="notes">
           <li>The new server confirms who sent it: during its first 7 days, <code>/setup</code> shows <strong>Who sent you?</strong>, where a leader picks your server or types your code. It can be set once.</li>
+          <li>Then they confirm their clan: a Leader or Co-Leader puts a code from <code>/setup</code> in its in-game description, and a leader presses <strong>Check description</strong>. The code can come out afterwards.</li>
           <li>A server counts when it is a different, active clan that keeps using the bot for 4 weeks. Each one is checked before the days are added.</li>
           <li>Each server shows as checking (with its week), counted or not counted.</li>
           <li>Discord shows this command to people with Manage Server. To let a family-leader role use it, allow the role under Server Settings, Integrations, Clan Info.</li>
