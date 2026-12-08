@@ -39,7 +39,10 @@
 
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("resize", ask);
-  // the scroll also grows without either, when a list loads or a search narrows it
-  if (window.ResizeObserver) new ResizeObserver(ask).observe(scroll);
+  // The scroll also grows without either, when a list loads or a search narrows it.
+  // This runs once the new size is laid out, so the roll is right in that same frame.
+  if (window.ResizeObserver) new ResizeObserver(update).observe(scroll);
   update();
+  // eased from the next frame on, so the roll doesn't swell or shrink into its first size
+  requestAnimationFrame(function () { roll.classList.add("eased"); });
 })();

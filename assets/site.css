@@ -200,6 +200,10 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 html:has(.roll-bottom) { scroll-padding-bottom: var(--roll); }
 .scroll { --shut: calc(var(--roll) * .23); }
 .roll-top ~ .paper { margin-bottom: calc(var(--roll) * -2 - var(--shut) + var(--roll-thin) / 2); }
+/* How much of the scroll is let out, as a number the browser can ease: when a list loads
+   and the scroll grows under it, the roll swells to its new size instead of jumping. */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+.roll-bottom.eased { transition: --p .25s ease-out; }
 .roll-bottom {
   position: sticky; bottom: 4px;
   margin-top: calc(var(--roll) + var(--shut));
