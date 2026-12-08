@@ -544,16 +544,19 @@
       <h2>Scouting</h2>
       <p class="sec-intro">Deck-level scouting for war duels, powered by DeckAI.</p>
 
-      <article class="cmd" id="spy" data-search="spy spy_ai scout opponent war decks duel winrate deckai">
-        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;player_tag&gt; [user]</span></h3>
+      <article class="cmd" id="spy" data-search="spy spy_ai scout opponent enemy clan name player war decks duel winrate deckai">
+        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;clan&gt; [player] [user]</span></h3>
         <p>For a war duel (best of 3): your opponent's war decks they can still play today, your chance to win a match with each of your decks against each of theirs, your chance to win the duel, and which deck to open with.</p>
         <table class="params">
-          <tr><td>player_tag</td><td>Required. Your opponent's player tag.</td></tr>
+          <tr><td>clan</td><td>Required. Your opponent's clan name (start typing and pick it), or their player tag.</td></tr>
+          <tr><td>player</td><td>Optional. Your opponent's name: pick it from the list. Leave it empty to choose from a menu.</td></tr>
           <tr><td>user</td><td>Optional. @mention the person actually dueling, if it isn't you.</td></tr>
         </table>
         <ul class="notes">
           <li>Win rates come from <a href="https://deckai.app">DeckAI</a>, using the 4 war decks saved on the dueling player's DeckAI profile and their card levels. Link the DeckAI ID in <code>/link</code>, and <a href="https://deckai.app/profile/clan-war-decks">save your war decks on DeckAI</a> before your duels.</li>
-          <li>Decks your opponent already played today are shown crossed out.</li>
+          <li>When several clans share a name, all of them are searched, and the player's name settles which one it is. If two players match, you pick, with the one online most recently first. Clan names under 3 characters can't be searched: use the player tag.</li>
+          <li>Decks either of you already played today are shown crossed out and left out of the odds. <strong>Not seen yet</strong> means a deck your opponent hasn't played recently, or has just changed. It counts as a 50% chance.</li>
+          <li>If the decks saved on DeckAI don't match what you last played in war, the bot shows which cards differ.</li>
           <li>The suggested opener can save your strongest deck for later: it aims to win the duel, not just the first match. The duel chance assumes your opponent picks any of their remaining decks with equal chance.</li>
           <li>During the duel, pick the deck each side played and tap <strong>I won</strong> or <strong>I lost</strong>. The bot updates your next pick and your chance to win the duel until it's decided.</li>
         </ul>
