@@ -152,15 +152,19 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .paper {
   --focus: var(--indigo);
   margin: 0 var(--over);
-  /* its edge lines are as heavy as the logo draws them beside the rolls */
-  border: solid; border-width: 0 calc((var(--roll) + 6px) * .052); border-color: var(--outline) var(--outline) var(--outline) var(--curl-line);
-  /* lit from the right, as in the logo */
-  background: linear-gradient(90deg, var(--paper) 68%, #F9F8DF);
+  --th: calc(var(--roll) + 6px);
+  /* Its edge lines are the ones the rolls' pictures draw beside the rolls, run on down the paper
+     (paper-edges.webp: its top row is cut from roll-top.webp, its bottom row from roll-bottom.webp).
+     They are wider than the border and overhang it on both sides. The plain border shows if the picture doesn't load. */
+  border: solid; border-width: 0 calc(var(--th) * .052); border-color: var(--outline) var(--outline) var(--outline) var(--curl-line);
+  border-image: url("paper-edges.webp") 0 56 0 54 / 0 calc(var(--th) * .1192) 0 calc(var(--th) * .1149) / 0 calc(var(--th) * .0116) 0 calc(var(--th) * .009) stretch;
+  /* lit from the right, as in the logo; not under the edge lines, whose outer rim is see-through */
+  background: linear-gradient(90deg, var(--paper) 68%, #F9F8DF) padding-box;
   padding: calc(var(--roll) / 2 + 1px) var(--pad) calc(var(--roll) + 8px);
 }
 
 /* Pages for reading or looking things up leave out the rolls: a plain sheet. */
-.scroll > .paper:only-child { border: 3px solid var(--outline); border-radius: 14px; padding: 0 var(--pad); }
+.scroll > .paper:only-child { border: 3px solid var(--outline); border-radius: 14px; background-clip: border-box; padding: 0 var(--pad); }
 
 .roll { position: relative; z-index: 2; height: var(--roll); --h: var(--roll); --th: calc(var(--h) + 6px); pointer-events: none; }
 /* Each roll is cut straight out of the logo, together with what the logo
@@ -173,6 +177,10 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   left: calc(var(--over) - var(--th) * .0728); right: calc(var(--over) - var(--th) * .5435);
   border-width: 0 calc(var(--th) * .7064) 0 calc(var(--th) * 1.1064);
   border-image: url("roll-top.webp") 0 332 0 520 fill stretch;
+  /* the picture's own pieces of the paper's edge lines stop short: each fades out over the paper's line */
+  --ends: linear-gradient(#000 calc(var(--th) * 1.268), transparent calc(var(--th) * 1.353)) 0 0 / calc(100% - var(--th) * .66) 100% no-repeat,
+    linear-gradient(#000 calc(var(--th) * 1.075), transparent calc(var(--th) * 1.149)) 100% 0 / calc(var(--th) * .6745) 100% no-repeat;
+  -webkit-mask: var(--ends); mask: var(--ends);
 }
 .roll-bottom .tube {
   bottom: calc(-3px - var(--th) * .0156); height: calc(var(--th) * 1.4107);
@@ -181,14 +189,23 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   border-image: url("roll-bottom.webp?v=2") 0 290 0 478 fill stretch;
   /* what it draws on the paper above it fades in below what the top roll draws */
   --cut: clamp(0px, calc(var(--th) * .2751 + (var(--roll) + 6px) * .2447 - var(--gap, 100vh)), calc(var(--th) * .2751));
-  -webkit-mask-image: linear-gradient(180deg, transparent var(--cut), #000 calc(var(--cut) + var(--th) * .12));
-  mask-image: linear-gradient(180deg, transparent var(--cut), #000 calc(var(--cut) + var(--th) * .12));
+  -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--cut) + var(--th) * .06), #000 calc(var(--cut) + var(--th) * .145));
+  mask-image: linear-gradient(180deg, transparent calc(var(--cut) + var(--th) * .06), #000 calc(var(--cut) + var(--th) * .145));
 }
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
 .roll-bottom {
   margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
   --h: calc(var(--roll) - (var(--roll) - var(--roll-thin)) * var(--p, 0));
+}
+/* The paper's edge lines once more, as heavy as this roll draws them: they fade in over the paper's own on the
+   way down, so when the roll gets thinner the lines thin out with it, a little at a time. */
+.roll-bottom::after {
+  content: ""; position: absolute; left: var(--over); right: var(--over);
+  bottom: calc(var(--th) * 1.25 - 3px); height: clamp(0px, calc(var(--gap, 100vh) - var(--th) * .25), calc(var(--roll) * 3));
+  border: solid transparent; border-width: 0 calc(var(--th) * .052);
+  border-image: url("paper-edges.webp") 31 56 0 54 / 0 calc(var(--th) * .1192) 0 calc(var(--th) * .1149) / 0 calc(var(--th) * .0116) 0 calc(var(--th) * .009) stretch;
+  -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000);
 }
 /* behind the bottom roll and below it nothing has been unrolled yet, wherever the window ends */
 .roll-bottom::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: calc(100% + 3px - var(--th) * .8371); height: 300vh; background: var(--indigo); }
