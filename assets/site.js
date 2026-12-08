@@ -39,5 +39,7 @@
 
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("resize", ask);
+  // the scroll also grows without either, when a list loads or a search narrows it
+  if (window.ResizeObserver) new ResizeObserver(ask).observe(scroll);
   update();
 })();
