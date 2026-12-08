@@ -411,7 +411,7 @@
       <h2>Server setup</h2>
       <p class="sec-intro">One-time configuration for your Discord server. Just added the bot? Run <code>/setup</code> and work through it top to bottom. Whoever added the bot also gets these steps by DM, and if no clan has been added a day later, the bot posts one reminder in the welcome channel. If a command says the bot is missing a permission, open Server Settings → Roles and drag Clan Info's role above the roles it should hand out. Step 6, <a href="#onboarding">Onboarding</a>, links new members and keeps everyone's roles matching the game.</p>
 
-      <article class="cmd" id="setup" data-search="setup start getting started configure new server leaders roles permissions family dashboard updates changelog news announcements follow">
+      <article class="cmd" id="setup" data-search="setup start getting started configure new server leaders roles permissions family dashboard updates changelog news announcements follow clan list">
         <h3 class="sig"><span class="slash">/</span>setup<span class="badges"><span class="badge">family leaders</span></span></h3>
         <p>A setup checklist for the whole server. Each step shows ✅ once it's done, and everything can be changed later by running it again.</p>
         <ol class="steps">
@@ -424,6 +424,7 @@
           <li><strong>Recruiting</strong> <span class="badge premium">premium</span><p>The channel for recruiting threads. Everything else about recruiting is in <a href="#recruiting-menu"><code>/recruiting</code></a>.</p></li>
           <li><strong>Date format</strong><p>Choose how your server writes dates: Month/Day (12/24) or Day/Month (24/12). <a href="#timeoff"><code>/timeoff</code></a> reads typed dates that way and shows them back the same way.</p></li>
           <li><strong>Clan Info updates</strong> (optional)<p>Pick a channel for Clan Info's news: new features and changes, a few posts a month at most. It uses Discord's channel following, so posts come from <strong>Clan Info Support #changelog</strong>, and the bot needs Manage Webhooks in that channel. <strong>Turn off</strong> stops them. You can also follow <code>#changelog</code> yourself from the <a href="https://discord.gg/2QXyQxgRCU">support server</a>.</p></li>
+          <li><strong>Clan list</strong> <span class="badge premium">premium</span> (optional)<p>Lists every family clan in one channel and keeps it current. See <a href="#clanlist">Clan list</a> below.</p></li>
         </ol>
         <p>On its first page, <strong>Server language</strong> sets the language of what the bot posts for everyone. See <a href="#languages">Languages</a>.</p>
         <p>When setup is done, it suggests what to try next, including <a href="#directory"><code>/directory</code></a> to list your clans on <a href="../clans/">Find a clan</a>.</p>
@@ -450,6 +451,17 @@
           <li><strong>Rules for every clan, or each clan its own</strong> <span class="badge premium">premium</span><strong>:</strong> by default every clan follows the settings above. Switch <strong>Rules</strong> to <strong>Each clan has its own</strong> and press <strong>Clan rules…</strong> to give a clan its own hourly sync, nicknames, remove-roles-on-leave, log channel, and its own Member, Elder and Co-Leader roles (like "Highlanders Elder") instead of the family's. Anything a clan doesn't set follows the family. With hourly sync off for a clan, the hourly run and <strong>Sync now</strong> leave its members' roles alone; linking still gives a new member their roles. Everything else on this page is free; this needs Premium, and if Premium ends, the clans' choices are kept but every clan follows the family until it's back.</li>
           <li><strong>Only the roles you picked are touched.</strong> The bot never adds or removes any other role. It needs Manage Roles and Manage Nicknames, and its own role must sit above the roles it gives.</li>
           <li><strong>Tip:</strong> lock your other channels to the clan roles and leave the Link channel open, so new members see only the button until they link.</li>
+        </ul>
+      </article>
+
+      <article class="cmd" id="clanlist" data-search="clan list clans channel stats requirements rewards automatic post update every monday weekly family overview">
+        <h3 class="sig">Clan list<span class="badges"><span class="badge premium">premium</span><span class="badge">family leaders</span></span></h3>
+        <p>Every clan in your <a href="#family"><code>/family</code></a> in one channel, updated every Monday. Set up on the <strong>Clan list</strong> page of <a href="#setup"><code>/setup</code></a>.</p>
+        <ul class="notes">
+          <li><strong>Pick a channel</strong> and the bot posts one message per clan, most war trophies first: members, war trophies and league, how the last war went, requirements and rewards. The clan's name opens it in the game. The bot needs View Channel, Send Messages and Embed Links there.</li>
+          <li><strong>Requirements and rewards:</strong> pick a clan on the same page to write them. Required trophies and whether the clan is open come from the game.</li>
+          <li><strong>Every Monday</strong> around 11:00 UTC the bot edits those same messages, so nobody is pinged. Saving a clan's requirements or rewards updates them too, and so does <strong>Update now</strong>, for example after adding a clan.</li>
+          <li><strong>Turn off</strong>, or picking another channel, deletes the old messages. What you wrote for each clan is kept.</li>
         </ul>
       </article>
 
@@ -593,7 +605,7 @@
       <h2>Languages</h2>
       <p class="sec-intro">The bot speaks English and, so far, some of it in French. German and Spanish are planned. Command names and option names stay in English in every language.</p>
       <p><strong>Your Discord language.</strong> Replies only you see, such as menus and the panel <code>/link</code> shows you, and every error message, use the language your Discord app is set to.</p>
-      <p><strong>The server's language.</strong> What the bot posts for everyone uses the server's: the public replies of <code>/profile</code>, <code>/syncnicknames</code>, <code>/war</code>, <code>/race</code>, <code>/members</code>, <code>/rankcheck</code>, <code>/missedattacks</code>, <code>/dailywar</code>, <code>/warreport</code> and <code>/warpreview</code>, the posts of <code>/warlog</code>, the weekly war reports, the missed-attack reports posted after each war day, the war-day reminders, the log posts after someone links, the hourly sync's posts, the post when a linked member rejoins, and the message with the <strong>Link my account</strong> button.</p>
+      <p><strong>The server's language.</strong> What the bot posts for everyone uses the server's: the public replies of <code>/profile</code>, <code>/syncnicknames</code>, <code>/war</code>, <code>/race</code>, <code>/members</code>, <code>/rankcheck</code>, <code>/missedattacks</code>, <code>/dailywar</code>, <code>/warreport</code> and <code>/warpreview</code>, the posts of <code>/warlog</code>, the clan list, the weekly war reports, the missed-attack reports posted after each war day, the war-day reminders, the log posts after someone links, the hourly sync's posts, the post when a linked member rejoins, and the message with the <strong>Link my account</strong> button.</p>
       <p><strong>Where leaders choose.</strong> In <a href="#setup"><code>/setup</code></a>, press <strong>Server language</strong> on the first page and pick English, Français or Automatic. Automatic follows the server's language in Discord's settings when that is French, and is English otherwise. Discord only sets a server language for Community servers, so any other server shows as English until a leader chooses.</p>
       <p><strong>What is in French so far.</strong> <code>/boatfill</code>, <code>/dailywar</code>, <code>/family</code>, <code>/link</code>, <code>/losetowin</code>, <code>/members</code>, <code>/missedattacks</code> (and its automatic reports), <code>/permissions</code>, <code>/profile</code>, <code>/race</code>, <code>/rankcheck</code>, <code>/rankrules</code>, <code>/reminders</code> (and its automatic reminders), <code>/setup</code>, <code>/syncnicknames</code>, <code>/timeoff</code>, <code>/war</code>, <code>/warlog</code>, <code>/warpreview</code> and <code>/warreport</code> (with its weekly reports), including their descriptions in Discord's command list. Every other command, and the rest of what the bot posts on its own, is still in English.</p>
     </section>
