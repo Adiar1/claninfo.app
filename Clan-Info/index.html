@@ -140,6 +140,19 @@
         </ul>
       </article>
 
+      <article class="cmd" id="warlog" data-search="warlog war log scroll battles battle duel duels boat live feed decks cards picture automatic post channel">
+        <h3 class="sig"><span class="slash">/</span>warlog <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
+        <p>Gives each member who plays a war battle their own scroll for the day, in a channel you pick. It unrolls as they use their decks: who they faced, the decks they played with card levels, and how each one did.</p>
+        <table class="params">
+          <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
+        </table>
+        <ul class="notes">
+          <li>One message per member per day, so the channel stays readable. A battle shows up a few minutes after it ends. Covers duels, 1v1 battles and boat attacks, on training days too. Nobody is pinged.</li>
+          <li>The wax seals at the top are the day's four decks: green won, red lost, empty not used yet. On war days it also says the place your clan is on pace for, like <a href="#race"><code>/race</code></a>.</li>
+          <li>Family leaders can use the same channel for every <a href="#family"><code>/family</code></a> clan. Run <code>/warlog</code> again to change the channel or turn it off.</li>
+        </ul>
+      </article>
+
       <article class="cmd" id="warpreview" data-search="warpreview war preview upcoming week opponents scout prep roster">
         <h3 class="sig"><span class="slash">/</span>warpreview <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span></span></h3>
         <p>Prep for the week ahead: the clans in this week's race, strongest first by average placement over their last 5 races, with their war trophies, members, wins, how often they finish early, and the fame their members earn per week.</p>
@@ -207,7 +220,7 @@
 
       <article class="cmd" id="player" data-search="player profile trophies cards ranked stats">
         <h3 class="sig"><span class="slash">/</span>player <span class="arg">[player]</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
-        <p>A detailed profile: King Tower level, trophies, clan and role, war stats, ranked league (current and best), card levels, evolutions, heroes and challenge wins. Buttons open the player in the game, or their cards and battles on RoyaleAPI.</p>
+        <p>A detailed profile: their place in the clan by average fame per war, this war and last war, trophies, ranked league, card levels, evolutions, heroes, and war and challenge wins. A button opens the player in the game.</p>
         <table class="params">
           <tr><td>player</td><td>Optional. Pick from the list of your accounts and your clans' members, type a tag, or @mention a linked user. Leave it empty for your own account.</td></tr>
         </table>
@@ -584,9 +597,9 @@
       <h2>Languages</h2>
       <p class="sec-intro">The bot speaks English and, so far, some of it in French. German and Spanish are planned. Command names and option names stay in English in every language.</p>
       <p><strong>Your Discord language.</strong> Replies only you see, such as menus and the panel <code>/link</code> shows you, and every error message, use the language your Discord app is set to.</p>
-      <p><strong>The server's language.</strong> What the bot posts for everyone uses the server's: the public replies of <code>/profile</code>, <code>/search</code>, <code>/syncnicknames</code>, <code>/war</code>, <code>/race</code>, <code>/members</code>, <code>/rankcheck</code>, <code>/missedattacks</code>, <code>/dailywar</code>, <code>/warreport</code> and <code>/warpreview</code>, the weekly war reports, the missed-attack reports posted after each war day, the war-day reminders, the log posts after someone links, the hourly sync's posts, the post when a linked member rejoins, and the message with the <strong>Link my account</strong> button.</p>
+      <p><strong>The server's language.</strong> What the bot posts for everyone uses the server's: the public replies of <code>/profile</code>, <code>/search</code>, <code>/syncnicknames</code>, <code>/war</code>, <code>/race</code>, <code>/members</code>, <code>/rankcheck</code>, <code>/missedattacks</code>, <code>/dailywar</code>, <code>/warreport</code> and <code>/warpreview</code>, the posts of <code>/warlog</code>, the weekly war reports, the missed-attack reports posted after each war day, the war-day reminders, the log posts after someone links, the hourly sync's posts, the post when a linked member rejoins, and the message with the <strong>Link my account</strong> button.</p>
       <p><strong>Where leaders choose.</strong> In <a href="#setup"><code>/setup</code></a>, press <strong>Server language</strong> on the first page and pick English, Français or Automatic. Automatic follows the server's language in Discord's settings when that is French, and is English otherwise. Discord only sets a server language for Community servers, so any other server shows as English until a leader chooses.</p>
-      <p><strong>What is in French so far.</strong> <code>/boatfill</code>, <code>/dailywar</code>, <code>/family</code>, <code>/link</code>, <code>/losetowin</code>, <code>/members</code>, <code>/missedattacks</code> (and its automatic reports), <code>/permissions</code>, <code>/profile</code>, <code>/race</code>, <code>/rankcheck</code>, <code>/rankrules</code>, <code>/reminders</code> (and its automatic reminders), <code>/search</code>, <code>/setup</code>, <code>/syncnicknames</code>, <code>/timeoff</code>, <code>/war</code>, <code>/warpreview</code> and <code>/warreport</code> (with its weekly reports), including their descriptions in Discord's command list. Every other command, and the rest of what the bot posts on its own, is still in English.</p>
+      <p><strong>What is in French so far.</strong> <code>/boatfill</code>, <code>/dailywar</code>, <code>/family</code>, <code>/link</code>, <code>/losetowin</code>, <code>/members</code>, <code>/missedattacks</code> (and its automatic reports), <code>/permissions</code>, <code>/profile</code>, <code>/race</code>, <code>/rankcheck</code>, <code>/rankrules</code>, <code>/reminders</code> (and its automatic reminders), <code>/search</code>, <code>/setup</code>, <code>/syncnicknames</code>, <code>/timeoff</code>, <code>/war</code>, <code>/warlog</code>, <code>/warpreview</code> and <code>/warreport</code> (with its weekly reports), including their descriptions in Discord's command list. Every other command, and the rest of what the bot posts on its own, is still in English.</p>
     </section>
 
     <section id="tips" data-info>
