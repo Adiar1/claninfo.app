@@ -1,16 +1,5 @@
 /* The landing page. Builds on site.css. */
 
-/* Here the scroll unrolls as you read: its bottom roll stays at the foot of the
-   window. Other pages keep it at the end, out of the way of what's being read. */
-html { scroll-padding-bottom: var(--roll); }
-.roll-bottom { position: sticky; bottom: 4px; }
-/* Rolled shut, it stops this far under the top roll, so the two never run into
-   each other. A sticky box keeps its margin inside the scroll; the paper's
-   margin takes the same amount back. */
-.scroll { --shut: calc(var(--roll) * .23); }
-.roll-bottom { margin-top: calc(var(--roll) + var(--shut)); }
-.paper { margin-bottom: calc(var(--roll) * -2 - var(--shut) + var(--roll-thin) / 2); }
-
 /* ---------- opening ----------
    Sized so the first screen ends with the scroll still rolled shut. */
 .hero { color: var(--on-indigo); overflow: hidden; }

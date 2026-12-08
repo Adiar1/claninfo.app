@@ -194,8 +194,15 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 }
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
+/* The scroll unrolls as you read: its bottom roll stays at the foot of the window.
+   Rolled shut, it stops a little under the top roll, so the two never run into each other.
+   A sticky box keeps its margin inside the scroll; the paper's margin takes the same amount back. */
+html:has(.roll-bottom) { scroll-padding-bottom: var(--roll); }
+.scroll { --shut: calc(var(--roll) * .23); }
+.roll-top ~ .paper { margin-bottom: calc(var(--roll) * -2 - var(--shut) + var(--roll-thin) / 2); }
 .roll-bottom {
-  margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
+  position: sticky; bottom: 4px;
+  margin-top: calc(var(--roll) + var(--shut));
   --h: calc(var(--roll) - (var(--roll) - var(--roll-thin)) * var(--p, 0));
 }
 /* The paper's edge lines once more, as heavy as this roll draws them: they fade in over the paper's own on the
