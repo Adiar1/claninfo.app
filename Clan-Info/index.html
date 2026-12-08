@@ -143,13 +143,13 @@
 
       <article class="cmd" id="warlog" data-search="warlog war log scroll battles battle duel duels boat live feed decks cards picture automatic post channel">
         <h3 class="sig"><span class="slash">/</span>warlog <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
-        <p>Gives each member who plays a war battle their own scroll for the day, in a channel you pick. It unrolls as they use their decks: who they faced, the decks they played with card levels, and how each one did.</p>
+        <p>Gives each member who plays a war battle their own scroll for the day, in a channel you pick. It unrolls as they use their decks: who they faced and from which clan, both decks with card levels, and the score.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
         </table>
         <ul class="notes">
           <li>One message per member per day, so the channel stays readable. A battle shows up a few minutes after it ends. Covers duels, 1v1 battles and boat attacks, on training days too. Nobody is pinged.</li>
-          <li>The wax seals at the top are the day's four decks: green won, red lost, empty not used yet. On war days it also says the place your clan is on pace for, like <a href="#race"><code>/race</code></a>.</li>
+          <li>Your member's deck is on the left and their opponent's is on the right, with the score between them. The deck that lost is faded. The four marks at the top are the day's decks, filled in as they're used. On war days it also says the place your clan is on pace for, like <a href="#race"><code>/race</code></a>.</li>
           <li>Family leaders can turn it on for every <a href="#family"><code>/family</code></a> clan in step 9 of <a href="#setup"><code>/setup</code></a>. Run <code>/warlog</code> again to change the channel or turn it off.</li>
         </ul>
       </article>
