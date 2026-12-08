@@ -50,6 +50,7 @@
       <li><a href="#linking">Account linking</a></li>
       <li><a href="#server">Server setup</a></li>
       <li><a href="#recruiting">Recruiting</a></li>
+      <li><a href="#scouting">Scouting</a></li>
       <li><a href="#premium">Premium</a></li>
       <li><a href="#languages">Languages</a></li>
       <li><a href="#tips">Tips</a></li>
@@ -364,14 +365,15 @@
       <h2>Account linking</h2>
       <p class="sec-intro">Link your Clash Royale accounts to your Discord profile once, and every command that takes a player can use an @mention instead of a tag. Links work in any server.</p>
 
-      <article class="cmd" id="link" data-search="link manager main tag alt add remove accounts bulk many members">
+      <article class="cmd" id="link" data-search="link manager main tag alt deckai id add remove accounts bulk many members">
         <h3 class="sig"><span class="slash">/</span>link <span class="arg">[user]</span></h3>
-        <p>Opens the link manager: buttons to set your main tag, add alt accounts, and remove accounts.</p>
+        <p>Opens the link manager: buttons to set your main tag, add alt accounts, attach DeckAI IDs, and remove accounts.</p>
         <table class="params">
           <tr><td>user</td><td>Optional. Manage someone else's links instead of your own (clan leadership).</td></tr>
         </table>
         <ul class="notes">
           <li>Your first account is the main; you can add up to 20 accounts total.</li>
+          <li>A DeckAI ID is optional and only needed for <a href="#spy"><code>/spy</code></a>. It's on your <a href="https://deckai.app/profile">DeckAI profile</a>.</li>
           <li>To link many players at once, open <a href="#members"><code>/members</code></a>, switch to <strong>Not linked</strong> and tap <strong>Link members</strong>.</li>
           <li>To unlink an account, use the <strong>Remove</strong> button. Removing someone else's links is for clan leadership.</li>
           <li>Setting a main tag can also set that person's server nickname to their in-game name, depending on the server's <a href="#onboarding">Nicknames</a> setting: <strong>Always</strong> renames them, <strong>Member chooses</strong> asks with two buttons (and the panel gets a <strong>Nickname</strong> button to change the answer later), and <strong>Never</strong> leaves it alone. Alts don't change it. Discord doesn't let bots rename the server owner or anyone whose highest role is above the bot's; the bot says so when that happens.</li>
@@ -538,20 +540,19 @@
       </article>
     </section>
 
-    <!-- /spy is hidden until DeckAI can read saved Clan War decks again.
     <section id="scouting" data-commands>
       <h2>Scouting</h2>
       <p class="sec-intro">Deck-level scouting for war duels, powered by DeckAI.</p>
 
       <article class="cmd" id="spy" data-search="spy spy_ai scout opponent war decks duel winrate deckai">
-        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;player&gt; [user]</span></h3>
+        <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;player_tag&gt; [user]</span></h3>
         <p>For a war duel (best of 3): your opponent's war decks they can still play today, your chance to win a match with each of your decks against each of theirs, your chance to win the duel, and which deck to open with.</p>
         <table class="params">
-          <tr><td>player</td><td>Required. Your opponent's player tag.</td></tr>
+          <tr><td>player_tag</td><td>Required. Your opponent's player tag.</td></tr>
           <tr><td>user</td><td>Optional. @mention the person actually dueling, if it isn't you.</td></tr>
         </table>
         <ul class="notes">
-          <li>Win rates come from <a href="https://deckai.app">DeckAI</a>, using the 4 war decks saved on the dueling player's DeckAI profile and their card levels. Link the DeckAI ID in <code>/link</code>, and save your war decks on DeckAI before your duels.</li>
+          <li>Win rates come from <a href="https://deckai.app">DeckAI</a>, using the 4 war decks saved on the dueling player's DeckAI profile and their card levels. Link the DeckAI ID in <code>/link</code>, and <a href="https://deckai.app/profile/clan-war-decks">save your war decks on DeckAI</a> before your duels.</li>
           <li>Decks your opponent already played today are shown crossed out.</li>
           <li>The suggested opener can save your strongest deck for later: it aims to win the duel, not just the first match. The duel chance assumes your opponent picks any of their remaining decks with equal chance.</li>
           <li>During the duel, pick the deck each side played and tap <strong>I won</strong> or <strong>I lost</strong>. The bot updates your next pick and your chance to win the duel until it's decided.</li>
@@ -562,7 +563,6 @@
         <p>Looking for the fame-history graph? That's <a href="#famegraph"><code>/famegraph</code></a> in the War section.</p>
       </div>
     </section>
-    -->
 
     <section id="premium" data-commands>
       <h2>Premium</h2>
