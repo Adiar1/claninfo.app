@@ -1,0 +1,5 @@
+{"clans": [
+ {"tag": "GRJ0", "name": "Sample Clan One", "description": "Made-up sample data for tests.\nWar every week.", "members": 42, "warTrophies": 3100, "league": "Legendary 1", "requiredTrophies": 5000, "donations": 1200, "location": "Germany", "recentWars": [{"rank": 1, "fame": 52000, "trophyChange": 30}, {"rank": 3, "fame": 41000, "trophyChange": 0}, {"rank": 2, "fame": 40000, "trophyChange": 10}]},
+ {"tag": "PPLQ", "name": "فريق العينة", "description": "<script>alert(1)</script> \"quoted\" & more", "members": 10, "warTrophies": 900, "league": "Bronze 2", "location": "Egypt", "recentWars": []},
+ {"tag": "0289PYLQ", "name": "Say \"hi\" <b>", "description": "", "members": 50, "warTrophies": 2500}
+]}

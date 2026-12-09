@@ -1,4 +1,4 @@
-// One clan's page, for the tag in the address (?tag=8GVVLULY): reads its live
+// One clan's page, for the tag in the address (?tag=8GVVLULY) or the page's data-tag: reads its live
 // river race from the bot's server. Names come from the game, so everything is
 // put on the page as plain text, never as HTML.
 (function () {
@@ -10,7 +10,10 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var result = $("result");
-  var asked = (params.get("tag") || "").replace(/[#\s]/g, "").toUpperCase();
+  var main = document.querySelector("main[data-tag]"); // set on the static page at /clan/TAG/
+  var saved = !!main && !params.get("tag"); // a generated page: its saved stats are never replaced
+  var out = result;
+  var asked = (params.get("tag") || (main && main.dataset.tag) || "").replace(/[#\s]/g, "").toUpperCase();
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -89,39 +92,48 @@
   }
 
   function showRace(race, tag) {
-    result.append(el("h2", "ruled", (race.colosseum ? "Colosseum" : "River race, week " + race.week)
+    out.append(el("h2", "ruled", (race.colosseum ? "Colosseum" : "River race, week " + race.week)
       + (race.day ? ", day " + race.day + " of " + LAST_DAY : ", training days")));
     var ours = race.clans.find(function (c) { return c.tag === tag; });
-    if (!race.day) result.append(el("p", null, "Projections start on battle day 1. These are the clans in this week's race."));
+    if (!race.day) out.append(el("p", null, "Projections start on battle day 1. These are the clans in this week's race."));
     else {
-      if (ours) result.append(el("p", "verdict", verdict(race, ours)));
-      result.append(el("p", "small", "Clans are in projected finishing order. Projections assume each clan keeps up its usual daily decks and medals a deck."));
+      if (ours) out.append(el("p", "verdict", verdict(race, ours)));
+      out.append(el("p", "small", "Clans are in projected finishing order. Projections assume each clan keeps up its usual daily decks and medals a deck."));
     }
     var list = el(race.day ? "ol" : "ul", race.day ? "race" : "race training");
     list.append.apply(list, race.clans.map(function (c) { return row(race, c, tag); }));
-    result.append(list);
+    out.append(list);
   }
 
   function showWars(wars) {
     wars = (wars || []).filter(function (w) { return w && w.rank; });
     if (!wars.length) return;
-    result.append(el("h2", "ruled", "Last " + (wars.length === 1 ? "war" : wars.length + " wars, newest first")));
+    out.append(el("h2", "ruled", "Last " + (wars.length === 1 ? "war" : wars.length + " wars, newest first")));
     var list = el("ol", "results");
     wars.forEach(function (w) {
       var li = el("li", "small", num(w.fame) + " fame");
       li.prepend(el("b", null, ordinal(w.rank)));
       list.append(li);
     });
-    result.append(list);
+    out.append(list);
   }
 
   function show(c) {
+    if (saved) { // the page already holds the saved facts: add only the live race after them
+      if (!c.race) return;
+      out = el("div");
+      result.append(out);
+      showRace(c.race, c.tag);
+      return;
+    }
     document.title = c.name + " (#" + c.tag + ") river race · Clan Info";
     // Each clan's page is its own page to a search engine, however the tag was typed.
-    var canonical = el("link");
-    canonical.rel = "canonical";
-    canonical.href = "https://claninfo.app/clan/?tag=" + c.tag;
-    document.head.append(canonical);
+    if (!document.querySelector("link[rel=canonical]")) {
+      var canonical = el("link");
+      canonical.rel = "canonical";
+      canonical.href = "https://claninfo.app/clan/?tag=" + c.tag;
+      document.head.append(canonical);
+    }
 
     $("title").textContent = c.name;
     $("tag").value = "#" + c.tag;
@@ -146,14 +158,17 @@
   };
 
   function problem(status) {
+    if (saved) return; // the saved facts stay as they are
     result.replaceChildren(el("p", "verdict", PROBLEMS[status] || "Couldn't load the clan. Try again in a minute."));
   }
 
   if (!asked) return;
   $("tag").value = "#" + asked;
-  $("title").textContent = "#" + asked;
-  $("about").textContent = "";
-  result.replaceChildren(el("p", null, "Loading the race…"));
+  if (!saved) {
+    $("title").textContent = "#" + asked;
+    $("about").textContent = "";
+    result.replaceChildren(el("p", null, "Loading the race…"));
+  }
   fetch(feed + "?tag=" + encodeURIComponent(asked))
     .then(function (r) {
       if (!r.ok) return problem(r.status);
