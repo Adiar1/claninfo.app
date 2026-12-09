@@ -100,8 +100,8 @@
     var head = el("div", "clan-head");
     var title = el("div", "clan-title");
     var name = el("h2"), page = el("a", null, c.name || "#" + c.tag);
-    page.href = "../clan/?tag=" + encodeURIComponent(c.tag);
-    page.title = "See this clan's live war";
+    page.href = "../clan/" + encodeURIComponent(String(c.tag).toUpperCase()) + "/";
+    page.title = "See this clan's page";
     name.append(page);
     title.append(name);
     var where = el("p", "where");
