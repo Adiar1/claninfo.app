@@ -34,7 +34,7 @@
   function badge(id) {
     if (!(Number.isInteger(id) && id >= 16000000 && id < 16000180)) return null;
     var img = el("img", "crest");
-    img.src = "../assets/badges/" + id + ".webp";
+    img.src = (saved ? "../../" : "../") + "assets/badges/" + id + ".webp";
     img.alt = "";
     img.width = 44;
     img.height = 52;
@@ -72,7 +72,7 @@
 
     var who = el("div", "who");
     var link = el("a", null, c.name || "#" + c.tag);
-    link.href = "./?tag=" + encodeURIComponent(c.tag);
+    link.href = (saved ? "../" : "./") + "?tag=" + encodeURIComponent(c.tag);
     if (c.tag === tag) link.setAttribute("aria-current", "page");
     who.append(link, el("p", null, c.rank ? heading(race, c)
       : c.league ? c.league + ", " + num(c.warTrophies) + " war trophies" : "#" + c.tag));
