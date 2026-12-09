@@ -42,6 +42,13 @@ class ClanPages(unittest.TestCase):
         for want in ("3,100", "Legendary 1", "Germany", "Last 3 wars", "<b>1st</b>52,000 fame", "<b>3rd</b>"):
             self.assertIn(want, one)
 
+    def test_war_without_fame_shows_place_only(self):
+        html = clan_pages.wars_html({"recentWars": [{"rank": 2, "trophyChange": 5}, {"rank": 1, "fame": None}]})
+        self.assertIn("<b>2nd</b>", html)
+        self.assertIn("<b>1st</b>", html)
+        for bad in ("undefined", "None", "null", " 0 ", "fame"):
+            self.assertNotIn(bad, html)
+
     def test_bad_tags_skipped(self):
         feed = self.root / "feed.json"
         feed.write_text(json.dumps({"clans": [{"tag": "../x", "name": "a"}, {"tag": "ABC", "name": "b"},

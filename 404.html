@@ -56,6 +56,19 @@
     <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
   </div></div>
 </footer>
+<script>
+// A mistyped clan address (/clan/abc123/, /clan/%23ABC123) goes to the clan's page, or to the lookup if there is none.
+(function () {
+  var m = /^\/clan\/([^\/]+)/i.exec(location.pathname);
+  var tag = m && decodeURIComponent(m[1]).replace(/[#\s]/g, "").toUpperCase();
+  if (!tag || !/^[0289PYLQGRJCUV]{3,14}$/.test(tag)) return;
+  var page = "/clan/" + tag + "/";
+  var lookup = "/clan/?tag=" + tag;
+  fetch(page, { method: "HEAD" })
+    .then(function (r) { location.replace(r.ok ? page : lookup); })
+    .catch(function () { location.replace(lookup); });
+})();
+</script>
 <script src="/assets/site.js?v=7" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cea6800b13b04f15b47761c201451432"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -111,7 +111,7 @@
     out.append(el("h2", "ruled", "Last " + (wars.length === 1 ? "war" : wars.length + " wars, newest first")));
     var list = el("ol", "results");
     wars.forEach(function (w) {
-      var li = el("li", "small", num(w.fame) + " fame");
+      var li = el("li", "small", w.fame > 0 ? num(w.fame) + " fame" : "");
       li.prepend(el("b", null, ordinal(w.rank)));
       list.append(li);
     });
@@ -169,10 +169,23 @@
     $("about").textContent = "";
     result.replaceChildren(el("p", null, "Loading the race…"));
   }
-  fetch(feed + "?tag=" + encodeURIComponent(asked))
-    .then(function (r) {
-      if (!r.ok) return problem(r.status);
-      return r.json().then(show);
-    })
-    .catch(function () { problem(0); });
+  function load() {
+    fetch(feed + "?tag=" + encodeURIComponent(asked))
+      .then(function (r) {
+        if (!r.ok) return problem(r.status);
+        return r.json().then(show);
+      })
+      .catch(function () { problem(0); });
+  }
+
+  // An old ?tag= link goes to the clan's own page when one exists (a HEAD request to the site, no feed call);
+  // otherwise, or if the check fails, the lookup runs as before. A page never redirects to itself.
+  var own = main && main.dataset.tag === asked;
+  if (params.get("tag") && !own && /^[0289PYLQGRJCUV]{3,14}$/.test(asked)) {
+    fetch("/clan/" + asked + "/", { method: "HEAD" })
+      .then(function (r) { if (r.ok) location.replace("/clan/" + asked + "/"); else load(); })
+      .catch(load);
+  } else {
+    load();
+  }
 })();
