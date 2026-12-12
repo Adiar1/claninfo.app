@@ -550,7 +550,7 @@
 
     <section id="scouting" data-commands>
       <h2>Scouting</h2>
-      <p class="sec-intro">Deck-level scouting for war duels, powered by DeckAI.</p>
+      <p class="sec-intro">Scout a war duel with DeckAI, and find war decks that suit your cards.</p>
 
       <article class="cmd" id="spy" data-search="spy spy_ai scout opponent enemy clan name player war decks duel winrate deckai">
         <h3 class="sig"><span class="slash">/</span>spy <span class="arg">&lt;clan&gt; [player] [user]</span></h3>
@@ -567,6 +567,22 @@
           <li>If the decks saved on DeckAI don't match what you last played in war, the bot shows which cards differ.</li>
           <li>The suggested opener can save your strongest deck for later: it aims to win the duel, not just the first match. The duel chance assumes your opponent picks any of their remaining decks with equal chance.</li>
           <li>During the duel, pick the deck each side played and tap <strong>I won</strong> or <strong>I lost</strong>. The bot updates your next pick and your chance to win the duel until it's decided.</li>
+        </ul>
+      </article>
+
+      <article class="cmd" id="wardecks" data-search="wardecks war decks suggest deck best meta special mode triple elixir duel card levels copy">
+        <h3 class="sig"><span class="slash">/</span>wardecks <span class="arg">&lt;special&gt; [player_tag]</span></h3>
+        <p>Suggests 4 war decks that share no card and suit the player's card levels, from what the top 60 war clans in the world win with. Each deck has a button that copies it into the game.</p>
+        <table class="params">
+          <tr><td>special</td><td>Required. How many of the 4 decks are for this week's special mode, from 0 to 4. The rest are for normal war battles and duels.</td></tr>
+          <tr><td>player_tag</td><td>Optional. Pick from the list, type a tag, or @mention someone. Leave it empty for your main account.</td></tr>
+        </table>
+        <ul class="notes">
+          <li>The bot sees which special mode is on this week from the top clans' battles, and rates decks for that mode apart from normal ones. Battles are read every 6 hours.</li>
+          <li>Win rates are estimates at equal card levels. They count results of decks nearly the same as the one shown, and a deck with few battles is rated closer to 50%.</li>
+          <li>Decks with a card the player doesn't have are left out. An evolution or hero the player hasn't unlocked is shown as the normal card, and counts against the deck.</li>
+          <li>Tower troops aren't rated, because war battles don't record them. The copy button uses the player's current one.</li>
+          <li>Early in the week there can be too few special mode battles to fill every deck. Ask for fewer, or try again later.</li>
         </ul>
       </article>
 
