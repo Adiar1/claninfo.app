@@ -25,6 +25,9 @@
   function num(n) { return Number(n || 0).toLocaleString("en-US"); }
   function about(n) { return "~" + num(Math.round(n / 100) * 100); } // a projection: to the nearest 100
 
+  // How sure a projection is: 100 only once nothing left to play can change it.
+  function sure(n) { return n == null ? "" : n === 100 ? " (certain)" : " (" + n + "% likely)"; }
+
   function ordinal(n) {
     var s = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
     return n + s;
@@ -42,9 +45,10 @@
     return img;
   }
 
-  function stat(label, value) {
+  function stat(label, value, note) {
     var box = el("div");
     box.append(el("dt", null, label), el("dd", null, value));
+    if (note) box.append(el("dd", "note", note));
     return box;
   }
 
@@ -52,15 +56,16 @@
   function heading(race, c) {
     if (race.colosseum) return about(c.progress) + " medals projected";
     if (c.finished) return "Finished on day " + c.finishDay;
-    if (c.finishDay) return "Boat at " + num(c.boat) + ", finishes on day " + c.finishDay;
+    if (c.finishDay) return "Boat at " + num(c.boat) + ", finishes on day " + c.finishDay + sure(c.finishSure);
     return "Boat at " + num(c.boat) + ", " + about(c.progress) + " of " + num(FINISH_LINE) + " after day " + LAST_DAY;
   }
 
   function verdict(race, c) {
     var place = ordinal(c.rank) + " of " + race.clans.length;
     if (c.finished) return "Finished on day " + c.finishDay + ", " + place;
+    place += sure(c.sure);
     if (race.colosseum) return "Projected " + place + " with " + about(c.progress) + " medals";
-    if (c.finishDay) return "Projected " + place + ", crossing the finish line on day " + c.finishDay;
+    if (c.finishDay) return "Projected " + place + ", crossing the finish line on day " + c.finishDay + sure(c.finishSure);
     return "Projected " + place + ", at " + about(c.progress) + " of " + num(FINISH_LINE) + " after day " + LAST_DAY;
   }
 
@@ -75,13 +80,13 @@
     link.href = (saved ? "../" : "./") + "?tag=" + encodeURIComponent(c.tag);
     if (c.tag === tag) link.setAttribute("aria-current", "page");
     who.append(link, el("p", null, c.rank ? heading(race, c)
-      : c.league ? c.league + ", " + num(c.warTrophies) + " war trophies" : "#" + c.tag));
+      + (c.finished || c.sure == null ? "" : ". " + ordinal(c.rank) + " place" + sure(c.sure)) : c.league ? c.league + ", " + num(c.warTrophies) + " war trophies" : "#" + c.tag));
     li.append(who);
 
     if (c.rank && !c.finished) {
       var stats = el("dl");
       stats.append(stat(race.colosseum ? "Medals" : "Medals today", num(c.medals)),
-                   stat("Projected today", about(c.projectedToday)),
+                   stat("Projected today", about(c.projectedToday), c.decksLeft && c.bestToday ? "up to " + about(c.bestToday) : null),
                    stat("Decks left today", num(c.decksLeft)),
                    stat("Medals a deck", c.average == null ? "None yet" : num(c.average)));
       // The week's medals and today's projection don't compare, and Colosseum rows already say the week's.
@@ -98,7 +103,8 @@
     if (!race.day) out.append(el("p", null, "Projections start on battle day 1. These are the clans in this week's race."));
     else {
       if (ours) out.append(el("p", "verdict", verdict(race, ours)));
-      out.append(el("p", "small", "Clans are in projected finishing order. Projections assume each clan keeps up its usual daily decks and medals a deck."));
+      out.append(el("p", "small", "Clans are in projected finishing order. The % is how likely that is, going by how past projections turned out. Certain means nothing left to play can change it."
+        + (race.colosseum ? "" : " Up to is every deck left played at the clan's average.")));
     }
     var list = el(race.day ? "ol" : "ul", race.day ? "race" : "race training");
     list.append.apply(list, race.clans.map(function (c) { return row(race, c, tag); }));
