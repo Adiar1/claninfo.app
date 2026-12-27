@@ -54,7 +54,7 @@
 
   // Where one clan is heading, in a few words.
   function heading(race, c) {
-    if (race.colosseum) return about(c.progress) + " medals projected";
+    if (race.colosseum) return about(c.progress) + " fame projected";
     if (c.finished) return "Finished on day " + c.finishDay;
     if (c.finishDay) return "Boat at " + num(c.boat) + ", finishes on day " + c.finishDay + sure(c.finishSure);
     return "Boat at " + num(c.boat) + ", " + about(c.progress) + " of " + num(FINISH_LINE) + " after day " + LAST_DAY;
@@ -64,7 +64,7 @@
     var place = ordinal(c.rank) + " of " + race.clans.length;
     if (c.finished) return "Finished on day " + c.finishDay + ", " + place;
     place += sure(c.sure);
-    if (race.colosseum) return "Projected " + place + " with " + about(c.progress) + " medals";
+    if (race.colosseum) return "Projected " + place + " with " + about(c.progress) + " fame";
     if (c.finishDay) return "Projected " + place + ", crossing the finish line on day " + c.finishDay + sure(c.finishSure);
     return "Projected " + place + ", at " + about(c.progress) + " of " + num(FINISH_LINE) + " after day " + LAST_DAY;
   }
@@ -85,11 +85,11 @@
 
     if (c.rank && !c.finished) {
       var stats = el("dl");
-      stats.append(stat(race.colosseum ? "Medals" : "Medals today", num(c.medals)),
+      stats.append(stat(race.colosseum ? "Fame" : "Fame today", num(c.medals)),
                    stat("Projected today", about(c.projectedToday), c.decksLeft && c.bestToday ? "up to " + about(c.bestToday) : null),
                    stat("Decks left today", num(c.decksLeft)),
-                   stat("Medals a deck", c.average == null ? "None yet" : num(c.average)));
-      // The week's medals and today's projection don't compare, and Colosseum rows already say the week's.
+                   stat("Fame a deck", c.average == null ? "None yet" : num(c.average)));
+      // The week's fame and today's projection don't compare, and Colosseum rows already say the week's.
       if (race.colosseum) stats.children[1].remove();
       li.append(stats);
     }
