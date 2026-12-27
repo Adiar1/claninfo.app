@@ -196,7 +196,7 @@
           <li>Decks are out of what they could actually use: a clan that won on day 3 fought for 12 decks, and someone who joined on day 3 had 8.</li>
           <li>Wars on <a href="#timeoff"><code>/timeoff</code></a>, weeks they joined part-way through and weeks the clan didn't battle are shown but not counted in the numbers. War days with no slot left for them don't count against their decks. In wars marked with <a href="#losetowin"><code>/losetowin</code></a>, fame isn't counted, and decks aren't either if the clan didn't attack. When the bot recorded the war, it shows the day they joined.</li>
           <li>The numbers: average fame, decks used out of decks possible, how often they beat the clan median, and their trend (for example "Up 3 wars in a row"). The current war shows how they're doing so far.</li>
-          <li>Buttons under the graph switch between the last 3, 5 or 10 wars, and <strong>Compare with…</strong> draws a second player as a yellow line. If you have alt accounts linked, you can switch between them there too.</li>
+          <li>Buttons under the graph switch between the last 3, 5 or 10 wars, and <strong>Compare with…</strong> draws a second player, picked from the server or by tag, as a yellow line. If you have alt accounts linked, you can switch between them there too.</li>
         </ul>
         <table class="params">
           <tr><td>player</td><td>Optional. Pick from the list (your accounts, then your family's members), type a tag, or type @ to pick a linked Discord member. Leave it empty for your own account.</td></tr>
@@ -256,7 +256,7 @@
 
       <article class="cmd" id="tournament" data-search="tournament rankings standings scores rank tourny">
         <h3 class="sig"><span class="slash">/</span>tournament <span class="arg">&lt;tournament&gt;</span><span class="badges"><span class="badge" title="Add Clan Info to your account to use this in any server or DM">works anywhere</span></span></h3>
-        <p>Tournament standings: every entrant's name, score, and rank.</p>
+        <p>Tournament standings, from first place down: every entrant's rank, name, and score. You can also sort by name or score.</p>
         <table class="params">
           <tr><td>tournament</td><td>Required. The tournament tag.</td></tr>
         </table>
@@ -498,7 +498,7 @@
         </ol>
         <ul class="notes">
           <li>Free for one clan per server. Reminders for more clans, and the missed-attack report, are <span class="badge premium">premium</span>. If Premium ends, the first clan you set up keeps its reminders.</li>
-          <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times, change channel, turn the missed-attack report on or off, or delete.</li>
+          <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times (your current ones are already picked) or the timezone, change channel, turn the missed-attack report on or off, or delete.</li>
           <li><strong>Missed-attack report:</strong> a few minutes after each war day ends, the bot posts who in the clan missed attacks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
           <li>Once 50 players have battled that day, reminders and the report leave out members with no battles.</li>
           <li>In a war marked "Don't attack" with <a href="#losetowin"><code>/losetowin</code></a>, neither is posted.</li>
