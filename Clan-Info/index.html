@@ -140,7 +140,7 @@
           <tr><td>wars_ago</td><td>Optional. 1 (default) is last war, 2 the one before, up to 10. Older than last war is <span class="badge premium">premium</span>.</td></tr>
         </table>
         <ul class="notes">
-          <li>Shows the full race standings, the clan's decks used out of decks possible (only up to the day it finished, so 3-day wins aren't penalized and decks played after the finish aren't counted), the top performers, and current members who left decks unused. War days with no slot left for a member aren't counted as unused.</li>
+          <li>Shows the full race standings, the clan's decks used out of decks possible (only up to the day it finished, so 3-day wins aren't penalized and decks played after the finish aren't counted), the top performers, and current members who left decks unused. War days with no slot left for a member, or before they joined, aren't counted as unused.</li>
           <li>Download CSV (<span class="badge premium">premium</span>) gives every player's fame and decks, with Discord IDs and whether they're still in the clan.</li>
           <li><strong>Post every week</strong> (<span class="badge premium">premium</span>) posts this report by itself after every war. Clan leadership sees the button under the report and picks the channel; family leaders can then use the same channel for every family clan. It doesn't ping anyone. Press it again to change the channel or turn it off.</li>
         </ul>
@@ -335,11 +335,11 @@
 
       <article class="cmd" id="boatfill" data-search="boatfill boat fill defense defenses filler alt ignore exclude leave out rankcheck">
         <h3 class="sig"><span class="slash">/</span>boatfill <span class="arg">[clan]</span><span class="badges"><span class="badge premium">premium</span><span class="badge">clan leadership</span></span></h3>
-        <p>Opens a private menu for marking accounts that are only in the clan to fill boat defenses. <a href="#rankcheck"><code>/rankcheck</code></a> leaves marked accounts out of every list.</p>
+        <p>Opens a private menu for marking accounts that are only in the clan to fill boat defenses. <a href="#rankcheck"><code>/rankcheck</code></a> leaves marked accounts out of every list, <a href="#reminders"><code>/reminders</code></a> don't ping them, and missed-attack reports, <a href="#warreport"><code>/warreport</code></a> and <a href="#warpreview"><code>/warpreview</code></a> name them apart from members who missed attacks.</p>
         <table class="params">
           <tr><td>clan</td><td>Optional. Clan tag or a server nickname. Leave it empty for your clan.</td></tr>
-          <tr><td>Mark accounts as boat fill</td><td>Pick one or more of the clan's members.</td></tr>
-          <tr><td>Remove the mark</td><td>Pick marked accounts to have <code>/rankcheck</code> list them again.</td></tr>
+          <tr><td>Mark accounts as boat fill</td><td>Pick one or more of the clan's members. Accounts with no battles in the last 3 wars come first.</td></tr>
+          <tr><td>Remove the mark</td><td>Pick marked accounts to have them pinged and listed again.</td></tr>
         </table>
         <ul class="notes">
           <li>Works for accounts that aren't linked to Discord.</li>
@@ -501,6 +501,7 @@
           <li>Running <code>/reminders</code> on an already-configured clan opens an edit menu: send one now, change times (your current ones are already picked) or the timezone, change channel, turn the missed-attack report on or off, or delete.</li>
           <li><strong>Missed-attack report:</strong> a few minutes after each war day ends, the bot posts who in the clan missed attacks to the same channel, grouped by how many attacks they missed. It's on by default and doesn't ping anyone. See <a href="#missedattacks"><code>/missedattacks</code></a> to check any day yourself.</li>
           <li>Once 50 players have battled that day, reminders and the report leave out members with no battles.</li>
+          <li>Decks and slots remaining are what your current members can still play. For a clan that rotates members in and out, they're everything left of the 200 decks and 50 slots. The bot sees this from the decks of players who left, or from <strong>rotation roster</strong> in <a href="#recruiting-menu"><code>/recruiting</code></a>.</li>
           <li>In a war marked "Don't attack" with <a href="#losetowin"><code>/losetowin</code></a>, neither is posted.</li>
           <li>After a clan crosses the finish line, neither is posted for the rest of that war.</li>
         </ul>
