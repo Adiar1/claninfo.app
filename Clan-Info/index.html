@@ -286,23 +286,26 @@
         </table>
       </article>
 
-      <article class="cmd" id="clanfit" data-search="clanfit clan fit bestclan best clan which clan suits fit place placement sort applicant ticket new player recruit stranger transfer move predict fame war trophies break even">
+      <article class="cmd" id="clanfit" data-search="clanfit clan fit bestclan best clan which clan suits fit place placement sort applicant ticket new player recruit stranger transfer move predict fame war trophies break even breaks even keep trophies stay">
         <h3 class="sig"><span class="slash">/</span>clanfit <span class="arg">&lt;player&gt;</span><span class="badges"><span class="badge">clan leadership</span></span></h3>
         <p>Which clan in your <a href="#family"><code>/family</code></a> suits a player, and why. Works for members and for people who are new, like someone who opened a ticket: all it takes is their player tag. Only you see the answer.</p>
         <table class="params">
           <tr><td>player</td><td>Required. A player tag, a family member from the list, or an @mention of someone who has linked.</td></tr>
         </table>
+        <p>The best fit is first. For each clan you see:</p>
         <ul class="notes">
-          <li><strong>Their wars</strong> come from your family's clans, plus the clan they're in and the clans in their latest battles: up to their last 8 finished wars. A war they skipped counts as zero. Wars on <a href="#timeoff"><code>/timeoff</code></a> or marked with <a href="#losetowin"><code>/losetowin</code></a> are left out.</li>
-          <li><strong>The chance</strong> is how likely they are to bring the fame per war at which the clan breaks even on war trophies, while they're in it. It goes by how consistent they are (the share of their decks they use and how often it's every deck), their fame, the clan's average, and what it needs. Newer wars count more. One finished war is enough, and more make it a little surer.</li>
-          <li><strong>Positive</strong> is a chance of 60% or more, <strong>Negative</strong> under 35%, and <strong>Too close to call</strong> anything between. On players new to a clan that it hadn't seen, 73% of those it called positive reached break-even, 53% of those too close to call, and 34% of those it called negative.</li>
-          <li><strong>Still in the clan</strong> is the chance they're there 3 wars later. Of about 2,200 players who were new to a clan, 46% were, including those who only dropped by. It was worked out from the first war of a season, because a clan's war log keeps listing players who left until the season ends.</li>
-          <li><strong>After their first war in the clan</strong> the odds there update. That war says most about whether they'll stay: 70% of those who used nearly every deck were there 3 wars later, and 33% of those who used some. Run it again then.</li>
-          <li><strong>Fame a war</strong> starts from what they bring with every deck used, because missed decks only pull it down. Next to it is how often they'd use every deck, about what's left when they miss some, and how often they wouldn't battle at all while they're in the clan. The wins still move it: half of the wars with every deck land within about 230 fame of it.</li>
-          <li><strong>Breaks even</strong> is the fame per member at which clans in that clan's last 10 races neither won nor lost war trophies.</li>
-          <li><strong>Member requirement:</strong> what the clan set for Member with <a href="#rankrules"><code>/rankrules</code></a>, without its weeks in the family, and the trophies the clan asks for in the game.</li>
-          <li><strong>Order:</strong> clans with an open spot first, then those whose requirement the player meets, then those they'd be positive for, highest break-even first, then by chance. Up to 8 are shown.</li>
-          <li>Clans where fewer than 10 members battled in each of the last 2 wars are left out.</li>
+          <li><strong>The verdict:</strong> <em>Should help</em>, <em>Could go either way</em>, or <em>Likely to cost</em> the clan war trophies.</li>
+          <li><strong>What the clan needs:</strong> the average fame per member that keeps its war trophies where they are. Above it the clan tends to gain trophies, and below it the clan tends to lose them. It comes from the clan's last 10 races.</li>
+          <li><strong>The chance they bring that:</strong> 60% or more is <em>Should help</em>, and under 35% is <em>Likely to cost</em>. It goes mostly by how much of their decks they use and their fame.</li>
+          <li><strong>What to expect:</strong> how often they'd use every deck, only some, or none, with about how much fame that brings.</li>
+          <li><strong>Still there after 3 wars:</strong> fewer than half of players new to a clan are, so look at this before you give away a spot.</li>
+          <li><strong>Member requirement and open spots:</strong> whether they meet what the clan set with <a href="#rankrules"><code>/rankrules</code></a> and the trophies it asks for in the game.</li>
+        </ul>
+        <p>Run it again after their first war in the clan. That war says most about whether they'll stay: 70% of players who used nearly every deck in it were still there 3 wars later, and 33% of those who used only some.</p>
+        <ul class="notes">
+          <li><strong>How sure it is:</strong> these are estimates. Of players new to a clan, 73% of those marked <em>Should help</em> brought what it needs, 53% of <em>Could go either way</em>, and 34% of <em>Likely to cost</em>.</li>
+          <li><strong>Which wars count:</strong> up to their last 8, from your family's clans, the clan they're in, and the clans in their latest battles. A skipped war counts as zero. Wars on <a href="#timeoff"><code>/timeoff</code></a> or marked with <a href="#losetowin"><code>/losetowin</code></a> are left out.</li>
+          <li><strong>Which clans you see:</strong> up to 5. Clans with an open spot come first, then those whose requirement they meet, then those they should help, starting with the one that needs the most. Clans where fewer than 10 members battled in each of the last 2 wars are left out.</li>
         </ul>
       </article>
 
