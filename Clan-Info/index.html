@@ -292,9 +292,9 @@
         <table class="params">
           <tr><td>player</td><td>Required. A player tag, a family member from the list, or an @mention of someone who has linked.</td></tr>
         </table>
-        <p>The best fit is first. For each clan you see:</p>
+        <p>The clan closest to the player's level is first. For each clan you see:</p>
         <ul class="notes">
-          <li><strong>The verdict:</strong> <em>Should help</em>, <em>Could go either way</em>, or <em>Likely to cost</em> the clan war trophies.</li>
+          <li><strong>The verdict:</strong> <em>Should help</em>, <em>Could go either way</em>, or <em>Likely to cost</em> the clan war trophies. It also says when a clan is well below the player's level: it needs at least 500 fame a war less than they bring.</li>
           <li><strong>What the clan needs:</strong> the average fame per member that keeps its war trophies where they are. Above it the clan tends to gain trophies, and below it the clan tends to lose them. It comes from the clan's races since war matchmaking changed in early December 2026.</li>
           <li><strong>How often they'd bring that:</strong> 60% of wars or more is <em>Should help</em>, and under 35% is <em>Likely to cost</em>. It goes by their own wars, and a little by the clan they last fought for. The war league of the new clan doesn't matter, because the game now picks opponents by the player and not by their clan's league.</li>
           <li><strong>What to expect:</strong> how often they'd use every deck, only some, or none, with about how much fame that brings.</li>
@@ -305,7 +305,7 @@
         <ul class="notes">
           <li><strong>How sure it is:</strong> these are estimates. In the two newest wars, 66% of players marked <em>Should help</em> brought what the clan needs, 43% of <em>Could go either way</em>, and 21% of <em>Likely to cost</em>.</li>
           <li><strong>Which wars count:</strong> up to their last 8, from your family's clans, the clan they're in, and the clans in their latest battles. A skipped war counts as zero. Wars on <a href="#timeoff"><code>/timeoff</code></a> or marked with <a href="#losetowin"><code>/losetowin</code></a> are left out.</li>
-          <li><strong>Which clans you see:</strong> up to 5. Clans with an open spot come first, then those whose requirement they meet, then those they should help, starting with the one that needs the most. Clans where fewer than 10 members battled in each of the last 2 wars are left out.</li>
+          <li><strong>Which clans you see:</strong> up to 5. Clans with an open spot come first, then those whose requirement they meet, then those that need about what the player brings. Clans they'd likely cost war trophies come after those. Clans where fewer than 10 members battled in each of the last 2 wars are left out.</li>
         </ul>
       </article>
 
@@ -610,7 +610,7 @@
         </table>
         <ul class="notes">
           <li>Win rates come from <a href="https://deckai.app">DeckAI</a>, using the 4 war decks saved on the dueling player's DeckAI profile and their card levels. Link the DeckAI ID in <code>/link</code>, and <a href="https://deckai.app/profile/clan-war-decks">save your war decks on DeckAI</a> before your duels.</li>
-          <li>When several clans share a name, all of them are searched, and the player's name settles which one it is. If two players match, you pick, with the one online most recently first. Clan names under 3 characters can't be searched: use the player tag.</li>
+          <li>When several clans share a name, up to 100 of them are searched, and the player's name settles which one it is. If two players match, you pick, with the one online most recently first. Clan names under 3 characters can't be searched: use the player tag.</li>
           <li>Decks either of you already played today are shown crossed out and left out of the odds. <strong>Not seen yet</strong> means a deck your opponent hasn't played recently, or has just changed. It counts as a 50% chance.</li>
           <li>If the decks saved on DeckAI don't match what you last played in war, the bot shows which cards differ.</li>
           <li>The suggested opener can save your strongest deck for later: it aims to win the duel, not just the first match. The duel chance assumes your opponent picks any of their remaining decks with equal chance.</li>
@@ -627,7 +627,7 @@
         </table>
         <ul class="notes">
           <li>The bot sees which special mode is on this week from the top clans' battles, and rates decks for that mode apart from normal ones. Battles are read every 6 hours.</li>
-          <li>Win rates are estimates at equal card levels. They count results of decks nearly the same as the one shown, and a deck with few battles is rated closer to 50%.</li>
+          <li>Win rates are estimates at equal card levels. 50% is an average deck of those clans. They count results of decks nearly the same as the one shown, and a deck with few battles is rated closer to 50%.</li>
           <li>Decks with a card the player doesn't have are left out. An evolution or hero the player hasn't unlocked is shown as the normal card, and counts against the deck.</li>
           <li>Tower troops aren't rated, because war battles don't record them. The copy button uses the player's current one.</li>
           <li>Early in the week there can be too few special mode battles to fill every deck. Ask for fewer, or try again later.</li>
