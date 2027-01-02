@@ -40,16 +40,16 @@
 
     var clear = -u * 190;                          // high enough for the tip to be out of the inkwell
     to(0, 0, 0, 0);
-    to(260, 0, u * 30, 0);                         // a dip into the ink
+    to(130, 0, u * 30, 0);                         // a dip into the ink
     layer = 3;
-    to(320, 0, clear, -4);
+    to(160, 0, clear, -4);
 
     var last;
     pieces.forEach(function (piece, i) {
       var r = piece.getBoundingClientRect();
       var x0 = r.left - ox, x1 = r.right - ox;
       var y = r.top + r.height * 0.62 - oy, swing = r.height * 0.13;
-      if (!i) to(520, x0, y, -9);                  // over to the first word
+      if (!i) to(260, x0, y, -9);                  // over to the first word
       else {                                       // a hop to the next one
         to(70, (last.x + x0) / 2, Math.min(last.y, y) - swing * 2.2, -11, "ease-out");
         to(70, x0, y, -9, "ease-in");
@@ -92,6 +92,5 @@
     watch.disconnect();
     write();
   }, { threshold: 1 });
-  // the button is the last thing in the closing lines: once it is in view, so are they
-  watch.observe(document.querySelector(".closing .btn") || well);
+  watch.observe(line);
 })();

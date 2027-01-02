@@ -13,7 +13,7 @@
   var main = document.querySelector("main[data-tag]"); // set on the static page at /clan/TAG/
   var saved = !!main && !params.get("tag"); // a generated page: its saved stats are never replaced
   var out = result;
-  var asked = (params.get("tag") || (main && main.dataset.tag) || "").replace(/[#\s]/g, "").toUpperCase();
+  var asked = (params.get("tag") || (main && main.dataset.tag) || "").replace(/[#\s]/g, "").toUpperCase().replace(/O/g, "0"); // tags have no letter O
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -126,10 +126,9 @@
 
   function show(c) {
     if (saved) { // the page already holds the saved facts: add only the live race after them
-      if (!c.race) return;
-      out = el("div");
-      result.append(out);
-      showRace(c.race, c.tag);
+      out.replaceChildren();
+      if (c.race) showRace(c.race, c.tag);
+      else out.append(el("p", null, "This clan isn't in a river race right now."));
       return;
     }
     document.title = c.name + " (#" + c.tag + ") river race · Clan Info";
@@ -164,17 +163,14 @@
   };
 
   function problem(status) {
-    if (saved) return; // the saved facts stay as they are
+    if (saved) return out.replaceChildren(el("p", null, "Couldn't load the live race. Try again in a minute.")); // the saved facts stay
     result.replaceChildren(el("p", "verdict", PROBLEMS[status] || "Couldn't load the clan. Try again in a minute."));
   }
 
   if (!asked) return;
   $("tag").value = "#" + asked;
-  if (!saved) {
-    $("title").textContent = "#" + asked;
-    $("about").textContent = "";
-    result.replaceChildren(el("p", null, "Loading the race…"));
-  }
+  if (saved) result.append(out = el("div"));
+  out.replaceChildren(el("p", null, "Loading the live race…"));
   function load() {
     fetch(feed + "?tag=" + encodeURIComponent(asked))
       .then(function (r) {

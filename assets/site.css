@@ -61,7 +61,7 @@ img { max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 p, li, dd { text-wrap: pretty; }
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--outline); transition: text-decoration-color .15s; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--link-line, var(--outline)); transition: text-decoration-color .15s; }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space: nowrap; }
@@ -74,6 +74,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 /* the shadow covers the sliver Firefox leaves above the bar at part-pixel scroll positions */
 .bar { position: sticky; top: 0; z-index: 10; background: var(--indigo); color: var(--on-indigo); box-shadow: 0 -2px var(--indigo); }
 .bar .wrap { display: flex; align-items: center; height: var(--bar); gap: 32px; }
+.brand, .bar .btn { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 8px; font: 400 var(--t4)/1 var(--display); letter-spacing: .01em; text-decoration: none; }
 .brand img { width: 36px; height: 36px; transition: transform .35s var(--ease); }
 .brand:hover img { transform: rotate(-10deg); }
@@ -151,6 +152,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .scroll { position: relative; max-width: 1252px; margin: 0 auto; padding: 4px calc(var(--roll) * .3 + 6px); overflow: clip; }
 .paper {
   --focus: var(--indigo);
+  --link-line: var(--curl-line);
   margin: 0 var(--over);
   --th: calc(var(--roll) + 6px);
   /* Its edge lines are the ones the rolls' pictures draw beside the rolls, run on down the paper
@@ -171,8 +173,14 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
    draws on the paper beside it: the paper's edge lines and the roll's shade.
    Its two ends keep their shape, and the straight stretch between them is
    drawn out to the width of the paper. */
-.tube { position: absolute; border: solid transparent; }
+/* Sharp phone screens leave a hairline where the picture's pieces meet: paper colour behind each join hides it. */
+.tube {
+  position: absolute; border: solid transparent;
+  --join: linear-gradient(var(--paper), var(--paper));
+  background: var(--join) -1px var(--join-y) / 2px 62% no-repeat, var(--join) calc(100% + 1px) var(--join-y) / 2px 62% no-repeat;
+}
 .roll-top .tube {
+  --join-y: 10%;
   top: calc(-3px - var(--th) * .0106); height: calc(var(--th) * 1.4255);
   left: calc(var(--over) - var(--th) * .0728); right: calc(var(--over) - var(--th) * .5435);
   border-width: 0 calc(var(--th) * .7064) 0 calc(var(--th) * 1.1064);
@@ -183,6 +191,7 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
   -webkit-mask: var(--ends); mask: var(--ends);
 }
 .roll-bottom .tube {
+  --join-y: 85%;
   bottom: calc(-3px - var(--th) * .0156); height: calc(var(--th) * 1.4107);
   left: calc(var(--over) - var(--th) * .0739); right: calc(var(--over) - var(--th) * .4013);
   border-width: 0 calc(var(--th) * .6473) 0 calc(var(--th) * 1.067);
@@ -225,11 +234,11 @@ html:has(.roll-bottom) { scroll-padding-bottom: var(--roll); }
 .foot { color: var(--on-indigo-soft); font-size: var(--t2); }
 .foot .wrap { padding-top: 32px; padding-bottom: 48px; }
 .foot .inner { border-top: 1px solid var(--rule-on-indigo); padding-top: 24px; display: grid; gap: 12px; }
-.foot .links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.foot .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .foot .links a { padding: 8px 0; color: var(--on-indigo); text-decoration: none; font-weight: 700; }
 .foot .links a:hover { text-decoration: underline; text-decoration-color: var(--outline); }
 .foot p { max-width: 78ch; }
-.foot p a { text-decoration-color: var(--rule-on-indigo); }
+.foot p a { text-decoration-color: var(--curl-line); }
 
 @media (max-width: 900px) {
   .filter { font-size: 1rem; } /* smaller, and an iPhone zooms in on it */
@@ -256,6 +265,8 @@ html:has(.roll-bottom) { scroll-padding-bottom: var(--roll); }
 }
 @media (max-width: 380px) {
   .bar .brand img { display: none; }
+  .bar .wrap { gap: 8px; }
+  .bar .btn { padding: 8px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

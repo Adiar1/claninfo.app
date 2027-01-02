@@ -41,7 +41,9 @@
 .tile h4 { margin: 4px 0 0; font: 400 var(--t4)/1.15 var(--display); letter-spacing: .005em; text-wrap: balance; }
 .tile > p:last-child { margin-top: 8px; font-size: var(--t2); color: var(--ink-soft); }
 .showcase code { color: var(--ink); }
-.cmdname span { margin-left: 8px; font: 700 var(--t1)/1.4 var(--text); color: var(--ink); }
+.cmdname a { display: inline-block; padding: 4px 0; }
+.cmdname .tag { margin-left: 8px; padding: 0 8px; border: 2px solid var(--curl-line); border-radius: 6px; font: 700 var(--t1)/1.6 var(--text); color: var(--ink); text-decoration: none; }
+.cmdname .tag:hover { background: var(--paper-shade); }
 
 /* A window onto each Discord message, which opens the whole message. The
    message is never drawn smaller than it can be read: a window too narrow for
@@ -52,7 +54,9 @@
   transition: border-color .15s;
 }
 .win:hover { border-color: var(--curl-line); }
-.win img { width: max(100%, 600px); max-width: none; height: auto; margin-left: min(0px, calc((100cqw - 600px) * .2)); }
+.win img { width: max(100%, var(--w, 600px)); max-width: none; height: auto; margin-left: min(0px, calc((100cqw - var(--w, 600px)) * var(--x, .2))); }
+/* a tile is short, so it starts below Discord's header, or at its own --y */
+.tile .win img { margin-top: calc(var(--y, 56px) * -1); }
 .win::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
   background: linear-gradient(rgba(26, 26, 30, 0), #1A1A1E);
@@ -72,7 +76,12 @@
 .shot[open] { display: flex; animation: follow .2s ease-out both; }
 .shot::backdrop { background: rgba(18, 10, 41, .8); }
 .shot-view { overflow: auto; overscroll-behavior: contain; }
-.shot-view img { width: clamp(600px, 92vw, 775px); max-width: none; height: auto; }
+.shot-view img { width: min(100vw - 30px, 775px); max-width: none; height: auto; }
+/* on a phone the whole message fits first, and a tap makes it big enough to read */
+@media (max-width: 629px) {
+  .shot-view img { cursor: zoom-in; }
+  .shot-view img.big { width: 600px; cursor: zoom-out; }
+}
 .shot-close { position: absolute; z-index: 1; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--outline); border-radius: 10px; background: var(--paper); color: var(--indigo); cursor: pointer; }
 .shot-close:hover { background: var(--paper-hi); }
 
@@ -86,7 +95,6 @@
 /* ---------- the rest of what it does ---------- */
 .also dl { margin: 0; }
 .also .item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 28px; padding: 16px 0; border-top: 2px solid var(--rule); }
-.also .item:last-child { border-bottom: 2px solid var(--rule); }
 .also dt { font-weight: 800; }
 .also dd { margin: 0; color: var(--ink-soft); }
 
@@ -94,7 +102,7 @@
 .pricing .showcase-head { margin-bottom: 32px; }
 .pricing .showcase-head p { font-size: var(--t3); color: var(--ink-soft); }
 .pricing .showcase-head code { color: var(--ink); }
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .plan { padding: 28px 32px 32px; border-radius: 14px; border: 3px solid var(--outline); background: var(--paper-hi); }
 .plan-premium { border-color: var(--indigo); background: var(--indigo); color: var(--on-indigo); box-shadow: 0 5px 0 var(--indigo-deep); }
 .plan header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -102,10 +110,12 @@
 .plan .price { font: 400 var(--t7)/1 var(--display); }
 .plan .per { margin-top: 4px; text-align: right; font-size: var(--t2); color: var(--ink-soft); }
 .plan-premium .per { color: var(--on-indigo-soft); }
-.plan ul { margin: 20px 0 0; padding: 0; list-style: none; }
-.plan li { padding: 10px 0; border-top: 2px solid var(--rule); }
-.plan-premium li { border-top-color: var(--rule-on-indigo); }
-.plan .after { padding-top: 16px; border-top: 2px solid var(--rule-on-indigo); color: var(--on-indigo-soft); }
+.plan .gist { margin-top: 16px; font-weight: 700; }
+.plan h4 { margin: 24px 0 0; font: 400 var(--t4)/1.2 var(--display); letter-spacing: .005em; }
+.plan ul { margin: 4px 0 0; padding-left: 18px; }
+.plan li { padding: 4px 0; }
+.plan li::marker { color: var(--curl-line); }
+.plan .after { margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--rule-on-indigo); color: var(--on-indigo-soft); }
 .plan-premium code { color: var(--on-indigo); }
 
 /* ---------- closing ---------- */
@@ -160,6 +170,7 @@
   .tile .win { aspect-ratio: 2 / 1; }
   .also .item { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .plan { padding: 20px 20px 24px; }
+  .plan ul { font-size: var(--t2); }
   .closing .wrap { padding-top: 60px; }
   .closing .btn { width: 100%; }
   .inkwell { --pot: 48px; }

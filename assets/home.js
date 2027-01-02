@@ -20,9 +20,11 @@
       full.alt = small.alt;
       full.width = small.getAttribute("width");
       full.height = small.getAttribute("height");
+      full.classList.remove("big");
       box.showModal();
       view.scrollTo(0, 0);
     });
   });
+  full.addEventListener("click", function () { full.classList.toggle("big"); });
   box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
 })();
